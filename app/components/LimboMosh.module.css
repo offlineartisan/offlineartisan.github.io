@@ -1,0 +1,64 @@
+/*
+  The moshed readout.
+
+  One layer, fixed, behind the content. Nothing on this site transforms the
+  real page.
+
+ NOTE: `z-index: 0`, and NOT a negative value. A *positioned* element at 0
+ NOTE: paints in the same layer as other positioned elements, which is above
+ NOTE: in-flow blocks and inline text — so this canvas does paint over static
+ NOTE: type, and the mask is what keeps it off the content, not the stacking.
+ NOTE: Going negative makes the effect vanish entirely: page roots set an opaque background, and an in-flow background
+ NOTE: paints above the negative layer. There is no stacking value that sits
+ NOTE: above the ground and below the type.
+*/
+.canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  /*
+    Screen, not difference. The field is coloured and only ever sits over
+    limbo's near-black, so it adds light: the
+    cyan and magenta fringes read as a signal that has come apart, which is the
+    whole point of them.
+  */
+  mix-blend-mode: screen;
+  /*
+    Hard edges on the upscale. The buffer is half resolution and the motion is
+    quantised to macroblocks — smoothing it would round the blocks back into a
+    blur and lose the one thing that makes this read as a codec rather than as
+    a smudge.
+  */
+  image-rendering: pixelated;
+  /*
+    Held back. The shader's own arrival and retention terms carry the intensity;
+    this is the ceiling on how much of it reaches the page at all.
+
+   NOTE: 0.55 rather than the 0.72 this ran at first, and the reason is contrast
+   NOTE: rather than taste. Type on this site is #dfe7ea; a screen-blended block
+   NOTE: at full strength climbs close enough to that to put small text under
+   NOTE: 4.5:1 wherever a bright block lands behind it — and the filter row is
+   NOTE: exactly where the brightest blocks were. Lowering the ceiling costs the
+   NOTE: field very little, because the smear reads by its *structure* — hard
+   NOTE: block edges and direction — far more than by its brightness.
+  */
+  opacity: 0.55;
+}
+
+/*
+  Reduced motion still renders — a settled frame of a readout that has already
+  come apart. The idea is "this signal was lost", which is a static fact.
+  Turning it off would delete the design rather than calm it.
+
+ NOTE: Lower, because a still frame is read rather than glanced at. A moving
+ NOTE: smear at 0.72 is atmosphere; the same smear held still is a picture, and
+ NOTE: a picture competes with the work.
+*/
+@media (prefers-reduced-motion: reduce) {
+  .canvas {
+    opacity: 0.5;
+  }
+}

@@ -1,0 +1,210 @@
+/*
+  The chrome is a telephx hardware bar: the teal panel face, a 2px highlight
+  bevel along its top edge and a socket-hole rule under it. Bevels belong to
+  housings in that system, and this bar is the site's one housing.
+
+  In flow rather than fixed. A fixed header would sit on top of the work.
+*/
+
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2ch;
+  /* The page's one edge, declared in `limbo.css`. */
+  padding-inline: var(--page-trim);
+  /*
+    The height is declared, not derived. Pages below have to subtract exactly
+    this much from their own `100dvh` box, and a height that falls out of
+    padding plus whichever child happens to be tallest is a number that goes
+    quietly wrong the first time a control grows. `--chrome-height` is defined
+    beside the nav suppression in `limbo.css`; three line-heights clears the
+    44px touch target with room to spare.
+  */
+  min-height: var(--chrome-height);
+  background: var(--tx-panel-face);
+  color: var(--tx-panel-text);
+  border-bottom: 2px solid var(--tx-socket-hole);
+  box-shadow: inset 0 2px 0 var(--tx-panel-highlight);
+}
+
+/*
+  Hidden until it is focused, then it sits on the bar where the wordmark is.
+  Clipped rather than `display: none`, which would take it out of the Tab
+  order along with the layout.
+*/
+.skip {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--page-trim);
+  z-index: 3;
+  padding: 0.5ch 1.5ch;
+  background: var(--tx-surface);
+  color: var(--tx-ink);
+  text-decoration: none;
+  transform: translateY(-50%);
+
+  &:not(:focus) {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  &:hover,
+  &:focus {
+    background: var(--tx-surface);
+    color: var(--tx-ink);
+  }
+}
+
+/*
+  The wordmark and the places share one treatment: bare at rest, and a rule
+  drawn under the word from the left when it is touched.
+
+  global.css gives every `a` a `--theme-border-subdued` background, the
+  system's link chip. On these it would read as a highlighted word, so they are
+  bare. The rule is a pseudo-element and not a `text-decoration`, because a
+  text decoration cannot be drawn: it is there or it is not.
+
+  44px tall, in a bar that is 60. The words are the targets, and a 20px line of
+  them is too small for a thumb.
+*/
+.wordmark,
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tx-panel-text);
+  letter-spacing: 0.08em;
+  font-family: inherit;
+  font-size: var(--font-size);
+  line-height: calc(var(--theme-line-height-base) * 1rem);
+  text-decoration: none;
+  cursor: pointer;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 8px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 220ms var(--ease-step);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: transparent;
+    color: var(--tx-panel-text);
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+.wordmark {
+  font-weight: 700;
+}
+
+/*
+  Wide gaps. Words with room around them read as a place list; the same words
+  at label spacing read as a toolbar.
+*/
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4ch;
+}
+
+/*
+  Current section: a rule under the word, at twice the weight of the hover
+  rule. Both states are rules, so thickness is the whole of what separates the
+  section you are on from the one under your cursor. On the teal bar there is
+  only one text colour, so weight is the only lever there is. Focus is a ring,
+  from `limbo.css`, so the current word still shows it.
+*/
+.linkCurrent::after {
+  height: 2px;
+  transform: scaleX(1);
+}
+
+/*
+  Narrow: the chrome takes two rows rather than one.
+
+  The wordmark and the places together need more width than a phone has, and
+  truncating the wordmark renders the artist as "NICHOLAS B…", which is a worse
+  thing to put at the top of his portfolio than a second row is.
+
+ NOTE: `--chrome-height` rises to match, in `limbo.css` — it cannot be raised
+ NOTE: here, because it is declared there. Two files, one number: if this wrap
+ NOTE: point moves, that override moves with it or every page below is short by
+ NOTE: a row.
+*/
+/*
+  The wrapped chrome is a row taller, and every page that fits itself to the
+  window has to subtract the new number.
+
+ NOTE: WHY THIS LIVES HERE AND NOT IN `limbo.css`. The base value is declared
+ NOTE: in the theme, because rules in that file need it. The override cannot
+ NOTE: join it: `theme_contract.test.mjs` treats *any* line reading
+ NOTE: `body.theme-limbo {` as a theme block and requires it to assign all 17
+ NOTE: roles, so a media-scoped block there fails the moment it is written. The
+ NOTE: test only scans `global.css` and `themes/*`, so an app stylesheet is the
+ NOTE: legal home for it.
+
+ NOTE: `html body.theme-limbo` rather than `body`: the theme's declaration is
+ NOTE: `body.theme-limbo`, which outranks a bare `body` no matter what a media
+ NOTE: query says. The extra element selector wins on specificity rather than
+ NOTE: on which stylesheet happens to be injected last.
+*/
+@media (max-width: 599px) {
+  /*
+    Two rows of 44px: the wordmark, then the places. The number is exact
+    because the pages below subtract it.
+  */
+  :global(html body.theme-limbo) {
+    --chrome-height: 88px;
+  }
+
+  .root {
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0;
+  }
+
+  .wordmark {
+    width: 100%;
+  }
+
+  /* The rule spans the word, not the full-width row the wordmark now fills. */
+  .wordmark::after {
+    inset-inline-end: auto;
+    width: 15.5ch;
+  }
+
+  .nav {
+    gap: 2ch;
+  }
+}
+
+/* Narrowest phones: tighten gap and tracking so all four section links stay on one row. */
+@media (max-width: 439px) {
+  .nav {
+    gap: 1.5ch;
+  }
+
+  .link {
+    letter-spacing: 0.03em;
+  }
+}

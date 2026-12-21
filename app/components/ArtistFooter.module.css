@@ -1,0 +1,102 @@
+/*
+  The colophon: one bar on the telephx surface, the end of the page.
+
+  The terminal's end-of-stream marker, which is what this bar always was. It
+  sits on `--tx-surface` under a 1px rule, the darker plane the desk rests on,
+  rather than inverted: an inverted ink bar on a grey desk is the loudest thing
+  on the page, and the end of a page should not be.
+*/
+
+/*
+  The bar's height, declared for the same reason `--chrome-height` is: the work
+  page fits a plate into "whatever the window has left", and the two elements it
+  has to subtract are this and the chrome. Derived from the padding and line
+  below rather than measured — one line-height plus a quarter of one above and
+  below it.
+
+ NOTE: THIS WAS 4.5 AND HAD TO CHANGE WITH THE MARKUP ABOVE IT. The old footer
+ NOTE: was two rows — a link row at 3.0 plus this bar at 1.5 — and
+ NOTE: `WorkPage.module.css` subtracts this number from `100dvh` in two places.
+ NOTE: Reducing the footer without reducing the constant does not misalign
+ NOTE: anything visibly; it silently reserves three line-heights that no longer
+ NOTE: exist, and every work page grows a scroll region it should not have.
+*/
+:global(body) {
+  --footer-height: calc(var(--theme-line-height-base) * 1.5rem);
+}
+
+.root {
+  display: flex;
+  align-items: baseline;
+  gap: 3ch;
+  padding-block: calc(var(--theme-line-height-base) * 0.25rem);
+  padding-inline: var(--page-trim);
+  background: var(--tx-surface);
+  color: var(--theme-text);
+  /* A shadow, not a border: `--footer-height` above is this bar's exact height. */
+  box-shadow: inset 0 1px 0 var(--theme-border);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.copyright {
+  /* Takes the slack, so EOF stays pinned to the right trim. */
+  margin-right: auto;
+}
+
+.eof {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+  The pause control. Type in the bar's own register, with a rule under it so it
+  reads as something to press and not as a third label.
+
+  The bar is 30px tall and the number is exact, so the button cannot be 44. The
+  pseudo-element is the target instead: it reaches above the bar, where there
+  is nothing else to press.
+*/
+.toggle {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -20px -1.5ch -6px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    text-decoration-thickness: 2px;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+/* The field is already still. A control that changes nothing is not shown. */
+@media (prefers-reduced-motion: reduce) {
+  .toggle {
+    display: none;
+  }
+}
+
+/* Narrow: EOF is the first thing to go. It is a flourish; the copyright is not. */
+@media (max-width: 479px) {
+  .eof,
+  .toggleObject {
+    display: none;
+  }
+}

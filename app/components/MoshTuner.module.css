@@ -1,0 +1,182 @@
+/*
+  The tuning panel.
+
+  A development instrument that happens to live inside a designed site, so it is
+  built in the site's own vocabulary rather than in a generic debug-overlay one:
+  the single mono, hard edges, a hairline, no fill behind text, no blur. The
+  system's rules do not stop applying because the audience is one person.
+*/
+
+.root {
+  position: fixed;
+  top: calc(var(--theme-line-height-base) * 1rem);
+  right: calc(var(--theme-line-height-base) * 1rem);
+  z-index: var(--z-index-page-modals);
+
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--theme-line-height-base) * 0.75rem);
+
+  width: min(22rem, calc(100vw - 2rem));
+  /*
+    Its own scroll region. Nine sliders plus their hints outrun a short window,
+    and a panel that pushes itself off the bottom of the screen is a panel with
+    controls you cannot reach.
+  */
+  max-height: calc(100dvh - var(--theme-line-height-base) * 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  padding: calc(var(--theme-line-height-base) * 0.75rem) 2ch;
+  background: var(--theme-background-modal);
+  color: var(--theme-text);
+  box-shadow: inset 0 0 0 2px var(--theme-border);
+  font-size: var(--font-size);
+  line-height: calc(var(--theme-line-height-base) * 1rem);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2ch;
+}
+
+.title {
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.close {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--theme-text);
+  opacity: 0.72;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    outline: 0;
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+  }
+}
+
+/* ── VARIANTS ──────────────────────────────────────────────────────────── */
+
+.variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1ch;
+}
+
+/*
+  Each variant is a different failure of the same codec, so they read as a row
+  of equals rather than as one primary and two alternates — no current state,
+  because pressing one and then moving a slider means none of them is true any
+  more, and a button still claiming to be selected would be lying.
+*/
+.variant {
+  padding: 0 1ch;
+  border: 0;
+  background: transparent;
+  color: var(--theme-text);
+  box-shadow: inset 0 0 0 1px var(--theme-border);
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    outline: 0;
+    box-shadow: inset 0 0 0 1px var(--theme-focused-foreground);
+    color: var(--theme-focused-foreground);
+  }
+}
+
+/* ── PARAMETERS ────────────────────────────────────────────────────────── */
+
+.params {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--theme-line-height-base) * 0.5rem);
+}
+
+.param {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.paramHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2ch;
+}
+
+.label {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+  color: var(--theme-focused-foreground);
+}
+
+/*
+  The hint, at the same ink as everything else and merely dimmed. A hairline
+  grey would be the obvious choice and would fail contrast — this text explains
+  what the control does and has to be readable, not decorative.
+*/
+.hint {
+  opacity: 0.72;
+  text-wrap: pretty;
+}
+
+/*
+  Native range input, restyled rather than rebuilt. A custom slider would need
+  its own keyboard handling, its own ARIA, and its own focus ring; the platform
+  one already has all three and only looks wrong.
+*/
+.slider {
+  width: 100%;
+  height: calc(var(--theme-line-height-base) * 1rem);
+  margin: 0;
+  background: transparent;
+  accent-color: var(--theme-focused-foreground);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--theme-focused-foreground);
+    outline-offset: 2px;
+  }
+}
+
+/* ── COPY ──────────────────────────────────────────────────────────────── */
+
+.copy {
+  padding: 0 1ch;
+  border: 0;
+  background: var(--theme-text);
+  color: var(--theme-background);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: calc(var(--theme-line-height-base) * 1.5rem);
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    outline: 0;
+    background: var(--theme-focused-foreground);
+    color: var(--theme-focused-text);
+  }
+}

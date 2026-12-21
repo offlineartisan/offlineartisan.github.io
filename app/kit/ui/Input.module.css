@@ -1,0 +1,92 @@
+.root {
+  position: relative;
+  display: block;
+}
+
+/*
+  The strip a field's name sits on. It took `--theme-border`, a rule colour:
+  a mid grey, which is the one ground neither the ink nor black reads on. On
+  limbo that was 4.03:1. The footer-strip role is a surface, made to carry
+  text.
+*/
+.label {
+  background: var(--theme-background-modal-footer);
+  display: block;
+}
+
+/*
+  The same treatment the text area gives its placeholder. It used to take
+  `--theme-overlay`, a scrim colour, which on a dark input reads at about
+  1.1:1: the words were there and could not be seen.
+*/
+.placeholder {
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.displayed {
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+  background: var(--theme-background-input);
+  box-shadow: inset 0 0 0 2px var(--theme-border);
+}
+
+.focused {
+  .block {
+    background: var(--theme-focused-foreground);
+    color: var(--theme-focused-text);
+  }
+
+  .placeholder {
+    background: var(--theme-focused-foreground);
+    color: var(--theme-focused-text);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.blink {
+  animation: blink 1s step-start 0s infinite;
+}
+
+.block {
+  display: inline-block;
+  min-width: 1ch;
+  background: var(--theme-text);
+  color: var(--theme-background);
+  height: calc(var(--font-size) * var(--theme-line-height-base));
+  vertical-align: bottom;
+}
+
+.inputContainer {
+  position: relative;
+  display: block;
+}
+
+.hidden {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  color: transparent;
+  background: transparent;
+  caret-color: transparent;
+  border: none;
+  outline: none;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  line-height: var(--theme-line-height-base);
+  font-size: var(--font-size);
+  font-family: inherit;
+
+  &:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0px 1000px var(--theme-focused-foreground) inset;
+  }
+}

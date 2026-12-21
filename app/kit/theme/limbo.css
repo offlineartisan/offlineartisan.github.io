@@ -1,0 +1,196 @@
+/*
+  limbo — Nicholas Bowen, published as offlineartisan.
+
+ AMENDED 2026-12-11 — THE PALETTE IS TELEPHX TEAL.
+
+  The site now wears the telephx system's teal colourway on its dark desk:
+  a warm grey desk under a dot grid, a teal hardware bar for the chrome, and
+  the system's own role mapping from colour roles onto the `--theme-*`
+  contract. The values below are the `body.colourway-teal` roles from
+  telephx's `bundle.css` (srcl 2.0.13), copied rather than referenced, because
+  this repo does not load that bundle. The `--theme-*` assignments are telephx's
+  own mapping block, so the site reads the roles exactly as the approved
+  design did.
+
+  The previous palette — the #05070a darkframe and the #8ef6ff signal cyan —
+  is retired with this pass. `LimboMosh` still screen-blends its cyan and
+  magenta over whatever ground is here; over a grey desk it reads weaker than
+  it did over near-black, and that is a tuning question for the effect rather
+  than for this file.
+
+  Contrast, measured:
+    ink on desk                 10.2:1
+    dim ink on desk              5.2:1
+    ink on surface (footer)     15.7:1
+    ink on surface-alt (tags)   12.8:1
+    panel text on teal bar       5.2:1
+    dim panel text on teal bar   4.5:1
+    select text on select fill   5.8:1
+    rule on desk                 2.5:1  (a hairline, not text)
+
+  Selection is the body class: <body className="theme-limbo ...">, set in
+  app/root.tsx.
+*/
+
+body.theme-limbo {
+  /* telephx teal, dark desk. Names keep the system's roles so a value here can
+     be checked against bundle.css by eye. */
+  --tx-canvas: #343635;
+  --tx-canvas-dot: #4a4c4a;
+  --tx-surface: #101211;
+  --tx-surface-alt: #232625;
+  --tx-surface-sunk: #060707;
+  --tx-ink: #ecebe4;
+  --tx-ink-dim: #a9aaa2;
+  --tx-rule: #70736c;
+  --tx-panel-face: #1f7a68;
+  --tx-panel-highlight: #3a8a7a;
+  --tx-panel-text: #ffffff;
+  --tx-panel-dim: #e8f1ef;
+  --tx-socket-hole: #050505;
+  --tx-key-face: #2f3837;
+  --tx-key-text: #ffffff;
+  --tx-select-bg: #4a9385;
+  --tx-select-text: #000000;
+  --tx-shadow: #00000080;
+
+  --theme-overlay: rgba(16, 18, 17, 0.62);
+  --theme-background: var(--tx-canvas);
+  --theme-background-modal: var(--tx-surface);
+  --theme-background-modal-footer: var(--tx-surface-alt);
+  --theme-background-input: var(--tx-surface-sunk);
+  --theme-border: var(--tx-rule);
+  --theme-border-subdued: var(--tx-surface-alt);
+  --theme-text: var(--tx-ink);
+  --theme-button: var(--tx-key-face);
+  --theme-button-text: var(--tx-key-text);
+  --theme-button-foreground: var(--tx-canvas-dot);
+  --theme-button-background: var(--tx-surface-alt);
+  --theme-focused-foreground: var(--tx-select-bg);
+  --theme-focused-foreground-subdued: var(--tx-surface-alt);
+  --theme-focused-text: var(--tx-select-text);
+  --theme-window-background: var(--tx-surface);
+  --theme-window-shadow: var(--tx-shadow);
+
+  /*
+    The desk's dot grid. Declared in this block rather than a second
+    `body.theme-limbo` rule, because the contract test reads every such block
+    as a theme and requires all seventeen roles in it.
+  */
+  background-image: radial-gradient(var(--tx-canvas-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+
+  /*
+    States stay as rules rather than fills: an underline under a link, and the
+    link chip `global.css` paints dropped. The one fill is the hover wash the
+    approved design kept, which is `--theme-border-subdued` and is set on the
+    links that want it.
+  */
+  --state-fill: transparent;
+  --state-on-fill: var(--theme-text);
+  --state-underline: underline;
+
+  /*
+    The height of this site's chrome. Not a theme role — it is a layout fact
+    about this site, so it is not named as one. It lives here rather than in the app
+    because the rules below need it too, and they can only be written here.
+  */
+  --chrome-height: calc(var(--theme-line-height-base) * 3rem);
+
+  /*
+    The page's left and right edge. One number for the chrome, every page and
+    the colophon, so the wordmark, the first card and the copyright start on
+    the same line at every width. Past 168ch the content stops growing and the
+    edges move in together.
+
+   NOTE: The percentage resolves where the token is used, against that
+   NOTE: element's containing block. Every element that reads it is a
+   NOTE: full-width block, so they all get the same number.
+  */
+  --page-trim: max(min(4ch, 6vw), calc((100% - 168ch) / 2));
+
+  /*
+    The type scale. Three sizes: the display line on the index, a section
+    heading, and the body. Everything that is not a heading stays at the body
+    size, which is the mono grid the rest of the system is drawn on.
+  */
+  --type-display: clamp(1.75rem, 0.95rem + 2.9vw, 3.25rem);
+  --type-heading: 1.375rem;
+
+  /*
+    A panel: the opaque surface text sits on when the field would otherwise
+    run behind it. The offset is flat and hard-edged with no blur, the same
+    rule the tool cards follow.
+  */
+  --panel-edge: inset 0 0 0 1px var(--theme-border);
+  --panel-offset: 4px 4px 0 0 var(--theme-window-shadow);
+
+  /* The movement of things that answer the pointer. */
+  --ease-step: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/*
+  Promote structural page layers above `LimboMosh` (`position: fixed; z-index: 0`).
+  Tree order handles stacking without adding `z-index` values, since the canvas
+  mounts first in `root.tsx`.
+*/
+
+body.theme-limbo header,
+body.theme-limbo footer,
+body.theme-limbo div:has(> main) {
+  position: relative;
+}
+
+/* Keep promoted page roots transparent so `LimboMosh` remains visible in gaps between panels. */
+body.theme-limbo div:has(> main) {
+  background: transparent;
+}
+
+/*
+  Page roots size their own box to a full viewport, but the chrome is a
+  sibling above them, so each is shorter by exactly its height — without this,
+  every page that would otherwise fit ships a dead scroll region one chrome
+  tall.
+
+ NOTE: `div[class]` is doing specificity work, not selection: the 100dvh comes
+ NOTE: from a CSS-module class, and an element selector alone cannot outweigh
+ NOTE: it. The `:has(> main)` is what actually picks the page roots.
+*/
+body.theme-limbo div[class]:has(> main) {
+  min-height: calc(100dvh - var(--chrome-height));
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   FOCUS
+
+   Hover on this site is a rule under a word. Focus cannot be the same rule:
+   the current section already carries one, so a keyboard user who tabbed to
+   it saw no change at all. Focus is a ring in the ink, which holds its
+   contrast on the desk, on a card and on the teal bar alike.
+
+  NOTE: The specificity is on purpose. The components clear the outline in
+  NOTE: their own `:focus-visible` rules, written when focus was a fill, and
+  NOTE: this has to outweigh a hashed class plus a pseudo-class without each
+  NOTE: of them being edited. The text fields are left out: they draw their
+  NOTE: own caret block.
+   ───────────────────────────────────────────────────────────────────────── */
+
+body.theme-limbo :is(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--theme-text);
+  outline-offset: 3px;
+}
+
+/*
+  Nothing moves for a reader who asked for stillness. The field keeps its own
+  rule for this in `LimboMosh.module.css`: it holds a settled frame.
+*/
+@media (prefers-reduced-motion: reduce) {
+  body.theme-limbo *,
+  body.theme-limbo *::before,
+  body.theme-limbo *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

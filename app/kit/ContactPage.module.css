@@ -1,0 +1,160 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--theme-background);
+  color: var(--theme-text);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/*
+  The panel arrives once: its offset starts wide and steps in to where it
+  rests. Stepped, not eased. Nothing on this site fades.
+*/
+@keyframes settle {
+  from {
+    box-shadow:
+      var(--panel-edge),
+      16px 16px 0 0 var(--theme-window-shadow);
+  }
+}
+
+/* A section heading, at the size the index gives its group names. */
+.heading {
+  margin: 0 0 calc(var(--theme-line-height-base) * 1.25rem) 0;
+  font-size: var(--type-heading);
+  font-weight: 400;
+  line-height: calc(var(--theme-line-height-base) * 1.5rem);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* The same edge and the same top as the index, so the pages do not jump. */
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: calc(var(--theme-line-height-base) * 1.5rem) var(--page-trim)
+    calc(var(--theme-line-height-base) * 3rem);
+}
+
+/*
+  The cards' vocabulary: the window surface, a hairline edge and the flat
+  offset, at the same four pixels.
+*/
+.panel {
+  display: block;
+  max-width: 56ch;
+  background: var(--theme-window-background);
+  box-shadow: var(--panel-edge), var(--panel-offset);
+  margin: 0;
+  padding: calc(var(--theme-line-height-base) * 1.25rem) min(3ch, 5vw)
+    calc(var(--theme-line-height-base) * 1.5rem);
+  animation: settle 480ms steps(4, end) 60ms both;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--theme-line-height-base) * 1.5rem);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--theme-line-height-base) * 1.5rem);
+}
+
+@media (min-width: 40em) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The same strip the text inputs give their labels. */
+.selectLabel {
+  display: block;
+  background: var(--theme-background-modal-footer);
+  margin-bottom: calc(var(--theme-line-height-base) * 0.5rem);
+}
+
+.error {
+  margin: 0.5ch 0 0 0;
+  color: var(--color-black);
+  background: var(--ansi-9-red);
+  display: inline-block;
+  padding: 0 1ch;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.submitRow {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--theme-line-height-base) * 1rem);
+}
+
+.errorSummary {
+  margin: 0;
+  padding: calc(var(--theme-line-height-base) * 0.5rem) 1.5ch;
+  background: var(--theme-text);
+  color: var(--theme-background);
+  font-weight: 700;
+}
+
+.confirmation {
+  padding: calc(var(--theme-line-height-base) * 1rem) 1.5ch;
+  box-shadow: inset 0 0 0 2px var(--theme-border);
+}
+
+.confirmationTitle {
+  margin: 0 0 0.5ch 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.confirmationText {
+  margin: 0;
+  opacity: 0.8;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  min-height: 44px;
+  padding: calc(var(--theme-line-height-base) * 1rem) var(--page-trim);
+  background: var(--tx-surface-alt);
+  box-shadow: inset 0 1px 0 0 var(--theme-border);
+  color: var(--theme-text);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+
+  /* The arrow goes the way the link does. */
+  & > span {
+    display: inline-block;
+    transition: transform 160ms var(--ease-step);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: var(--tx-surface-alt);
+    text-decoration: var(--state-underline);
+    text-underline-offset: var(--state-underline-offset);
+    text-decoration-thickness: var(--state-underline-thickness);
+    color: var(--state-on-fill);
+    outline-offset: -4px;
+  }
+
+  &:hover > span,
+  &:focus-visible > span {
+    transform: translateX(-3px);
+  }
+}

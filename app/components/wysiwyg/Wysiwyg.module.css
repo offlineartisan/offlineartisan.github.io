@@ -1,0 +1,672 @@
+/*
+  In-site WYSIWYG editor UI (dev-only).
+  Follows the site's limbo vocabulary: single mono, hard edges, hairlines,
+  opaque panels, and high-contrast teal accents.
+*/
+
+/* ── FLOATING LAUNCHER (WHEN EDIT MODE IS OFF) ─────────────────────────── */
+
+.launcher {
+  position: fixed;
+  right: 2ch;
+  bottom: calc(var(--theme-line-height-base) * 1rem);
+  z-index: var(--z-index-page-modals);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 1ch;
+  min-height: 40px;
+  padding: 0 1.75ch;
+  border: 0;
+  background: var(--tx-surface);
+  color: var(--theme-text);
+  box-shadow:
+    inset 0 0 0 2px var(--tx-panel-face),
+    4px 4px 0 0 var(--theme-window-shadow);
+  font-family: inherit;
+  font-size: var(--font-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition:
+    transform 140ms var(--ease-step),
+    box-shadow 140ms var(--ease-step),
+    background-color 140ms ease,
+    color 140ms ease;
+
+  &:hover,
+  &:focus-visible {
+    outline: 0;
+    background: var(--tx-panel-face);
+    color: var(--tx-panel-text);
+    transform: translate(-2px, -2px);
+    box-shadow:
+      inset 0 0 0 2px var(--theme-text),
+      6px 6px 0 0 var(--theme-window-shadow);
+  }
+}
+
+.launcherHint {
+  font-weight: 400;
+  opacity: 0.72;
+}
+
+/* ── FLOATING EDITORIAL DOCK (WHEN EDIT MODE IS ON) ────────────────────── */
+
+.dockWrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-index-page-modals);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  padding: 0 2ch calc(var(--theme-line-height-base) * 0.75rem);
+}
+
+.dock {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2ch;
+  width: min(100%, 110ch);
+  padding: 0.55rem 2ch;
+  background: var(--tx-surface);
+  color: var(--theme-text);
+  box-shadow:
+    inset 0 0 0 2px var(--tx-panel-face),
+    4px 4px 0 0 var(--theme-window-shadow);
+  font-size: var(--font-size);
+  line-height: calc(var(--theme-line-height-base) * 1rem);
+}
+
+.dockError {
+  pointer-events: auto;
+  width: min(100%, 110ch);
+  margin-bottom: 0.4rem;
+  padding: 0.5rem 2ch;
+  background: #3d1515;
+  color: #ffd7d7;
+  box-shadow:
+    inset 0 0 0 2px #d96b6b,
+    4px 4px 0 0 var(--theme-window-shadow);
+  font-size: 0.9em;
+}
+
+.dockGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25ch;
+  min-width: 0;
+}
+
+.dockTag {
+  padding: 0.1rem 0.9ch;
+  background: var(--tx-panel-face);
+  color: var(--tx-panel-text);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.dockFile {
+  color: var(--theme-text);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.dockBadge {
+  padding: 0.05rem 0.8ch;
+  background: var(--tx-surface-alt);
+  color: #e4c98d;
+  box-shadow: inset 0 0 0 1px var(--theme-border);
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dockStatus {
+  color: var(--tx-ink-dim);
+  font-size: 0.9em;
+}
+
+.dockStatusDirty {
+  color: #e4c98d;
+  font-size: 0.9em;
+}
+
+.dockStatusSaved {
+  color: #6cc5b2;
+  font-size: 0.9em;
+}
+
+/* Reserve breathing room below edited pages so the dock never hides the bottom controls. */
+.pagePad {
+  padding-bottom: 6.5rem;
+}
+
+/* ── BUTTONS & INPUTS ──────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75ch;
+  min-height: 32px;
+  padding: 0 1.2ch;
+  border: 0;
+  background: var(--tx-surface-alt);
+  color: var(--theme-text);
+  box-shadow: inset 0 0 0 1px var(--theme-border);
+  font-family: inherit;
+  font-size: 0.9em;
+  text-transform: uppercase;
+  letter-spacing: 0.75px;
+  cursor: pointer;
+
+  &:hover:not(:disabled),
+  &:focus-visible:not(:disabled) {
+    outline: 0;
+    box-shadow: inset 0 0 0 1px var(--theme-focused-foreground);
+    color: var(--theme-focused-foreground);
+  }
+
+  &:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+}
+
+.btnActive {
+  background: var(--tx-panel-face);
+  color: var(--tx-panel-text);
+  box-shadow: inset 0 0 0 1px var(--theme-text);
+
+  &:hover:not(:disabled),
+  &:focus-visible:not(:disabled) {
+    color: var(--tx-panel-text);
+    box-shadow: inset 0 0 0 1px var(--theme-text);
+  }
+}
+
+.btnPrimary {
+  background: var(--theme-text);
+  color: var(--tx-surface);
+  font-weight: 700;
+  box-shadow: none;
+
+  &:hover:not(:disabled),
+  &:focus-visible:not(:disabled) {
+    outline: 0;
+    background: var(--theme-focused-foreground);
+    color: var(--theme-focused-text);
+    box-shadow: none;
+  }
+}
+
+.btnDanger {
+  &:hover:not(:disabled),
+  &:focus-visible:not(:disabled) {
+    box-shadow: inset 0 0 0 1px #e07a7a;
+    color: #f49b9b;
+  }
+}
+
+.btnSmall {
+  min-height: 26px;
+  padding: 0 0.85ch;
+  font-size: 0.8em;
+}
+
+.input,
+.select {
+  min-height: 32px;
+  padding: 0.2rem 1ch;
+  border: 0;
+  border-radius: 0;
+  background: var(--theme-background-input);
+  color: var(--theme-text);
+  box-shadow: inset 0 0 0 1px var(--theme-border);
+  font-family: inherit;
+  font-size: 0.9em;
+
+  &:focus {
+    outline: 0;
+    box-shadow: inset 0 0 0 2px var(--theme-focused-foreground);
+  }
+}
+
+/* ── IN-PLACE EDITABLE TEXT SURFACES ───────────────────────────────────── */
+
+.editable {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.1rem 0.45ch;
+  margin-inline: -0.45ch;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-transform: inherit;
+  resize: none;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: box-shadow 120ms ease, background-color 120ms ease;
+
+  &:hover {
+    box-shadow: inset 0 0 0 1px var(--theme-border);
+    background: rgba(74, 147, 133, 0.08);
+  }
+
+  &:focus {
+    outline: 0;
+    box-shadow: inset 0 0 0 1px var(--theme-focused-foreground);
+    background: var(--theme-background-input);
+  }
+}
+
+.editableInline {
+  display: inline-block;
+  min-width: 4ch;
+  margin: 0;
+  padding: 0 0.4ch;
+  border: 0;
+  background: rgba(74, 147, 133, 0.08);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  box-shadow: inset 0 0 0 1px var(--theme-border);
+
+  &:focus {
+    outline: 0;
+    box-shadow: inset 0 0 0 1px var(--theme-focused-foreground);
+    background: var(--theme-background-input);
+  }
+}
+
+.richEditable {
+  min-height: 1.5em;
+  padding: 0.15rem 0.5ch;
+  margin-inline: -0.5ch;
+  outline: 0;
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: box-shadow 120ms ease, background-color 120ms ease;
+
+  &:hover {
+    box-shadow: inset 0 0 0 1px var(--theme-border);
+    background: rgba(74, 147, 133, 0.07);
+  }
+
+  &:focus {
+    box-shadow: inset 0 0 0 1px var(--theme-focused-foreground);
+    background: rgba(6, 7, 7, 0.65);
+  }
+
+  &:empty::before {
+    content: attr(data-placeholder);
+    color: var(--tx-ink-dim);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+
+/* ── CARD / SECTION INLINE EDIT CHROME (HOME & ABOUT) ──────────────────── */
+
+.cardToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75ch;
+  margin: -0.25rem calc(var(--card-pad, 3ch) * -1) 0.5rem;
+  padding: 0.4rem var(--card-pad, 3ch);
+  background: var(--tx-surface-alt);
+  box-shadow: inset 0 -1px 0 0 var(--theme-border);
+}
+
+.cardIndex {
+  color: var(--tx-ink-dim);
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5ch;
+}
+
+.settingsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18ch, 1fr));
+  gap: 0.5rem 1.25ch;
+  margin: 0.4rem 0 0.5rem;
+  padding: 0.6rem 1.25ch;
+  background: var(--tx-surface-alt);
+  box-shadow: inset 0 0 0 1px var(--theme-border);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.fieldLabel {
+  color: var(--tx-ink-dim);
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.75px;
+}
+
+.subListRow {
+  display: grid;
+  grid-template-columns: minmax(12ch, 18ch) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.4rem 1ch;
+  padding: 0.35rem 0;
+  box-shadow: inset 0 -1px 0 0 var(--theme-border-subdued);
+}
+
+.subListRowWide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.4rem 1ch;
+  padding: 0.35rem 0;
+}
+
+.rowBtns {
+  display: flex;
+  align-items: center;
+  gap: 0.4ch;
+}
+
+.sectionEditBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1ch;
+  margin-top: 0.5rem;
+}
+
+.addCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 12rem;
+  padding: 1.5rem 2ch;
+  border: 0;
+  background: rgba(16, 18, 17, 0.78);
+  color: var(--theme-text);
+  box-shadow: inset 0 0 0 2px var(--theme-border);
+  font-family: inherit;
+  font-size: var(--font-size);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    outline: 0;
+    background: var(--tx-surface);
+    color: var(--theme-focused-foreground);
+    box-shadow: inset 0 0 0 2px var(--theme-focused-foreground);
+  }
+}
+
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5ch;
+}
+
+.tagChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6ch;
+  padding: 0.1rem 0.75ch;
+  background: var(--tx-surface-alt);
+  color: var(--theme-text);
+  box-shadow: inset 0 0 0 1px var(--theme-border);
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tagRemove {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tx-ink-dim);
+  font: inherit;
+  cursor: pointer;
+
+  &:hover {
+    color: #f49b9b;
+  }
+}
+
+/* ── DOCS WYSIWYG TOOLBAR & BLOCKS ─────────────────────────────────────── */
+
+.docToolbar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25ch;
+  margin: calc(var(--line, 1.25rem) * -2) calc(var(--pad, 3ch) * -1) calc(var(--line, 1.25rem) * 1.5);
+  padding: 0.65rem var(--pad, 3ch);
+  background: var(--tx-surface-alt);
+  box-shadow: inset 0 -1px 0 0 var(--theme-border);
+}
+
+.toolCluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45ch;
+}
+
+.toolSep {
+  width: 1px;
+  height: 20px;
+  margin: 0 0.4ch;
+  background: var(--theme-border);
+}
+
+.docSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem 2.5ch;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .docSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.markdownSource {
+  width: 100%;
+  min-height: 68vh;
+  padding: 1rem 2ch;
+  border: 0;
+  background: var(--theme-background-input);
+  color: var(--theme-text);
+  box-shadow: inset 0 0 0 1px var(--theme-border);
+  font-family: inherit;
+  font-size: var(--font-size);
+  line-height: 1.5rem;
+  resize: vertical;
+  tab-size: 2;
+
+  &:focus {
+    outline: 0;
+    box-shadow: inset 0 0 0 2px var(--theme-focused-foreground);
+  }
+}
+
+.blockWrap {
+  position: relative;
+  padding: 0.35rem 0.75ch 0.35rem 1ch;
+  margin-inline: -1ch;
+  box-shadow: inset 2px 0 0 0 transparent;
+  transition: box-shadow 120ms ease;
+
+  &:hover,
+  &:focus-within {
+    box-shadow: inset 2px 0 0 0 var(--theme-border);
+  }
+}
+
+.blockActive {
+  box-shadow: inset 2px 0 0 0 var(--theme-focused-foreground);
+}
+
+.blockHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.75ch;
+  margin-bottom: 0.3rem;
+  opacity: 0.45;
+  transition: opacity 120ms ease;
+}
+
+.blockWrap:hover .blockHeader,
+.blockWrap:focus-within .blockHeader,
+.blockActive .blockHeader {
+  opacity: 1;
+}
+
+.blockKind {
+  color: var(--tx-ink-dim);
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.75px;
+}
+
+.codeEditorWrap {
+  border: 1px solid var(--theme-border);
+  background: var(--tx-surface-sunk);
+}
+
+.codeEditorHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1ch;
+  padding: 0.35rem 1.5ch;
+  background: var(--tx-surface-alt);
+  border-bottom: 1px solid var(--theme-border);
+}
+
+.codeEditorArea {
+  display: block;
+  width: 100%;
+  min-height: 4.5rem;
+  padding: 0.75rem 2ch;
+  border: 0;
+  background: var(--tx-surface-sunk);
+  color: var(--theme-text);
+  font-family: inherit;
+  font-size: var(--font-size);
+  line-height: 1.45rem;
+  white-space: pre;
+  overflow-x: auto;
+  resize: vertical;
+  tab-size: 4;
+
+  &:focus {
+    outline: 0;
+  }
+}
+
+.tableControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5ch;
+  margin-top: 0.4rem;
+}
+
+.cellEditable {
+  min-width: 6ch;
+  min-height: 1.4em;
+  outline: 0;
+
+  &:focus {
+    background: var(--theme-background-input);
+    box-shadow: inset 0 0 0 1px var(--theme-focused-foreground);
+  }
+}
+
+.listItemRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75ch;
+}
+
+.listItemBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.insertBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5ch;
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  box-shadow: inset 0 1px 0 0 var(--theme-border-subdued);
+}
+
+.insertLabel {
+  color: var(--tx-ink-dim);
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.75px;
+  margin-right: 0.5ch;
+}
+
+.htmlPreview {
+  padding: 0.5rem 1ch;
+  margin-bottom: 0.4rem;
+  background: var(--tx-surface-alt);
+  box-shadow: inset 0 0 0 1px var(--theme-border-subdued);
+}
+
+.notice {
+  padding: 0.5rem 1.25ch;
+  margin-bottom: 1rem;
+  background: var(--tx-surface-alt);
+  color: #e4c98d;
+  box-shadow: inset 0 0 0 1px var(--theme-border);
+  font-size: 0.88em;
+}
