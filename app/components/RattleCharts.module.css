@@ -1,0 +1,440 @@
+/* Data charts styled directly in offlineartisan.github.io's Telephx Teal / Limbo vocabulary. */
+
+.card {
+  --chart-opt: #6cc5b2;
+  --chart-alt: #a5dfe6;
+  --chart-warn: #e3a9d8;
+  --chart-note: #e4c98d;
+
+  border: 1px solid var(--theme-border);
+  background: var(--tx-surface);
+}
+
+.barHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2ch;
+  padding: 0.65rem 2ch;
+  background: var(--tx-surface-alt);
+  box-shadow: inset 0 -1px 0 0 var(--theme-border);
+}
+
+.barTitle {
+  margin: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.barMeta {
+  margin: 0;
+  color: var(--tx-ink-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.body {
+  padding: 1.1rem 2ch 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2.5ch;
+  color: var(--tx-ink-dim);
+  font-size: 0.92rem;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8ch;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  flex: none;
+}
+
+.swatchBase {
+  background: var(--theme-border);
+}
+
+.swatchOpt {
+  background: var(--chart-opt);
+}
+
+.swatchAlt {
+  background: var(--chart-alt);
+}
+
+.swatchWarn {
+  background: var(--chart-warn);
+}
+
+.swatchNote {
+  background: var(--chart-note);
+}
+
+/* ── HORIZONTAL NORMALIZED / SHARED-SCALE BARS ─────────────────────────── */
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.row + .row {
+  padding-top: 0.85rem;
+  box-shadow: inset 0 1px 0 0 var(--theme-border-subdued);
+}
+
+.rowTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 2ch;
+}
+
+.rowName {
+  font-weight: 700;
+  color: var(--theme-text);
+}
+
+.rowSub {
+  color: var(--tx-ink-dim);
+  margin-left: 1.5ch;
+  font-weight: 400;
+}
+
+.rowBadge {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--chart-opt);
+}
+
+.rowBadgeAlt {
+  color: var(--chart-alt);
+}
+
+.rowBadgeWarn {
+  color: var(--chart-warn);
+}
+
+.trackLine {
+  display: grid;
+  grid-template-columns: 11ch minmax(0, 1fr) 12ch;
+  align-items: center;
+  gap: 1.5ch;
+}
+
+.trackLineWide {
+  display: grid;
+  grid-template-columns: 22ch minmax(0, 1fr) 15ch;
+  align-items: center;
+  gap: 1.5ch;
+}
+
+.trackLabel {
+  color: var(--tx-ink-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trackLabelStrong {
+  color: var(--theme-text);
+  font-weight: 700;
+}
+
+.track {
+  position: relative;
+  height: 1.05rem;
+  background: var(--tx-surface-sunk);
+  box-shadow: inset 0 0 0 1px var(--theme-border-subdued);
+}
+
+.fill {
+  height: 100%;
+  min-width: 3px;
+}
+
+.fillBase {
+  background: var(--theme-border);
+}
+
+.fillOpt {
+  background: var(--chart-opt);
+}
+
+.fillAlt {
+  background: var(--chart-alt);
+}
+
+.fillWarn {
+  background: var(--chart-warn);
+}
+
+.trackVal {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--theme-text);
+}
+
+.trackValDim {
+  color: var(--tx-ink-dim);
+}
+
+/* ── TABS (MRTKLIB HARDWARE / BACKEND SWITCHER) ────────────────────────── */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1ch;
+  padding: 0.65rem 2ch;
+  background: var(--tx-surface-sunk);
+  box-shadow: inset 0 -1px 0 0 var(--theme-border);
+}
+
+.tab {
+  min-height: 38px;
+  padding: 0 1.6ch;
+  border: 1px solid var(--theme-border);
+  background: var(--tx-surface);
+  color: var(--tx-ink-dim);
+  font: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-step),
+    box-shadow 160ms var(--ease-step);
+
+  &:hover {
+    color: var(--theme-text);
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0 0 var(--theme-window-shadow);
+  }
+}
+
+.tabActive {
+  background: var(--tx-surface-alt);
+  border-color: var(--chart-opt);
+  color: var(--theme-text);
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 0 var(--chart-opt);
+}
+
+/* ── SPECTRUM REFERENCE LINE ───────────────────────────────────────────── */
+
+.spectrumWrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.spectrumAxis {
+  display: grid;
+  grid-template-columns: 18ch minmax(0, 1fr) 12ch;
+  gap: 1.5ch;
+  color: var(--tx-ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.axisScale {
+  position: relative;
+  height: 1.4rem;
+}
+
+.axisTick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 0.85rem;
+}
+
+.axisTickOne {
+  color: var(--chart-note);
+  font-weight: 700;
+}
+
+.spectrumRow {
+  display: grid;
+  grid-template-columns: 18ch minmax(0, 1fr) 12ch;
+  align-items: center;
+  gap: 1.5ch;
+}
+
+.spectrumTrack {
+  position: relative;
+  height: 1.55rem;
+  background: var(--tx-surface-sunk);
+  box-shadow: inset 0 0 0 1px var(--theme-border-subdued);
+}
+
+.refLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 25%;
+  width: 2px;
+  background: var(--chart-note);
+  z-index: 2;
+}
+
+.barStack {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  padding-block: 3px;
+}
+
+.subFill {
+  height: 8px;
+  min-width: 3px;
+}
+
+.subFillThin {
+  height: 5px;
+  min-width: 3px;
+  opacity: 0.85;
+}
+
+/* ── SVG DUAL PLOT (CYCFI/Q #110) ──────────────────────────────────────── */
+
+.dualSvg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5ch;
+}
+
+.plotBox {
+  border: 1px solid var(--theme-border-subdued);
+  background: var(--tx-surface-sunk);
+  padding: 0.75rem 1.25ch 0.6rem;
+}
+
+.plotLabel {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.plotLabelWarn {
+  color: var(--chart-warn);
+}
+
+.plotLabelOpt {
+  color: var(--chart-opt);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ── INLINE COMPACT TABLE ──────────────────────────────────────────────── */
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--theme-border-subdued);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 0.45rem 1.2ch;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  background: var(--tx-surface-alt);
+  font-weight: 700;
+}
+
+.table tbody tr + tr td {
+  box-shadow: inset 0 1px 0 0 var(--theme-border-subdued);
+}
+
+.num {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.optText {
+  color: var(--chart-opt);
+  font-weight: 700;
+}
+
+.warnText {
+  color: var(--chart-warn);
+  font-weight: 700;
+}
+
+.foot {
+  margin: 0;
+  padding: 0.65rem 2ch;
+  box-shadow: inset 0 1px 0 0 var(--theme-border-subdued);
+  color: var(--tx-ink-dim);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 780px) {
+  .dualSvg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trackLineWide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .trackVal {
+    text-align: left;
+  }
+
+  .spectrumAxis {
+    display: none;
+  }
+
+  .spectrumRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .trackLine {
+    grid-template-columns: 9ch minmax(0, 1fr) 9.5ch;
+    gap: 1ch;
+  }
+}

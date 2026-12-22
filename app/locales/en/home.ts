@@ -1,7 +1,7 @@
 export const home = {
   meta: {
-    title: 'offlineartisan',
+    title: 'rattlecage — offlineartisan',
     description:
-      'Desktop UI, audio DSP, live shaders, TouchDesigner tools, and coding-agent workflows by offlineartisan.',
+      'Independent fork of Anthropic’s Rattle for proving, optimizing, and backporting DSP kernels into C, C++, Rust, and Python, with merged upstream case studies.',
   },
 };
