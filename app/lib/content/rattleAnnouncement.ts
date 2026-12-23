@@ -53,7 +53,6 @@ export interface SpectrumRow {
   readonly rattleX: number;
   readonly rustX: number;
   readonly note: string;
-  readonly ledgerUrl: string;
 }
 
 export interface RubatoRow {
@@ -290,49 +289,42 @@ export const SPECTRUM_ROWS: readonly SpectrumRow[] = [
     rattleX: 3.63,
     rustX: 1.52,
     note: '8-channel biquad/filter batching',
-    ledgerUrl: `${REPO_URL}/blob/archive/pre-slim-2026-12/dsp_flow/miniaudio/FLOW_LEDGER.md`,
   },
   {
     library: 'fundsp',
     rattleX: 2.88,
     rustX: 1.95,
     note: 'Scalar and SIMD filter suite',
-    ledgerUrl: `${REPO_URL}/blob/archive/pre-slim-2026-12/dsp_flow/fundsp/FLOW_LEDGER.md`,
   },
   {
     library: 'DaisySP',
     rattleX: 2.84,
     rustX: 2.68,
     note: '8-channel audio filter banks',
-    ledgerUrl: `${REPO_URL}/blob/archive/pre-slim-2026-12/dsp_flow/daisysp/FLOW_LEDGER.md`,
   },
   {
     library: 'rnnoise (DSP only)',
     rattleX: 1.82,
     rustX: 1.52,
     note: '6-kernel frame without RNN (9.18 → 5.04 µs)',
-    ledgerUrl: `${REPO_URL}/blob/archive/pre-slim-2026-12/dsp_flow/rnnoise/FLOW_LEDGER.md`,
   },
   {
     library: 'stmlib & Plaits',
     rattleX: 1.33,
     rustX: 1.34,
     note: 'Scalar DSP & oscillator helpers',
-    ledgerUrl: `${REPO_URL}/blob/archive/pre-slim-2026-12/dsp_flow/stmlib_plaits/FLOW_LEDGER.md`,
   },
   {
     library: 'pffft',
     rattleX: 0.7,
     rustX: 0.66,
     note: 'Slower than hand-tuned AVX2+FMA C99 (107.6 vs 75.4 µs)',
-    ledgerUrl: `${REPO_URL}/blob/archive/pre-slim-2026-12/dsp_flow/pffft/FLOW_LEDGER.md`,
   },
   {
     library: 'libblur',
     rattleX: 0.33,
     rustX: 0.08,
     note: 'Slower than upstream tuned SIMD',
-    ledgerUrl: `${REPO_URL}/blob/archive/pre-slim-2026-12/dsp_flow/libblur/FLOW_LEDGER.md`,
   },
 ];
 

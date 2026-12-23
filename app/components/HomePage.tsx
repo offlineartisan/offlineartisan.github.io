@@ -283,17 +283,13 @@ export function HomePage() {
                   <th>Library</th>
                   <th className={styles.numCell}>Rattle AVX2</th>
                   <th className={styles.numCell}>Plain Rust</th>
-                  <th>Notes &amp; archived ledger</th>
+                  <th>Notes</th>
                 </tr>
               </thead>
               <tbody>
                 {SPECTRUM_ROWS.map((row) => (
                   <tr key={row.library}>
-                    <td>
-                      <a className={styles.inlineLink} href={row.ledgerUrl} rel="noopener noreferrer">
-                        {row.library}
-                      </a>
-                    </td>
+                    <td>{row.library}</td>
                     <td
                       className={styles.numCell}
                       style={{color: row.rattleX < 1 ? '#e3a9d8' : '#6cc5b2', fontWeight: 700}}
