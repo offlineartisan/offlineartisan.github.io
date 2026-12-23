@@ -66,7 +66,7 @@ export interface RubatoRow {
 
 export const REPO_URL = 'https://github.com/offlineartisan/rattlecage';
 export const UPSTREAM_DOC_URL = `${REPO_URL}/blob/main/docs/announcement/UPSTREAM.md`;
-export const THREAT_MODEL_URL = `${REPO_URL}/blob/main/rattle/docs/THREAT_MODEL.md`;
+export const THREAT_MODEL_URL = 'https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md';
 export const ANTHROPIC_RATTLE_URL = 'https://github.com/anthropics/rattle';
 
 export const SUMMARY_STATS = [
@@ -81,20 +81,19 @@ export const SUMMARY_STATS = [
     detail: '@rattle_dsp_proofs//dsp_core via Bazel',
   },
   {
-    value: '3',
+    value: '4',
     label: 'Agent skills',
-    detail: 'rattlecage-scout · rattlecage · rattlecage-synth',
+    detail: 'rattlecage-scout · rattlecage · rattlecage-synth · rattlecage-pr',
   },
   {
     value: 'Bash',
     label: 'First-run setup',
-    detail: 'Sparse checkout · no API key required',
+    detail: 'One git clone · no API key required',
   },
 ] as const;
 
-export const QUICKSTART_SNIPPET = `git clone --depth 1 --filter=blob:none --sparse ${REPO_URL}.git
+export const QUICKSTART_SNIPPET = `git clone --depth 1 ${REPO_URL}.git
 cd rattlecage
-git sparse-checkout set .agents demo docs proofs skills
 ./start
 ./start install`;
 
@@ -102,6 +101,7 @@ export const SKILL_PROMPTS = [
   {label: 'Scout', prompt: 'Use rattlecage to scout for improvements.'},
   {label: 'Optimize', prompt: 'Put this repo in a rattlecage and speed up the resampler.'},
   {label: 'Synth', prompt: 'Create a rattlecage synth with a warm bass and a filter sweep.'},
+  {label: 'Pull request', prompt: 'Open a rattlecage PR for this fix.'},
 ] as const;
 
 export const WAVELIB_ROWS: readonly WavelibRow[] = [
