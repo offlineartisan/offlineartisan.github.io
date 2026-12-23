@@ -86,14 +86,6 @@
   text-wrap: pretty;
 }
 
-.sublead {
-  margin: 0;
-  max-width: 82ch;
-  color: var(--tx-ink-dim);
-  line-height: 1.55rem;
-  text-wrap: pretty;
-}
-
 /* ── ACTION KEYS ───────────────────────────────────────────────────────── */
 
 .actions {

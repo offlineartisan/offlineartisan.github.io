@@ -45,24 +45,17 @@ export function HomePage() {
       <main className={styles.main} id="content">
         {/* ── HERO ──────────────────────────────────────────────────────── */}
         <section className={`${styles.panel} ${styles.hero}`} aria-labelledby="announcement-title">
-          <p className={styles.kicker}>
-            Announcement · 2026-12-22 · Independent fork of Anthropic’s Rattle (unaffiliated)
-          </p>
+          <p className={styles.kicker}>Announcement · 2026-12-22</p>
           <h1 className={styles.title} id="announcement-title">
             rattlecage
           </h1>
           <p className={styles.lead}>
-            A repeatable workflow for proving, optimizing, and backporting hot digital signal processing
-            kernels into each library’s own native language — C, C++, Rust, or Python — built around a
-            standalone 152 KB proof module, direct C FFI verification, Target Sheets, and honest
-            cross-architecture benchmarks.
-          </p>
-          <p className={styles.sublead}>
-            Built on an independent fork of Anthropic’s Apache-2.0 research preview{' '}
+            Agent skills and tools for proving, optimizing, and backporting hot digital signal processing
+            kernels into each library’s own native language — C, C++, Rust, or Python. They work with{' '}
             <a className={styles.inlineLink} href={ANTHROPIC_RATTLE_URL} rel="noopener noreferrer">
-              anthropics/rattle
+              Rattle
             </a>
-            , whose proofs reach x86-64 machine code. Not affiliated with or endorsed by Anthropic.
+            , Anthropic’s open-source language whose proofs reach x86-64 machine code.
           </p>
 
           <div className={styles.actions}>
