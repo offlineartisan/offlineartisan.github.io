@@ -8,7 +8,6 @@ import {Link} from 'react-router';
 import {
   CycfiEnvelopeChart,
   MrtklibChart,
-  SpeedupSpectrumChart,
   WavelibChart,
 } from './RattleCharts';
 import {
@@ -18,7 +17,6 @@ import {
   ROADMAP_STEPS,
   RUBATO_ROWS,
   SKILL_PROMPTS,
-  SPECTRUM_ROWS,
   SUMMARY_STATS,
   THREAT_MODEL_URL,
   UPSTREAM_DOC_URL,
@@ -258,51 +256,19 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* ── HONEST BENCHMARKS ─────────────────────────────────────────── */}
+        {/* ── WHEN NOT TO PATCH ─────────────────────────────────────────── */}
         <section className={styles.panel} aria-labelledby="benchmarks">
           <div className={styles.sectionHead}>
             <h2 className={styles.sectionTitle} id="benchmarks">
-              Honest benchmarks — including where Rattle is slower
+              When we don’t patch
             </h2>
-            <p className={styles.kicker}>Kernel suites vs shipped upstream · Ryzen 9 7900X3D</p>
           </div>
           <p className={styles.prose}>
-            When upstream already ships hand-tuned SIMD (such as <code className={styles.inlineCode}>pffft</code>{' '}
-            or <code className={styles.inlineCode}>libblur</code>) or delegates to Apple Accelerate / BLAS,
-            Rattle can be slower — and the right decision is not to patch.
+            Some libraries came out slower with Rattle and we left them alone.{' '}
+            <code className={styles.inlineCode}>pffft</code> and{' '}
+            <code className={styles.inlineCode}>libblur</code>, for example, already ship well-tuned SIMD. When
+            upstream has hand-tuned code or uses Apple Accelerate or BLAS, the right answer is often not to patch.
           </p>
-
-          <div style={{marginTop: '1.15rem'}}>
-            <SpeedupSpectrumChart />
-          </div>
-
-          <div className={styles.tableFrame} style={{marginTop: '1.15rem'}}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Library</th>
-                  <th className={styles.numCell}>Rattle AVX2</th>
-                  <th className={styles.numCell}>Plain Rust</th>
-                  <th>Notes</th>
-                </tr>
-              </thead>
-              <tbody>
-                {SPECTRUM_ROWS.map((row) => (
-                  <tr key={row.library}>
-                    <td>{row.library}</td>
-                    <td
-                      className={styles.numCell}
-                      style={{color: row.rattleX < 1 ? '#e3a9d8' : '#6cc5b2', fontWeight: 700}}
-                    >
-                      {row.rattleX.toFixed(2)}×
-                    </td>
-                    <td className={styles.numCell}>{row.rustX.toFixed(2)}×</td>
-                    <td style={{color: 'var(--tx-ink-dim)'}}>{row.note}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
         </section>
 
         {/* ── QUICKSTART (BASH ONLY) ────────────────────────────────────── */}
@@ -317,7 +283,7 @@ export function HomePage() {
           <div className={styles.twoCol}>
             <div className={styles.terminal}>
               <div className={styles.terminalBar}>
-                <span className={styles.terminalLabel}>Sparse clone, offline check &amp; skill install</span>
+                <span className={styles.terminalLabel}>Clone, offline check &amp; skill install</span>
                 <button
                   type="button"
                   className={styles.copyBtn}

@@ -10,7 +10,6 @@ import {
   MRTK_FFI_ROWS,
   MRTK_M4_ROWS,
   MRTK_M6_ROWS,
-  SPECTRUM_ROWS,
   WAVELIB_ROWS,
 } from '~/lib/content/rattleAnnouncement';
 
@@ -481,87 +480,6 @@ export function CycfiEnvelopeChart() {
       <figcaption className={styles.foot}>
         Above ~60 µs the cubic matches std::exp closely, so typical millisecond tests pass. Reproducible
         offline with ./start or against pinned C++20 source with ./demo/run.sh --quick.
-      </figcaption>
-    </figure>
-  );
-}
-
-/** Honest speedup spectrum across 7 library kernel suites vs shipped upstream on Ryzen 9 7900X3D. */
-export function SpeedupSpectrumChart() {
-  const maxX = 4.0;
-  return (
-    <figure className={styles.card}>
-      <div className={styles.barHead}>
-        <p className={styles.barTitle}>Kernel suite speedups vs shipped upstream (higher is faster)</p>
-        <p className={styles.barMeta}>AMD Ryzen 9 7900X3D · 1.0× reference line</p>
-      </div>
-      <div className={styles.body}>
-        <div className={styles.legend}>
-          <span className={styles.legendItem}>
-            <span className={`${styles.swatch} ${styles.swatchOpt}`} aria-hidden="true" />
-            Proved Rattle AVX2 (faster than upstream)
-          </span>
-          <span className={styles.legendItem}>
-            <span className={`${styles.swatch} ${styles.swatchWarn}`} aria-hidden="true" />
-            Proved Rattle AVX2 (slower than upstream)
-          </span>
-          <span className={styles.legendItem}>
-            <span className={`${styles.swatch} ${styles.swatchAlt}`} aria-hidden="true" />
-            Plain Rust backport
-          </span>
-          <span className={styles.legendItem}>
-            <span className={`${styles.swatch} ${styles.swatchNote}`} aria-hidden="true" />
-            1.0× shipped upstream
-          </span>
-        </div>
-
-        <div className={styles.spectrumWrap}>
-          <div className={styles.spectrumAxis} aria-hidden="true">
-            <span />
-            <div className={styles.axisScale}>
-              {[0, 1, 2, 3, 4].map((tick) => (
-                <span
-                  key={tick}
-                  className={tick === 1 ? `${styles.axisTick} ${styles.axisTickOne}` : styles.axisTick}
-                  style={{left: `${(tick / maxX) * 100}%`}}
-                >
-                  {tick}.0×
-                </span>
-              ))}
-            </div>
-            <span />
-          </div>
-
-          {SPECTRUM_ROWS.map((row) => {
-            const slow = row.rattleX < 1.0;
-            return (
-              <div className={styles.spectrumRow} key={row.library}>
-                <span className={slow ? styles.warnText : styles.rowName}>{row.library}</span>
-                <div className={styles.spectrumTrack}>
-                  <span className={styles.refLine} aria-hidden="true" />
-                  <div className={styles.barStack}>
-                    <div
-                      className={`${styles.subFill} ${slow ? styles.fillWarn : styles.fillOpt}`}
-                      style={{width: `${Math.min(100, (row.rattleX / maxX) * 100).toFixed(1)}%`}}
-                    />
-                    <div
-                      className={`${styles.subFillThin} ${styles.fillAlt}`}
-                      style={{width: `${Math.min(100, (row.rustX / maxX) * 100).toFixed(1)}%`}}
-                    />
-                  </div>
-                </div>
-                <span className={styles.trackVal}>
-                  <span className={slow ? styles.warnText : styles.optText}>{row.rattleX.toFixed(2)}×</span>
-                  <span className={styles.trackValDim}> / {row.rustX.toFixed(2)}×</span>
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-      <figcaption className={styles.foot}>
-        Total kernel-suite time compared against upstream builds compiled with their own flags (not whole-app
-        timings). Several wins use 8-channel batching; pffft and libblur are slower than tuned upstream SIMD.
       </figcaption>
     </figure>
   );
