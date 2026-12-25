@@ -1,5 +1,6 @@
 import GithubSlugger from 'github-slugger';
 import type {Element, ElementContent, Root, RootContent} from 'hast';
+import {toHtml} from 'hast-util-to-html';
 import {toString} from 'hast-util-to-string';
 import rehypeRaw from 'rehype-raw';
 import rehypeSanitize from 'rehype-sanitize';
@@ -11,12 +12,29 @@ import type {Highlighter} from 'shiki';
 import {unified} from 'unified';
 import {SKIP, visit} from 'unist-util-visit';
 
-/**
- * Shared build-time Markdown-to-HAST helpers used by synced tool docs and
- * site articles. Runs only during prerendering and dev; never ships to browsers.
- */
+import readme from '../../content/rattlecage.md?raw';
 
-export interface RenderLabels {
+// Build-time only. Keep the Markdown parser and highlighter out of client bundles.
+export async function renderReadme(repository: string, labels: RenderLabels) {
+  const tree = await parseMarkdown(readme);
+  const sections = indexHeadings(tree);
+
+  // Keep fragment links on this page. Relative paths belong to the GitHub checkout.
+  visit(tree, 'element', (node) => {
+    const {href} = node.properties;
+    if (node.tagName !== 'a' || typeof href !== 'string' || /^(#|\/|[a-z]+:)/i.test(href)) return;
+    const kind = href.endsWith('/') ? 'tree' : 'blob';
+    node.properties.href = `${repository}/${kind}/main/${href}`;
+  });
+
+  markInlineCode(tree);
+  frameTables(tree, labels);
+  await colourCode(tree, labels);
+  linkHeadings(tree);
+  return {html: toHtml(tree), sections};
+}
+
+interface RenderLabels {
   /** The accessible name of a table's scrolling frame. `n` counts from 1. */
   table: (n: number) => string;
   /** The accessible name of a code block's frame. `lang` is the fence's own word. */
@@ -33,38 +51,32 @@ const processor = unified()
   .use(rehypeRaw)
   .use(rehypeSanitize);
 
-export function isElement(
+function isElement(
   node: RootContent | ElementContent | Root,
   tag?: string,
 ): node is Element {
   return node.type === 'element' && (tag === undefined || node.tagName === tag);
 }
 
-export const squash = (text: string) => text.replace(/\s+/g, ' ').trim();
-
 /** Parse Markdown into a sanitized HAST root. */
-export async function parseMarkdown(markdown: string): Promise<Root> {
+async function parseMarkdown(markdown: string): Promise<Root> {
   return (await processor.run(processor.parse(markdown))) as Root;
 }
 
-/** Assign GitHub-compatible IDs to headings and collect titles and h2 sections. */
-export function indexHeadings(tree: Root) {
+/** Assign GitHub-compatible IDs to headings and collect h2 sections. */
+function indexHeadings(tree: Root) {
   const slugger = new GithubSlugger();
-  const ids = new Set<string>();
   const sections: {id: string; text: string}[] = [];
-  const titles: string[] = [];
 
   visit(tree, 'element', (node) => {
     if (!/^h[1-6]$/.test(node.tagName)) return;
     const text = toString(node);
     const id = slugger.slug(text);
     node.properties.id = id;
-    ids.add(id);
-    if (node.tagName === 'h1') titles.push(text);
     if (node.tagName === 'h2') sections.push({id, text});
   });
 
-  return {ids, sections, titles};
+  return sections;
 }
 
 /**
@@ -74,7 +86,7 @@ export function indexHeadings(tree: Root) {
  * things. Code with spaces in it, a command or a signature, wraps at them, and
  * a long path may break anywhere, or on a phone it is wider than the page.
  */
-export function markInlineCode(root: Root) {
+function markInlineCode(root: Root) {
   visit(root, 'element', (node) => {
     if (node.tagName === 'pre') return SKIP;
     if (node.tagName !== 'code') return;
@@ -91,7 +103,7 @@ export function markInlineCode(root: Root) {
  * frame scrolls. Without it a table of long code beside prose gives the prose
  * a column one word wide.
  */
-export function frameTables(root: Root, labels: RenderLabels) {
+function frameTables(root: Root, labels: RenderLabels) {
   let count = 0;
 
   visit(root, 'element', (node, index, parent) => {
@@ -179,7 +191,7 @@ function fenceLanguage(code: Element): string | undefined {
 }
 
 /** Each code block coloured, in a frame that scrolls sideways by itself. */
-export async function colourCode(root: Root, labels: RenderLabels) {
+async function colourCode(root: Root, labels: RenderLabels) {
   const blocks: {pre: Element; code: Element; language: string | undefined}[] = [];
   visit(root, 'element', (node) => {
     if (node.tagName !== 'pre') return;
@@ -241,7 +253,7 @@ export async function colourCode(root: Root, labels: RenderLabels) {
  * a reader can copy the address of a section. The h1 is the page: its address
  * is the page's.
  */
-export function linkHeadings(root: Root) {
+function linkHeadings(root: Root) {
   visit(root, 'element', (node) => {
     if (!/^h[2-6]$/.test(node.tagName)) return;
     let linked = false;

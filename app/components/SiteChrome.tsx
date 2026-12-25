@@ -2,7 +2,7 @@
 
 import styles from './SiteChrome.module.css';
 
-import {Link, useLocation, useMatches} from 'react-router';
+import {Link, useLocation} from 'react-router';
 
 import {useT} from '~/lib/i18n';
 import {useSite} from '~/lib/site';
@@ -16,12 +16,6 @@ export function SiteChrome() {
   const isCurrent = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
 
-  // Match against route IDs rather than URL prefixes so unknown paths under `/articles` (404) stay unmarked.
-  const page = pathname.replace(/\/$/, '') || '/';
-  const articlesCurrent = page === '/articles';
-  const matches = useMatches();
-  const inArticlePages = matches.some((match) => match.id.startsWith('articles/'));
-
   return (
     <header className={styles.root}>
       <a className={styles.skip} href="#content">
@@ -33,16 +27,6 @@ export function SiteChrome() {
       </Link>
 
       <nav className={styles.nav} aria-label={t('common.chrome.navLabel')}>
-        <Link
-          to="/articles"
-          prefetch="intent"
-          className={
-            articlesCurrent || inArticlePages ? `${styles.link} ${styles.linkCurrent}` : styles.link
-          }
-          aria-current={articlesCurrent ? 'page' : inArticlePages ? 'true' : undefined}
-        >
-          {t('common.chrome.articles')}
-        </Link>
         <Link
           to="/about"
           prefetch="intent"

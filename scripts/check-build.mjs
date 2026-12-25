@@ -3,7 +3,7 @@
 //
 //   - a link on any page to a file or page that was not built;
 //   - a link to a heading its target page does not have;
-//   - an article page or its `.data` file missing, or a page missing from the
+//   - the README or its `.data` file missing, or a page missing from the
 //     sitemap;
 //   - a code block that is not, byte for byte, the block in the markdown, or
 //     a table with a different number of rows or columns;
@@ -144,7 +144,7 @@ for (const [file, page] of pages) {
   }
 }
 
-// ── A TOOL'S PAGES ────────────────────────────────────────────────────────
+// ── HOMEPAGE README ────────────────────────────────────────────────────────
 
 /** The fenced code blocks and the tables of a markdown file, as written. */
 function scanMarkdown(markdown) {
@@ -184,57 +184,27 @@ function scanMarkdown(markdown) {
 const text = (html) => unescape(html.replace(/<[^>]*>/g, ''));
 const sitemap = await readFile(join(OUT, 'sitemap.xml'), 'utf8');
 
-// ── ARTICLES ──────────────────────────────────────────────────────────────
-
-function stripFrontmatter(markdown) {
-  const normalized = markdown.replace(/\r\n/g, '\n');
-  if (!normalized.startsWith('---\n')) return normalized;
-  const end = normalized.indexOf('\n---\n', 4);
-  return end === -1 ? normalized : normalized.slice(end + 5);
+for (const address of ['/', '/about', '/contact']) {
+  if (!pages.has(join(OUT, address, 'index.html'))) problem(address, 'page missing.');
+  if (!sitemap.includes(`<loc>${ORIGIN}${address}</loc>`)) problem(address, 'missing from sitemap.');
 }
 
-let articlePages = 0;
-let articleFiles = [];
-try {
-  articleFiles = (await readdir('content/articles'))
-    .filter((entry) => entry.endsWith('.md'))
-    .sort();
-} catch {
-  articleFiles = [];
+if (files.some((file) => /^articles[/.]/.test(name(file))) || sitemap.includes(`${ORIGIN}/articles`)) {
+  problem('/articles', 'retired articles are still in the build.');
 }
 
-const articlesIndex = join(OUT, 'articles', 'index.html');
-if (!pages.has(articlesIndex)) {
-  problem('/articles', 'the articles index page was not built.');
-} else if (!(await isFile(join(OUT, 'articles.data')))) {
-  problem('/articles', 'its .data file was not built. A client-side navigation would fail.');
-} else if (!sitemap.includes(`<loc>${ORIGIN}/articles</loc>`)) {
-  problem('/articles', 'the articles index page is not in sitemap.xml.');
-}
+const address = '/';
+const page = pages.get(join(OUT, 'index.html'));
+if (page) {
+  if (!(await isFile(join(OUT, '_root.data')))) {
+    problem(address, 'missing _root.data for client navigation.');
+  }
+  if (page.tags.filter((tag) => tag.name === 'h1').length !== 1 || !page.ids.has('rattlecage')) {
+    problem(address, 'expected the rattlecage README title.');
+  }
+  if (!page.ids.has('some-stuff-it-did')) problem(address, 'the upstream results are missing.');
 
-for (const filename of articleFiles) {
-  const slug = filename.slice(0, -'.md'.length);
-  const address = `/articles/${slug}`;
-  const file = join(OUT, 'articles', slug, 'index.html');
-  const page = pages.get(file);
-  articlePages += 1;
-
-  if (!page) {
-    problem(address, 'the article page was not built.');
-    continue;
-  }
-  if (!(await isFile(join(OUT, 'articles', `${slug}.data`)))) {
-    problem(address, 'its .data file was not built. A client-side navigation would fail.');
-  }
-  if (!sitemap.includes(`<loc>${ORIGIN}${address}</loc>`)) {
-    problem(address, 'the article page is not in sitemap.xml.');
-  }
-  if (page.tags.filter((tag) => tag.name === 'h1').length !== 1) {
-    problem(address, 'the article page does not have exactly one h1.');
-  }
-
-  const markdown = stripFrontmatter(await readFile(join('content', 'articles', filename), 'utf8'));
-  const written = scanMarkdown(markdown);
+  const written = scanMarkdown(await readFile('content/rattlecage.md', 'utf8'));
 
   const blocks = [...page.html.matchAll(/<pre\b[^>]*>([\s\S]*?)<\/pre>/g)].map((m) => text(m[1]));
   if (blocks.length !== written.fences.length) {
@@ -337,6 +307,6 @@ if (problems.length > 0) {
 
 console.log(
   `check-build: ${pages.size} pages, every link and fragment resolves. ` +
-    `${articlePages} article${articlePages === 1 ? '' : 's'} with their .data files, code and tables as written. ` +
+    'README code and tables as written. ' +
     `Code colours ${Math.min(...ratios).toFixed(1)}:1 or better.`,
 );

@@ -1,13 +1,7 @@
 import {type RouteConfig, index, route} from '@react-router/dev/routes';
 
-import {articlesList} from './lib/articles/manifest.server';
-
 export default [
   index('routes/home.tsx'),
-  route('articles', 'routes/articles.tsx'),
-  ...articlesList().map((article) =>
-    route(article.href.slice(1), 'routes/article.tsx', {id: `articles/${article.slug}`}),
-  ),
   route('about', 'routes/about.tsx'),
   route('contact', 'routes/contact.tsx'),
   //NOTE: The site is static, so an address with no page behind it is served

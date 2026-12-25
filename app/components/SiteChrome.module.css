@@ -197,14 +197,3 @@
     gap: 2ch;
   }
 }
-
-/* Narrowest phones: tighten gap and tracking so all four section links stay on one row. */
-@media (max-width: 439px) {
-  .nav {
-    gap: 1.5ch;
-  }
-
-  .link {
-    letter-spacing: 0.03em;
-  }
-}

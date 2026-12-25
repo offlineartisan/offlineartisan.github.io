@@ -21,32 +21,16 @@ npm run deploy     # run npm run check and push build/client to gh-pages
 - **Automated output gate.** `npm run build` runs `scripts/postbuild.mjs` (`404.html`, `.nojekyll`, `sitemap.xml`) and `scripts/check-build.mjs`. It verifies every internal link, `#fragment` anchor, `.data` payload, code block, table shape, and 4.5:1 syntax contrast.
 - **Clean-tree deploys.** `npm run deploy` runs `npm run check`, refuses uncommitted changes, and force-pushes `build/client` to `gh-pages`.
 
-## Adding an article
+## Homepage
 
-Add a Markdown file under `content/articles/<slug>.md` with YAML frontmatter:
-
-```markdown
----
-title: Article title
-series: Optional series or project prefix
-date: 2026-12-17
-description: Short summary for the articles index and link previews.
-tags:
-  - TouchDesigner
-  - Rust
----
-
-Article body starting at `##` for section headings.
-```
-
-Routes, `/articles` listing, prerendered HTML, `sitemap.xml`, and `scripts/check-build.mjs` verification pick up new articles automatically. Run `npm run check` to verify.
+The homepage renders a checked-in copy of the [rattlecage README](https://github.com/offlineartisan/rattlecage/blob/56fea067075e901692159bebc34a2fe2ad5d4db0/README.md) at build time. To refresh it, compare the new README with `content/rattlecage.md` and preserve the site's updates under “some stuff it did”. Verify outcomes against the linked PRs and maintainer comments. Directory links should end in `/` so they resolve to GitHub's tree view.
 
 ## Key files
 
 | Path | Role |
 | --- | --- |
 | `app/lib/content/about.ts` | About page facts and copy |
-| `content/articles/` | Markdown articles with YAML frontmatter |
+| `content/rattlecage.md` | Homepage Markdown and upstream results |
 | `app/locales/en/` | UI labels, form validation, and page metadata |
 | `app/lib/site.ts` | Site handle, email, and canonical origin |
 | `public/share.jpg` | 1200×630 Open Graph preview image |
