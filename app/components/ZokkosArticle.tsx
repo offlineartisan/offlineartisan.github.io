@@ -82,7 +82,54 @@ function formatTimes(kernel: Kernel, arm: Arm) {
 
 function Benchmarks({gift}: {gift: Gift}) {
   const t = useT();
-  const compared = gift.kernels.some((kernel) => kernel.cpp !== undefined);
+  if (gift.comparison) {
+    const {comparison} = gift;
+    return (
+      <div className={styles.bench}>
+        <div className={styles.frame}>
+          <table>
+            <caption className={styles.hidden}>
+              {t('articles.bench.caption', {name: gift.name})}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">{t('articles.bench.workload')}</th>
+                <th scope="col">{t('articles.bench.platform')}</th>
+                <th scope="col">{t('articles.bench.unit')}</th>
+                <th scope="col" data-num="">
+                  {comparison.baselineLabel}
+                </th>
+                <th scope="col" data-num="">
+                  {comparison.candidateLabel}
+                </th>
+                <th scope="col" data-num="">
+                  {comparison.deltaLabel}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.rows.map((row) => (
+                <tr key={`${row.platform}-${row.name}`}>
+                  <th scope="row">{row.name}</th>
+                  <td className={styles.unit}>{row.platform}</td>
+                  <td className={styles.unit}>{row.unit}</td>
+                  <td data-num="">{row.baseline}</td>
+                  <td data-num="">{row.candidate}</td>
+                  <td data-num="" className={row.better ? styles.faster : styles.slower}>
+                    {row.delta}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className={styles.note}>{comparison.note}</p>
+      </div>
+    );
+  }
+
+  const kernels = gift.kernels ?? [];
+  const compared = kernels.some((kernel) => kernel.cpp !== undefined);
 
   return (
     <div className={styles.bench}>
@@ -121,7 +168,7 @@ function Benchmarks({gift}: {gift: Gift}) {
             </tr>
           </thead>
           <tbody>
-            {gift.kernels.map((kernel) => (
+            {kernels.map((kernel) => (
               <tr key={kernel.name}>
                 <th scope="row">{kernel.name}</th>
                 <td className={styles.unit}>{t('articles.bench.unitValue', {per: kernel.per})}</td>

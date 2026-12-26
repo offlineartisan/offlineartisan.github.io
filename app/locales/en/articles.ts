@@ -10,6 +10,8 @@ export const articles = {
   bench: {
     caption: '{name} benchmarks. Lower is better.',
     kernel: 'Kernel',
+    workload: 'Workload',
+    platform: 'Platform',
     unit: 'Unit',
     cpp: 'C++',
     rattle: 'Rattle',

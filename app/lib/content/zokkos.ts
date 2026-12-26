@@ -16,12 +16,31 @@ export interface Kernel {
   zokkos: number | readonly [number, number];
 }
 
+export interface ComparisonRow {
+  name: string;
+  platform: string;
+  unit: string;
+  baseline: string;
+  candidate: string;
+  delta: string;
+  better?: boolean;
+}
+
+export interface ComparisonTable {
+  baselineLabel: string;
+  candidateLabel: string;
+  deltaLabel: string;
+  note: string;
+  rows: readonly ComparisonRow[];
+}
+
 export interface Gift {
   id: string;
   name: string;
   /** Short one-sentence description of what the library is used for. */
   what: string;
-  kernels: readonly Kernel[];
+  kernels?: readonly Kernel[];
+  comparison?: ComparisonTable;
   film: {youtube: string; title: string};
 }
 
@@ -54,18 +73,29 @@ export const GIFTS: readonly Gift[] = [
     },
   },
   {
-    id: 'kokkos-kernels',
-    name: 'Kokkos Kernels',
-    what: 'Kokkos Kernels provides the sparse and dense linear algebra routines used inside Kokkos-based scientific solvers.',
-    kernels: [
-      {name: 'Sparse matrix × vector', per: 'nonzero', cpp: 0.309, rattle: 0.315, zokkos: [0.325, 0.37]},
-      {name: 'Batched 8×8 multiply', per: 'matrix', cpp: 111.43, rattle: 26.57, zokkos: 25.02},
-      {name: 'Dot product', per: 'element', cpp: 0.614, rattle: 0.132, zokkos: 0.116},
-      {name: 'axpby', per: 'element', cpp: 0.15, rattle: 0.15, zokkos: 0.177},
-    ],
+    id: 'tomopy',
+    name: 'TomoPy',
+    what: 'TomoPy reconstructs 3D X-ray CT scans at synchrotron beamlines like the Advanced Photon Source.',
+    comparison: {
+      baselineLabel: 'master',
+      candidateLabel: 'PR #678',
+      deltaLabel: 'vs master',
+      note: 'Lower is better. Independent maintainer benchmarks (@decarlof, PR #678); Linux Xeon 6326 matches upstream at 0 ULP across all 8.86M pixels.',
+      rows: [
+        {name: 'Real 2976² FBP (nc=1)', platform: 'Linux Xeon 6326', unit: 's', baseline: '146.65', candidate: '53.03', delta: '2.77×', better: true},
+        {name: 'Real 2976² ART 2it (nc=1)', platform: 'Linux Xeon 6326', unit: 's', baseline: '360.06', candidate: '129.57', delta: '2.78×', better: true},
+        {name: 'Synth 256² FBP (nc=1)', platform: 'Linux Xeon 6326', unit: 's', baseline: '1.07', candidate: '0.15', delta: '7.13×', better: true},
+        {name: 'Synth 512² FBP (nc=1)', platform: 'Linux Xeon 6326', unit: 's', baseline: '4.36', candidate: '0.65', delta: '6.71×', better: true},
+        {name: 'Real 2976² FBP (nc=1)', platform: 'Apple M2 Pro', unit: 's', baseline: '96.89', candidate: '33.51', delta: '2.89×', better: true},
+        {name: 'Real 2976² ART 2it (nc=1)', platform: 'Apple M2 Pro', unit: 's', baseline: '243.03', candidate: '110.87', delta: '2.19×', better: true},
+        {name: 'Synth 256² FBP (nc=1)', platform: 'Apple M2 Pro', unit: 's', baseline: '0.60', candidate: '0.10', delta: '6.00×', better: true},
+        {name: 'Synth 512² FBP (nc=1)', platform: 'Apple M2 Pro', unit: 's', baseline: '2.33', candidate: '0.59', delta: '3.95×', better: true},
+        {name: 'Single-slice temp buffer', platform: 'APS 2-BM 2976²', unit: 'KiB', baseline: '751', candidate: '402', delta: '-46.5%', better: true},
+      ],
+    },
     film: {
-      youtube: 'NcVsN2ga4OU',
-      title: 'Kokkos Kernels in Rattle & Zokkos: CSR SpMV, Batched GEMM & BLAS1',
+      youtube: 'KMDsOiInlG4',
+      title: 'TomoPy PR #678 in Rattle: 256x256 Cache-Tiled Siddon, 32x32 Page-Blocked ART & -46.5% Buffer Memory',
     },
   },
   {
