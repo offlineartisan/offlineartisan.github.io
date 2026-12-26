@@ -1,0 +1,1 @@
+var e={title:`Zokkos, rattle proofed kokkos and 13 gifts to science`,description:`Hot loops from Kokkos and twelve scientific libraries, proved in Rattle and rewritten in Zig. Benchmarks and a short film for each one.`,href:`/articles/zokkos`,date:`2026-12-25`},t=[e];export{e as n,t};
