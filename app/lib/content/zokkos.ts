@@ -45,7 +45,7 @@ export interface Gift {
 }
 
 export const INTRO: readonly string[] = [
-  'Kokkos is the C++ layer under a lot of national lab simulation code. The following use cases and explainers prove why.',
+  'Kokkos is the C++ layer under a lot of national lab simulation code. The following are of zokkos and other rattle-backed hot path optimizations.',
 ];
 
 export const GIFTS: readonly Gift[] = [
