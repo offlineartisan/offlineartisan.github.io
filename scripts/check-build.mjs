@@ -5,6 +5,8 @@
 //   - a link to a heading its target page does not have;
 //   - the README or its `.data` file missing, or a page missing from the
 //     sitemap;
+//   - a film the homepage links but does not embed, or the Zokkos article
+//     without its 13;
 //   - a code block that is not, byte for byte, the block in the markdown, or
 //     a table with a different number of rows or columns;
 //   - a colour of code below 4.5:1 on the code block's ground;
@@ -144,8 +146,6 @@ for (const [file, page] of pages) {
   }
 }
 
-// ── HOMEPAGE README ────────────────────────────────────────────────────────
-
 /** The fenced code blocks and the tables of a markdown file, as written. */
 function scanMarkdown(markdown) {
   const lines = markdown.split('\n');
@@ -184,14 +184,29 @@ function scanMarkdown(markdown) {
 const text = (html) => unescape(html.replace(/<[^>]*>/g, ''));
 const sitemap = await readFile(join(OUT, 'sitemap.xml'), 'utf8');
 
-for (const address of ['/', '/about', '/contact']) {
+for (const address of ['/', '/articles', '/articles/zokkos', '/about', '/contact']) {
   if (!pages.has(join(OUT, address, 'index.html'))) problem(address, 'page missing.');
   if (!sitemap.includes(`<loc>${ORIGIN}${address}</loc>`)) problem(address, 'missing from sitemap.');
 }
 
-if (files.some((file) => /^articles[/.]/.test(name(file))) || sitemap.includes(`${ORIGIN}/articles`)) {
-  problem('/articles', 'retired articles are still in the build.');
+// ── THE ZOKKOS ARTICLE ────────────────────────────────────────────────────
+
+/** The YouTube ids a page embeds, in order. */
+const films = (page) =>
+  page.tags
+    .filter((tag) => tag.name === 'iframe')
+    .map((tag) => /^https:\/\/www\.youtube-nocookie\.com\/embed\/([\w-]{11})\?/.exec(tag.attributes.src ?? '')?.[1])
+    .filter(Boolean);
+
+const zokkos = pages.get(join(OUT, 'articles/zokkos/index.html'));
+if (zokkos) {
+  const embedded = films(zokkos);
+  if (embedded.length !== 13 || new Set(embedded).size !== 13) {
+    problem('/articles/zokkos', `expected 13 different films, found ${new Set(embedded).size} in ${embedded.length} embeds.`);
+  }
 }
+
+// ── HOMEPAGE README ────────────────────────────────────────────────────────
 
 const address = '/';
 const page = pages.get(join(OUT, 'index.html'));
@@ -204,7 +219,13 @@ if (page) {
   }
   if (!page.ids.has('some-stuff-it-did')) problem(address, 'the upstream results are missing.');
 
-  const written = scanMarkdown(await readFile('content/rattlecage.md', 'utf8'));
+  const markdown = await readFile('content/rattlecage.md', 'utf8');
+  const linked = [...markdown.matchAll(/^\[[^\]]+\]\(https:\/\/youtu\.be\/([\w-]{11})\)$/gm)].map((m) => m[1]);
+  if (linked.length === 0 || linked.join() !== films(page).join()) {
+    problem(address, `the markdown links the films "${linked}", and the page embeds "${films(page)}".`);
+  }
+
+  const written = scanMarkdown(markdown);
 
   const blocks = [...page.html.matchAll(/<pre\b[^>]*>([\s\S]*?)<\/pre>/g)].map((m) => text(m[1]));
   if (blocks.length !== written.fences.length) {

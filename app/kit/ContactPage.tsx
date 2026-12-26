@@ -79,85 +79,10 @@ const ContactPage: React.FC = () => {
             panel, on the field, where the field's bright blocks ran behind it.
           */}
           <section className={styles.panel} aria-labelledby="contact-heading">
-            <h1 id="contact-heading" className={styles.heading}>
-              {t('contact.hero.heading')}
-            </h1>
+            <h2 id="contact-heading" className={styles.heading}>
+              nick@offlineartisan.com
+            </h2>
 
-            {submitted ? (
-              <div className={styles.confirmation} role="status">
-                <p className={styles.confirmationTitle}>{t('contact.confirmation.title')}</p>
-                <p className={styles.confirmationText}>
-                  {t('contact.confirmation.body', {email: contactEmail})}
-                </p>
-              </div>
-            ) : (
-              <form className={styles.form} onSubmit={handleSubmit} noValidate>
-                {hasErrors && (
-                  <p className={styles.errorSummary} role="alert">
-                    {t('contact.form.errorSummary')}
-                  </p>
-                )}
-
-                <div className={styles.row}>
-                  <div>
-                    <Input
-                      id="contact-name"
-                      name="name"
-                      label={t('contact.form.nameLabel')}
-                      placeholder={t('contact.form.namePlaceholder')}
-                      autoComplete="name"
-                      aria-invalid={!!errors.name}
-                      aria-describedby={errors.name ? 'name-error' : undefined}
-                    />
-                    {errors.name && (
-                      <span id="name-error" className={styles.error}>
-                        {errors.name}
-                      </span>
-                    )}
-                  </div>
-                  <div>
-                    <Input
-                      id="contact-email"
-                      name="email"
-                      type="email"
-                      label={t('contact.form.emailLabel')}
-                      placeholder={t('contact.form.emailPlaceholder')}
-                      autoComplete="email"
-                      aria-invalid={!!errors.email}
-                      aria-describedby={errors.email ? 'email-error' : undefined}
-                    />
-                    {errors.email && (
-                      <span id="email-error" className={styles.error}>
-                        {errors.email}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <div>
-                  <label className={styles.selectLabel} htmlFor="contact-message">
-                    {t('contact.form.messageLabel')}
-                  </label>
-                  <TextArea
-                    id="contact-message"
-                    name="message"
-                    placeholder={t('contact.form.messagePlaceholder')}
-                    rows={1}
-                    aria-invalid={!!errors.message}
-                    aria-describedby={errors.message ? 'message-error' : undefined}
-                  />
-                  {errors.message && (
-                    <span id="message-error" className={styles.error}>
-                      {errors.message}
-                    </span>
-                  )}
-                </div>
-
-                <div className={styles.submitRow}>
-                  <Button type="submit">{t('contact.form.submit')}</Button>
-                </div>
-              </form>
-            )}
           </section>
         </div>
       </main>

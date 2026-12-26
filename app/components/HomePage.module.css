@@ -209,6 +209,15 @@
     height: auto;
   }
 
+  & [data-film] {
+    display: block;
+    width: 100%;
+    max-width: var(--measure);
+    aspect-ratio: 16 / 9;
+    border: 0;
+    background: var(--tx-surface-sunk);
+  }
+
   & :is(ul, ol) {
     padding-left: 3ch;
     list-style-position: outside;

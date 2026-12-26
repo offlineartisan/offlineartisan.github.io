@@ -1,0 +1,347 @@
+/* The Zokkos article: one column of panels, one panel per library. */
+
+.root {
+  --line: calc(var(--theme-line-height-base) * 1rem);
+  --pad: clamp(1.5ch, 3vw, 3ch);
+  /*
+    Bars. C++ is the baseline, so it is a grey and the two versions compared
+    with it have hues. Those two pass the colour-blind and contrast checks
+    together on this panel.
+  */
+  --arm-cpp: var(--tx-rule);
+  --arm-rattle: #d08a2a;
+  --arm-zokkos: #199e86;
+
+  color: var(--theme-text);
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--line) * 1.5);
+  padding-block: calc(var(--line) * 1.5) calc(var(--line) * 3);
+  padding-inline: max(var(--page-trim), (100% - 96ch) / 2);
+}
+
+.panel {
+  padding: calc(var(--line) * 1.25) var(--pad) calc(var(--line) * 1.5);
+  background: var(--theme-window-background);
+  box-shadow: var(--panel-edge), var(--panel-offset);
+  line-height: 1.5rem;
+
+  & > p {
+    max-width: 76ch;
+    margin-top: var(--line);
+    text-wrap: pretty;
+  }
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 1ch;
+  min-height: 44px;
+  background: transparent;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+}
+
+.title {
+  margin-top: calc(var(--line) * 0.5);
+  font-size: var(--type-display);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.panel > .date,
+.panel > .note {
+  margin-top: calc(var(--line) * 0.5);
+  color: var(--tx-ink-dim);
+}
+
+.heading {
+  font-size: var(--type-heading);
+  font-weight: 400;
+  line-height: 1.875rem;
+}
+
+/* A section's panel stops a line below the window's edge, not flush with it. */
+.panel:has(> .heading:target) {
+  scroll-margin-top: var(--line);
+}
+
+.heading {
+  scroll-margin-top: calc(var(--line) * 2);
+}
+
+.number {
+  color: var(--tx-ink-dim);
+}
+
+.what {
+  display: block;
+  color: var(--tx-ink-dim);
+  font-size: var(--font-size);
+  line-height: 1.5rem;
+}
+
+.subheading {
+  margin-top: calc(var(--line) * 1.5);
+  font-size: var(--font-size);
+  font-weight: 700;
+}
+
+.scope {
+  display: grid;
+  gap: calc(var(--line) * 0.75);
+  max-width: 76ch;
+  margin-top: calc(var(--line) * 0.5);
+
+  & dt {
+    font-weight: 700;
+  }
+
+  & dd {
+    color: var(--tx-ink-dim);
+    text-wrap: pretty;
+  }
+}
+
+/* ── THE LIST OF THIRTEEN ──────────────────────────────────────────────── */
+
+.index {
+  margin-top: var(--line);
+  padding: 0;
+  list-style: none;
+  counter-reset: gift;
+  text-indent: 0;
+
+  & > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3ch minmax(0, 20ch) minmax(0, 1fr) minmax(0, 30ch);
+    gap: 0 1.5ch;
+    align-items: baseline;
+    padding: 0.625rem 0;
+    box-shadow: inset 0 1px 0 0 var(--theme-border-subdued);
+    counter-increment: gift;
+
+    &::before {
+      content: counter(gift);
+      color: var(--tx-ink-dim);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &:hover .indexLink {
+      text-decoration-thickness: 2px;
+    }
+  }
+}
+
+.indexLink {
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+
+  /* The whole row is the target. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.indexWhat,
+.indexBest {
+  color: var(--tx-ink-dim);
+}
+
+.indexBest strong {
+  color: var(--theme-text);
+  font-weight: 700;
+}
+
+/* ── BENCHMARKS ────────────────────────────────────────────────────────── */
+
+.bench {
+  margin-top: var(--line);
+
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  & :is(th, td) {
+    padding: 0.625rem 1.5ch 0.625rem 0;
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+  }
+
+  & thead th {
+    padding-top: 0;
+    color: var(--tx-ink-dim);
+  }
+
+  & tbody tr {
+    box-shadow: inset 0 1px 0 0 var(--theme-border-subdued);
+  }
+
+  & [data-arm='cpp'] {
+    --arm: var(--arm-cpp);
+  }
+
+  & [data-arm='rattle'] {
+    --arm: var(--arm-rattle);
+  }
+
+  & [data-arm='zokkos'] {
+    --arm: var(--arm-zokkos);
+  }
+
+  /* The key: a swatch of the bar's colour beside the column's name. */
+  & table[data-arms='3'] thead [data-arm]::before {
+    content: '';
+    display: inline-block;
+    width: 0.625rem;
+    height: 0.625rem;
+    margin-right: 1ch;
+    background: var(--arm);
+  }
+}
+
+.unit {
+  display: block;
+  color: var(--tx-ink-dim);
+}
+
+.time,
+.ratio {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ratio {
+  margin-left: 1.5ch;
+  color: var(--tx-ink-dim);
+}
+
+.bar {
+  display: block;
+  min-width: 2px;
+  height: 0.5rem;
+  margin-top: 0.5rem;
+  border-radius: 0 4px 4px 0;
+  background: var(--arm);
+}
+
+.note {
+  max-width: 76ch;
+  margin-top: calc(var(--line) * 0.5);
+  color: var(--tx-ink-dim);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── FILMS ─────────────────────────────────────────────────────────────── */
+
+.film {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: calc(var(--line) * 1.25);
+  border: 0;
+  background: var(--tx-surface-sunk);
+}
+
+/* ── NARROW ────────────────────────────────────────────────────────────── */
+
+/*
+  The kernel's name takes a row, and its three times sit side by side below
+  it. The heading row goes, so each time is labelled in its own cell.
+*/
+@media (max-width: 799px) {
+  .index > li {
+    grid-template-columns: 3ch minmax(0, 1fr);
+  }
+
+  .indexWhat,
+  .indexBest {
+    grid-column: 2;
+  }
+
+  .bench {
+    & thead {
+      display: none;
+    }
+
+    & table,
+    & tbody {
+      display: block;
+    }
+
+    & tbody tr {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.25rem 1ch;
+      padding-block: 0.75rem;
+    }
+
+    & tbody th {
+      grid-column: 1 / -1;
+      padding: 0;
+    }
+
+    & td {
+      padding: 0;
+    }
+  }
+
+  .unit {
+    display: inline;
+    margin-left: 1ch;
+  }
+
+  .ratio {
+    display: block;
+    margin-left: 0;
+  }
+
+  /* A range may break after its dash; a third of a phone is too narrow for it. */
+  .time,
+  .ratio {
+    white-space: normal;
+  }
+
+  /* The bars line up along the bottom, whether or not a cell has a ratio. */
+  .bench table[data-arms='3'] td {
+    display: flex;
+    flex-direction: column;
+
+    &::before {
+      color: var(--tx-ink-dim);
+      content: attr(data-label);
+    }
+  }
+
+  .bench .bar {
+    margin-top: auto;
+  }
+}

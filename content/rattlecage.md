@@ -1,8 +1,8 @@
 # rattlecage
 
-dsp toolkit and optimizer utilizing rattle and jev.
+toolkit and optimizer utilizing rattle and jev for hot signal code.
 
-in alpha i guess
+[How rattlecage works](https://youtu.be/i0HhyJ6cITw)
 
 ## install
 
@@ -55,6 +55,8 @@ For a first look, try the scout in a local checkout. It needs no compiler. Profi
 ## some stuff it did
 
 As of **December 25, 2026**, six projects have merged **eight of our pull requests**. Three other projects picked up ideas or fixes in their own code. TomoPy also reproduced a speedup on real beamline data while its PR was still open.
+
+[Rattlecage since launch: 8 merged pull requests in 3 days](https://youtu.be/pc4zuu3zqwU)
 
 The formal Rattle proofs cover our separate x86-64 Linux kernels only. The upstream C, C++ and Rust patches rely on tests and measurements. All times below are UTC.
 

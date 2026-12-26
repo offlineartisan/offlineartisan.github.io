@@ -3,6 +3,7 @@ export const common = {
   chrome: {
     skip: 'Skip to content',
     navLabel: 'Sections',
+    articles: 'Articles',
     about: 'About',
     contact: 'Contact',
     instagram: 'Instagram',

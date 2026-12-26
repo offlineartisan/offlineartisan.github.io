@@ -23,13 +23,21 @@ npm run deploy     # run npm run check and push build/client to gh-pages
 
 ## Homepage
 
-The homepage renders a checked-in copy of the [rattlecage README](https://github.com/offlineartisan/rattlecage/blob/56fea067075e901692159bebc34a2fe2ad5d4db0/README.md) at build time. To refresh it, compare the new README with `content/rattlecage.md` and preserve the site's updates under “some stuff it did”. Verify outcomes against the linked PRs and maintainer comments. Directory links should end in `/` so they resolve to GitHub's tree view.
+The homepage renders a checked-in copy of the [rattlecage README](https://github.com/offlineartisan/rattlecage/blob/56fea067075e901692159bebc34a2fe2ad5d4db0/README.md) at build time. To refresh it, compare the new README with `content/rattlecage.md` and preserve the site's updates under “some stuff it did”. Verify outcomes against the linked PRs and maintainer comments. A paragraph that is only a `https://youtu.be/` link becomes an embedded player; keep the two film links when you refresh. Directory links should end in `/` so they resolve to GitHub's tree view.
+
+## Articles
+
+`/articles` lists the entries in `app/lib/content/articles.ts`. Each article is its own route, so a new one also needs a line in `app/routes.ts`, `react-router.config.ts` and the page list in `scripts/check-build.mjs`.
+
+The Zokkos article reads its benchmarks, films and copy from `app/lib/content/zokkos.ts`. The films are lazy-loaded YouTube embeds.
 
 ## Key files
 
 | Path | Role |
 | --- | --- |
 | `app/lib/content/about.ts` | About page facts and copy |
+| `app/lib/content/articles.ts` | Article list |
+| `app/lib/content/zokkos.ts` | Zokkos benchmarks, films and copy |
 | `content/rattlecage.md` | Homepage Markdown and upstream results |
 | `app/locales/en/` | UI labels, form validation, and page metadata |
 | `app/lib/site.ts` | Site handle, email, and canonical origin |

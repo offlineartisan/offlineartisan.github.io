@@ -12,12 +12,14 @@ import type {Highlighter} from 'shiki';
 import {unified} from 'unified';
 import {SKIP, visit} from 'unist-util-visit';
 
+import {youtubeEmbed} from './youtube';
 import readme from '../../content/rattlecage.md?raw';
 
 // Build-time only. Keep the Markdown parser and highlighter out of client bundles.
 export async function renderReadme(repository: string, labels: RenderLabels) {
   const tree = await parseMarkdown(readme);
   const sections = indexHeadings(tree);
+  embedFilms(tree);
 
   // Keep fragment links on this page. Relative paths belong to the GitHub checkout.
   visit(tree, 'element', (node) => {
@@ -61,6 +63,27 @@ function isElement(
 /** Parse Markdown into a sanitized HAST root. */
 async function parseMarkdown(markdown: string): Promise<Root> {
   return (await processor.run(processor.parse(markdown))) as Root;
+}
+
+/**
+ * A paragraph that is only a link to a YouTube video becomes the player, with
+ * the link's words as its title. GitHub shows the same line as a link.
+ *
+ * This runs after `rehype-sanitize`, which drops an iframe written by hand.
+ */
+function embedFilms(root: Root) {
+  visit(root, 'element', (node) => {
+    if (node.tagName !== 'p' || node.children.length !== 1) return;
+    const [link] = node.children;
+    if (!isElement(link, 'a')) return;
+    const id = /^https:\/\/youtu\.be\/([\w-]{11})$/.exec(String(link.properties.href))?.[1];
+    if (!id) return;
+    const title = toString(link);
+    node.tagName = 'iframe';
+    node.properties = {...youtubeEmbed(id, title), dataFilm: ''};
+    node.children = [];
+    return SKIP;
+  });
 }
 
 /** Assign GitHub-compatible IDs to headings and collect h2 sections. */

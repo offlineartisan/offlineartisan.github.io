@@ -1,0 +1,81 @@
+/* The article list: one panel per article, on the same edge as the other pages. */
+
+.root {
+  min-height: calc(100dvh - var(--chrome-height, 0px));
+  color: var(--theme-text);
+}
+
+.main {
+  --line: calc(var(--theme-line-height-base) * 1rem);
+  padding-block: calc(var(--line) * 1.5) calc(var(--line) * 3);
+  padding-inline: max(var(--page-trim), (100% - 96ch) / 2);
+}
+
+/* On the field, so it carries a surface of its own. */
+.heading {
+  width: fit-content;
+  padding: calc(var(--line) * 0.5) clamp(1.5ch, 3vw, 3ch);
+  background: var(--theme-window-background);
+  box-shadow: var(--panel-edge), var(--panel-offset);
+  font-size: var(--type-heading);
+  font-weight: 400;
+  line-height: 1.875rem;
+}
+
+.list {
+  display: grid;
+  gap: var(--line);
+  margin-top: var(--line);
+  padding: 0;
+  list-style: none;
+  text-indent: 0;
+}
+
+.item {
+  position: relative;
+  padding: calc(var(--line) * 1.25) clamp(1.5ch, 3vw, 3ch);
+  background: var(--theme-window-background);
+  box-shadow: var(--panel-edge), var(--panel-offset);
+
+  &::before {
+    content: none;
+  }
+
+  &:hover .link {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.date {
+  color: var(--tx-ink-dim);
+}
+
+.title {
+  margin-top: calc(var(--line) * 0.25);
+  font-size: var(--type-heading);
+  font-weight: 400;
+  line-height: 1.875rem;
+  text-wrap: balance;
+}
+
+.link {
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+
+  /* The whole panel is the target. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.description {
+  max-width: 72ch;
+  margin-top: calc(var(--line) * 0.5);
+  color: var(--tx-ink-dim);
+  line-height: 1.5rem;
+  text-wrap: pretty;
+}

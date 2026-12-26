@@ -28,6 +28,14 @@ export function SiteChrome() {
 
       <nav className={styles.nav} aria-label={t('common.chrome.navLabel')}>
         <Link
+          to="/articles"
+          prefetch="intent"
+          className={isCurrent('/articles') ? `${styles.link} ${styles.linkCurrent}` : styles.link}
+          aria-current={isCurrent('/articles') ? 'page' : undefined}
+        >
+          {t('common.chrome.articles')}
+        </Link>
+        <Link
           to="/about"
           prefetch="intent"
           className={isCurrent('/about') ? `${styles.link} ${styles.linkCurrent}` : styles.link}
