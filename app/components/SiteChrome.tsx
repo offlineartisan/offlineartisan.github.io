@@ -36,14 +36,6 @@ export function SiteChrome() {
           {t('common.chrome.articles')}
         </Link>
         <Link
-          to="/about"
-          prefetch="intent"
-          className={isCurrent('/about') ? `${styles.link} ${styles.linkCurrent}` : styles.link}
-          aria-current={isCurrent('/about') ? 'page' : undefined}
-        >
-          {t('common.chrome.about')}
-        </Link>
-        <Link
           to="/contact"
           prefetch="intent"
           className={isCurrent('/contact') ? `${styles.link} ${styles.linkCurrent}` : styles.link}

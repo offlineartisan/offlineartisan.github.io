@@ -184,7 +184,7 @@ function scanMarkdown(markdown) {
 const text = (html) => unescape(html.replace(/<[^>]*>/g, ''));
 const sitemap = await readFile(join(OUT, 'sitemap.xml'), 'utf8');
 
-for (const address of ['/', '/articles', '/articles/zokkos', '/about', '/contact']) {
+for (const address of ['/', '/articles', '/articles/zokkos', '/contact']) {
   if (!pages.has(join(OUT, address, 'index.html'))) problem(address, 'page missing.');
   if (!sitemap.includes(`<loc>${ORIGIN}${address}</loc>`)) problem(address, 'missing from sitemap.');
 }
