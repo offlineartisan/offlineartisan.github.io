@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>~*~ THE BONE ZONE '95 — 1,996 SKELETON MEMES ARCHIVE ~*~</title>
+<style>
+/* =====================================================================
+   AUTHENTIC 1995 WEB 1.0 / GEOCITIES / NETSCAPE NAVIGATOR 1.1 STYLES
+   Zero external fonts or CDNs — 100% offline capable!
+   ===================================================================== */
+:root {
+  --bg-color: #000018;
+  --text-color: #e8e8e8;
+  --accent-yellow: #ffff00;
+  --accent-lime: #00ff00;
+  --accent-cyan: #00ffff;
+  --accent-magenta: #ff00ff;
+  --accent-orange: #ff8800;
+  --link-color: #33ccff;
+  --visited-color: #dd77ff;
+  --panel-bg: #0a0a2a;
+  --panel-header-bg: #000080;
+  --panel-header-fg: #ffff00;
+  --card-bg: #111133;
+  --border-color: #c0c0c0;
+  --btn-bg: #c0c0c0;
+  --btn-fg: #000000;
+  --input-bg: #ffffff;
+  --input-fg: #000000;
+  --font-main: "Times New Roman", Times, Georgia, serif;
+  --font-comic: "Comic Sans MS", "Chalkboard SE", "Marker Felt", cursive;
+  --font-mono: "Courier New", Courier, monospace;
+}
+
+body.theme-netscape {
+  --bg-color: #c0c0c0;
+  --text-color: #000000;
+  --accent-yellow: #800000;
+  --accent-lime: #006600;
+  --accent-cyan: #000080;
+  --accent-magenta: #800080;
+  --accent-orange: #aa4400;
+  --link-color: #0000ee;
+  --visited-color: #551a8b;
+  --panel-bg: #d4d0c8;
+  --panel-header-bg: #000080;
+  --panel-header-fg: #ffffff;
+  --card-bg: #e4e4e4;
+  --border-color: #808080;
+  --btn-bg: #d4d0c8;
+  --btn-fg: #000000;
+  background-image: none !important;
+}
+
+body.theme-hellfire {
+  --bg-color: #140000;
+  --text-color: #ffe8cc;
+  --accent-yellow: #ffff00;
+  --accent-lime: #ffaa00;
+  --accent-cyan: #ff6600;
+  --accent-magenta: #ff2244;
+  --accent-orange: #ff4400;
+  --link-color: #ffaa00;
+  --visited-color: #ff5555;
+  --panel-bg: #220404;
+  --panel-header-bg: #8b0000;
+  --panel-header-fg: #ffff00;
+  --card-bg: #2b0808;
+  --border-color: #cc4400;
+  --btn-bg: #d4a017;
+  --btn-fg: #000000;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 6px;
+  background-color: var(--bg-color);
+  /* Classic 1995 tiled starfield background via inline SVG data URI */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%23000018'/%3E%3Ccircle cx='14' cy='19' r='1.2' fill='%23ffffff'/%3E%3Ccircle cx='62' cy='11' r='1' fill='%23ffff88'/%3E%3Ccircle cx='98' cy='28' r='1.5' fill='%2388ffff'/%3E%3Ccircle cx='35' cy='54' r='1' fill='%23ffffff'/%3E%3Ccircle cx='81' cy='67' r='1.3' fill='%23ff88ff'/%3E%3Ccircle cx='19' cy='92' r='1.2' fill='%2388ff88'/%3E%3Ccircle cx='106' cy='98' r='1' fill='%23ffffff'/%3E%3Ccircle cx='53' cy='107' r='1.4' fill='%23ffff00'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  color: var(--text-color);
+  font-family: var(--font-main);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+body.theme-hellfire {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%23140000'/%3E%3Cpath d='M0 80 L40 0 L80 80 Z' fill='%23200303' opacity='0.6'/%3E%3Ccircle cx='20' cy='22' r='1.3' fill='%23ff6600'/%3E%3Ccircle cx='61' cy='47' r='1.2' fill='%23ffff00'/%3E%3Ccircle cx='39' cy='68' r='1' fill='%23ff2200'/%3E%3C/svg%3E");
+}
+
+a { color: var(--link-color); text-decoration: underline; cursor: pointer; }
+a:visited { color: var(--visited-color); }
+a:hover { background-color: var(--accent-yellow); color: #000000; text-decoration: none; }
+
+/* Authentic 1995 Win95 / Netscape 3D beveled borders */
+.bevel-out {
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+}
+.bevel-in {
+  border-top: 2px solid #404040;
+  border-left: 2px solid #404040;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+.ridge-box {
+  border: 4px ridge var(--border-color);
+  background: var(--panel-bg);
+}
+
+/* Classic Netscape 1.1 Browser Chrome Strip */
+.netscape-bar {
+  max-width: 1180px;
+  margin: 0 auto 8px auto;
+  background: #c0c0c0;
+  color: #000000;
+  font-family: "MS Sans Serif", Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  padding: 4px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.netscape-loc {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.netscape-loc-input {
+  flex: 1;
+  background: #ffffff;
+  color: #000000;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 2px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn95 {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: "MS Sans Serif", Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 9px;
+  cursor: pointer;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  user-select: none;
+}
+.btn95:active {
+  border-top: 2px solid #404040;
+  border-left: 2px solid #404040;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  padding: 4px 8px 2px 10px;
+}
+.btn95.active-btn {
+  background: #000080;
+  color: #ffff00;
+}
+.btn95-red {
+  background: #cc0000;
+  color: #ffff00;
+}
+
+/* Main 1995 Page Table Container */
+.page-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* Header Banner */
+.banner-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-bottom: 8px;
+}
+.banner-inner {
+  padding: 12px 14px;
+  text-align: center;
+  background: var(--panel-bg);
+}
+.banner-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.banner-doot {
+  width: 88px;
+  height: 80px;
+  object-fit: contain;
+  border: 3px ridge var(--accent-yellow);
+  background: #000000;
+}
+.banner-title {
+  margin: 0;
+  font-family: var(--font-comic);
+  font-size: 32px;
+  letter-spacing: 1px;
+  color: var(--accent-yellow);
+  text-shadow: 2px 2px 0 #ff0000, -1px -1px 0 #0000ff;
+}
+body.theme-netscape .banner-title {
+  color: #000080;
+  text-shadow: 1px 1px 0 #ffffff;
+}
+.banner-sub {
+  margin: 4px 0 0 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent-lime);
+  font-weight: bold;
+}
+
+/* Classic Rainbow Horizontal Rule */
+.rainbow-hr {
+  height: 5px;
+  border: 0;
+  margin: 8px 0;
+  background: linear-gradient(90deg, #ff0000, #ff8800, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+}
+
+/* Authentic <marquee>-style scrolling ticker */
+.marquee-box {
+  background: #000000;
+  color: #00ff00;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 2px inset #808080;
+  margin-bottom: 8px;
+}
+.marquee-track {
+  display: inline-block;
+  padding-left: 100%;
+  animation: scroll-left 30s linear infinite;
+}
+.marquee-box:hover .marquee-track { animation-play-state: paused; }
+@keyframes scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes blink95 {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.blink {
+  animation: blink95 1s steps(1, end) infinite;
+}
+.badge-new {
+  display: inline-block;
+  background: #ff0000;
+  color: #ffff00;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 1px 4px;
+  border: 1px solid #ffff00;
+  vertical-align: middle;
+}
+.badge-gif {
+  display: inline-block;
+  background: #00aa00;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: bold;
+  padding: 1px 4px;
+  border: 1px solid #ffff00;
+}
+
+/* 2-Column 1995 Frame/Table Layout */
+.layout-grid {
+  display: grid;
+  grid-template-columns: 225px 1fr;
+  gap: 8px;
+  align-items: start;
+}
+@media (max-width: 820px) {
+  .layout-grid { grid-template-columns: 1fr; }
+}
+
+/* Left Sidebar */
+.sidebar {
+  padding: 0;
+}
+.side-header {
+  background: var(--panel-header-bg);
+  color: var(--panel-header-fg);
+  font-family: "MS Sans Serif", Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #808080;
+}
+.side-body {
+  padding: 8px;
+}
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-list li {
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+.nav-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+  text-decoration: underline;
+}
+.nav-link.current {
+  background: var(--accent-yellow);
+  color: #000000 !important;
+  font-weight: bold;
+  text-decoration: none;
+  border: 1px dashed #ff0000;
+}
+.nav-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+/* 1995 Odometer Hit Counter */
+.hit-counter-wrap {
+  text-align: center;
+  margin-top: 8px;
+  padding: 6px;
+  background: #000000;
+  border: 2px inset #808080;
+}
+.hit-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #00ff00;
+  margin-bottom: 4px;
+}
+.hit-digits {
+  display: inline-flex;
+  gap: 2px;
+  background: #111111;
+  padding: 3px 5px;
+  border: 2px inset #666666;
+}
+.hit-digit {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: bold;
+  color: #00ff44;
+  background: #001a00;
+  padding: 1px 5px;
+  border: 1px solid #004400;
+  text-shadow: 0 0 5px #00ff44;
+}
+
+.badges-88x31 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 10px;
+}
+.badge88 {
+  width: 88px;
+  height: 31px;
+  border: 1px outset #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9px;
+  font-weight: bold;
+  line-height: 1.05;
+  text-align: center;
+  user-select: none;
+}
+
+/* Controls Box */
+.controls-box {
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.ctrl-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.input95, .select95 {
+  background: var(--input-bg);
+  color: var(--input-fg);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 3px 6px;
+  border-top: 2px solid #404040;
+  border-left: 2px solid #404040;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+.input95 { width: 210px; }
+
+.status-bar {
+  padding: 5px 10px;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  background: var(--panel-bg);
+  border: 2px inset var(--border-color);
+}
+
+/* Gallery Grid */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.gallery.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.gallery.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.gallery.cols-1 { grid-template-columns: 1fr; }
+@media (max-width: 1020px) {
+  .gallery { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  .gallery, .gallery.cols-3, .gallery.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .gallery.cols-1 { grid-template-columns: 1fr; }
+}
+
+.skel-card {
+  background: var(--card-bg);
+  border: 3px ridge var(--border-color);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  overflow: hidden;
+}
+.skel-card:hover {
+  border-color: var(--accent-yellow);
+  outline: 2px solid var(--accent-cyan);
+}
+.skel-card-top {
+  background: var(--panel-header-bg);
+  color: var(--panel-header-fg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+.skel-thumb-wrap {
+  background: #000000;
+  height: 195px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 2px solid #404040;
+  position: relative;
+}
+.gallery.cols-2 .skel-thumb-wrap { height: 260px; }
+.gallery.cols-1 .skel-card { flex-direction: row; }
+.gallery.cols-1 .skel-thumb-wrap { width: 220px; min-width: 220px; height: 210px; border-bottom: 0; border-right: 2px solid #404040; }
+.gallery.cols-1 .skel-card-top { display: none; }
+
+.skel-thumb {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.skel-meta {
+  padding: 6px 8px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.skel-name {
+  font-family: var(--font-comic);
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--accent-yellow);
+  line-height: 1.2;
+}
+body.theme-netscape .skel-name { color: #000080; }
+.skel-arch {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-cyan);
+}
+.skel-scores {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-lime);
+}
+.skel-lore-preview {
+  font-size: 12px;
+  opacity: 0.92;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gallery.cols-2 .skel-lore-preview,
+.gallery.cols-1 .skel-lore-preview {
+  -webkit-line-clamp: 6;
+}
+
+/* Pagination */
+.pager-bar {
+  margin: 10px 0;
+  padding: 8px;
+  text-align: center;
+  background: var(--panel-bg);
+  border: 3px ridge var(--border-color);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+/* Guestbook & WebRing Footer */
+.guestbook-box {
+  margin-top: 12px;
+}
+.gb-entry {
+  border: 2px inset var(--border-color);
+  background: var(--card-bg);
+  padding: 6px 10px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.gb-entry-head {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-cyan);
+  margin-bottom: 3px;
+}
+.webring-box {
+  margin-top: 12px;
+  padding: 10px;
+  text-align: center;
+  background: var(--panel-bg);
+  border: 4px double var(--accent-yellow);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* Windows 95 Lightbox Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 12, 0.84);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+.modal-backdrop.open { display: flex; }
+
+.win95-dialog {
+  width: 100%;
+  max-width: 980px;
+  max-height: 92vh;
+  background: #c0c0c0;
+  color: #000000;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 6px 6px 0 #000000;
+}
+.win95-titlebar {
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #ffffff;
+  font-family: "MS Sans Serif", Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.win95-body {
+  padding: 10px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: minmax(280px, 1.15fr) minmax(260px, 1fr);
+  gap: 12px;
+}
+@media (max-width: 780px) {
+  .win95-body { grid-template-columns: 1fr; }
+}
+.win95-img-stage {
+  background: #000000;
+  min-height: 300px;
+  max-height: 66vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+.win95-img-stage img {
+  max-width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+}
+.win95-info {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.win95-info h2 {
+  margin: 0;
+  font-family: var(--font-comic);
+  font-size: 20px;
+  color: #000080;
+}
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: #ffffff;
+}
+.info-table th, .info-table td {
+  border: 1px solid #808080;
+  padding: 3px 6px;
+  text-align: left;
+}
+.info-table th {
+  background: #dfdfdf;
+  width: 105px;
+}
+.lore-box {
+  background: #ffffe0;
+  border: 2px inset #808080;
+  padding: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.lore-box strong { color: #800000; }
+.win95-footer {
+  padding: 6px 10px;
+  border-top: 2px solid #808080;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  background: #c0c0c0;
+}
+.uc-stripe {
+  height: 12px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffcc00,
+    #ffcc00 12px,
+    #111111 12px,
+    #111111 24px
+  );
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
+}
+</style>
+</head>
+<body>
+
+<!-- NETSCAPE NAVIGATOR 1.1 TOP TOOLBAR -->
+<div class="netscape-bar bevel-out">
+  <div style="font-weight:bold; white-space:nowrap;">&#9760; Netscape Navigator 1.1N</div>
+  <div class="netscape-loc">
+    <span><b>Location:</b></span>
+    <div class="netscape-loc-input bevel-in" id="fakeLocation">http://www.geocities.com/Area51/Vault/1995/bonezone.html</div>
+  </div>
+  <div style="display:flex; gap:4px; flex-wrap:wrap;">
+    <button class="btn95" onclick="setTheme('geocities')" id="btnThemeGeo">GeoCities '95</button>
+    <button class="btn95" onclick="setTheme('netscape')" id="btnThemeNet">Netscape Grey</button>
+    <button class="btn95" onclick="setTheme('hellfire')" id="btnThemeHell">THE_PACK Fire</button>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- CLASSIC 1995 HEADER BANNER -->
+  <div class="ridge-box banner-inner">
+    <div class="banner-row">
+      <img class="banner-doot" src="/skeletons/top_200/001_doot_doot_mr_skeltal_skull_trumpet.gif" alt="Doot Doot Skull Trumpet">
+      <div>
+        <h1 class="banner-title">~*~ THE BONE ZONE '95 ~*~</h1>
+        <p class="banner-sub">
+          &#9733; WORLD WIDE WEB SKELETON MEME ARCHIVE &#9733;
+          <span class="badge-new blink">NEW!</span>
+          1,996 VERIFIED SKELETONS &bull; TOP 200 HALL OF FAME
+        </p>
+      </div>
+      <img class="banner-doot" src="/skeletons/top_200/015_angry_burning_skeleton_in_hellfire.gif" alt="Angry Burning Skeleton">
+    </div>
+    <hr class="rainbow-hr">
+    <div class="marquee-box">
+      <div class="marquee-track">
+        *** WELCOME NETIZEN!! YOU HAVE ENTERED THE BONE ZONE *** 1,996 UNIQUE VERIFIED SKELETONS DOWNLOADED *** TOP 200 MOST ICONIC SKELETONS VISUALLY CURATED WITH FULL HIGH-MEME LORE *** CLICK ANY SKELETON FOR FULL-SIZE WIN95 VIEWER &amp; DOSSIER *** THANK MR. SKELTAL FOR GOOD BONES AND CALCIUM *** BEST VIEWED AT 800x600 IN NETSCAPE NAVIGATOR 1.1 *** DOOT DOOT!! ***
+      </div>
+    </div>
+  </div>
+
+  <!-- TWO-COLUMN 1995 TABLE-STYLE LAYOUT -->
+  <div class="layout-grid" style="margin-top:8px;">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="ridge-box sidebar">
+      <div class="side-header">&#9760; MAIN DIRECTORY</div>
+      <div class="side-body">
+        <ul class="nav-list" id="mainNav"></ul>
+
+        <div style="margin:10px 0; text-align:center;">
+          <button class="btn95 btn95-red" style="width:100%; padding:6px;" onclick="summonRandom()">
+            &#9760; SUMMON RANDOM SKELETON &#9760;
+          </button>
+        </div>
+      </div>
+
+      <div class="side-header">&#9733; TOP 200 ARCHETYPES</div>
+      <div class="side-body">
+        <ul class="nav-list" id="archNav"></ul>
+      </div>
+
+      <div class="side-header">&#128193; SOURCE SHARDS (1,996)</div>
+      <div class="side-body" style="max-height:230px; overflow-y:auto;">
+        <ul class="nav-list" id="shardNav"></ul>
+      </div>
+
+      <div class="side-header">&#128290; VISITOR COUNTER</div>
+      <div class="side-body">
+        <div class="hit-counter-wrap">
+          <div class="hit-label">YOU ARE SKELETON VISITOR #</div>
+          <div class="hit-digits" id="hitCounter"></div>
+        </div>
+        <div class="badges-88x31">
+          <div class="badge88" style="background:#000080; color:#ffff00;">NETSCAPE<br>NOW! 1.1</div>
+          <div class="badge88" style="background:#004400; color:#00ff00;">100% PURE<br>CALCIUM</div>
+          <div class="badge88" style="background:#440044; color:#ff88ff;">MADE WITH<br>NOTEPAD</div>
+          <div class="badge88" style="background:#800000; color:#ffcc00;">800x600<br>OPTIMIZED</div>
+        </div>
+        <div style="margin-top:8px; text-align:center; font-family:var(--font-mono); font-size:11px;">
+          <div class="uc-stripe"></div>
+          <div style="margin:3px 0; color:var(--accent-yellow); font-weight:bold;">ALWAYS UNDER CONSTRUCTION</div>
+          <div class="uc-stripe"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN EXHIBIT -->
+    <main>
+      <!-- FILTER & SEARCH CONTROLS -->
+      <div class="ridge-box controls-box">
+        <div class="ctrl-group">
+          <label for="searchInput"><b>Search:</b></label>
+          <input type="text" id="searchInput" class="input95" placeholder="doot, skeletor, sans, shield...">
+          <button class="btn95" onclick="clearSearch()">Clear</button>
+        </div>
+        <div class="ctrl-group">
+          <label for="fmtSelect"><b>Format:</b></label>
+          <select id="fmtSelect" class="select95">
+            <option value="ALL">ALL</option>
+            <option value="GIF">GIF (Animated)</option>
+            <option value="JPEG">JPEG</option>
+            <option value="PNG">PNG</option>
+            <option value="WEBP">WEBP</option>
+          </select>
+
+          <label for="sortSelect"><b>Sort:</b></label>
+          <select id="sortSelect" class="select95">
+            <option value="rank">Rank (#1 &rarr; #200)</option>
+            <option value="iconicity">Iconicity (High)</option>
+            <option value="popularity">Popularity (High)</option>
+            <option value="craft">Meme Craft (High)</option>
+            <option value="gif_first">Animated GIFs First</option>
+            <option value="random">Random Shuffle</option>
+          </select>
+
+          <label for="colsSelect"><b>View:</b></label>
+          <select id="colsSelect" class="select95">
+            <option value="4">4-Col Grid</option>
+            <option value="3">3-Col Grid</option>
+            <option value="2">2-Col Lore Cards</option>
+            <option value="1">1995 List View</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- STATUS LINE -->
+      <div class="status-bar">
+        <span id="statusLeft">Loading skeletons...</span>
+        <span id="statusRight">Click any skeleton for full-size viewer &amp; meme lore</span>
+      </div>
+
+      <!-- TOP PAGER -->
+      <div class="pager-bar" id="pagerTop"></div>
+
+      <!-- SKELETON GALLERY -->
+      <div class="gallery" id="gallery"></div>
+
+      <!-- BOTTOM PAGER -->
+      <div class="pager-bar" id="pagerBottom"></div>
+
+      <!-- CLASSIC 1995 GUESTBOOK -->
+      <section class="ridge-box guestbook-box">
+        <div class="side-header">&#9997; SIGN THE 1995 BONE ZONE GUESTBOOK!!</div>
+        <div class="side-body">
+          <form id="gbForm" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+            <input type="text" id="gbName" class="input95" style="width:170px;" placeholder="Your 90s Handle" maxlength="32" required>
+            <input type="text" id="gbMsg" class="input95" style="flex:1; min-width:220px;" placeholder="Thank Mr. Skeltal or leave a note..." maxlength="200" required>
+            <button type="submit" class="btn95">Sign Guestbook!</button>
+          </form>
+          <div id="gbList"></div>
+        </div>
+      </section>
+
+      <!-- CLASSIC 1995 WEBRING FOOTER -->
+      <footer class="webring-box">
+        <div style="font-weight:bold; color:var(--accent-yellow); font-size:14px; margin-bottom:5px;">
+          &#9760; THIS SITE IS A PROUD MEMBER OF THE SPOOKY SKELETON WEBRING &#9760;
+        </div>
+        <div style="margin-bottom:6px;">
+          [ <a onclick="switchMode('top200')">Top 200 Pantheon</a> ] &bull;
+          [ <a onclick="switchMode('all')">Browse All 1,996</a> ] &bull;
+          [ <a onclick="switchMode('gifs')">Animated GIF Vault</a> ] &bull;
+          [ <a onclick="summonRandom()">Random Skeleton</a> ] &bull;
+          [ <a href="/">Back to offlineartisan.com</a> ]
+        </div>
+        <div style="opacity:0.85;">
+          Last Updated: October 31, 1995 (archived Dec 2026) &bull;
+          Webmaster: <a href="mailto:webmaster@bonezone95.geocities.invalid">Mr. Skeltal</a> &bull;
+          Powered by Calcium &amp; HTML 2.0 Tables
+        </div>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<!-- WINDOWS 95 / NETSCAPE LIGHTBOX DIALOG -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+  <div class="win95-dialog bevel-out" role="dialog" aria-modal="true">
+    <div class="win95-titlebar">
+      <span id="modalTitle">&#9760; SKELETON_VIEWER.EXE</span>
+      <button class="btn95" style="padding:1px 7px; font-size:12px;" onclick="closeModal()">X</button>
+    </div>
+    <div class="win95-body">
+      <div class="win95-img-stage bevel-in">
+        <img id="modalImg" src="" alt="">
+      </div>
+      <div class="win95-info">
+        <h2 id="modalName"></h2>
+        <table class="info-table" id="modalTable"></table>
+        <div class="lore-box" id="modalLore"></div>
+      </div>
+    </div>
+    <div class="win95-footer">
+      <div style="display:flex; gap:6px;">
+        <button class="btn95" onclick="stepModal(-1)">&lt;&lt; Prev Skeleton</button>
+        <button class="btn95" onclick="stepModal(1)">Next Skeleton &gt;&gt;</button>
+        <button class="btn95 btn95-red" onclick="summonRandom()">&#9760; Random</button>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <a id="modalRawLink" class="btn95" style="text-decoration:none;" target="_blank">Open Raw File</a>
+        <button class="btn95" onclick="closeModal()">Close [ESC]</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/skeletons/site_data.js"></script>
+<script>
+(function() {
+  const DATA = window.SKELETON_ARCHIVE;
+  const ALL = DATA.items;
+  const STATS = DATA.stats;
+
+  const state = {
+    mode: 'top200',     // 'top200' | 'all' | 'tier1'..'tier4' | 'gifs' | 'arch:...' | 'shard:...'
+    search: '',
+    fmt: 'ALL',
+    sort: 'rank',
+    cols: '4',
+    page: 1,
+    perPage: 24,
+    filtered: [],
+    modalIdx: -1,
+  };
+
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Theme switcher
+  window.setTheme = function(t) {
+    document.body.classList.remove('theme-netscape', 'theme-hellfire');
+    if (t === 'netscape') document.body.classList.add('theme-netscape');
+    if (t === 'hellfire') document.body.classList.add('theme-hellfire');
+    document.getElementById('btnThemeGeo').classList.toggle('active-btn', t === 'geocities');
+    document.getElementById('btnThemeNet').classList.toggle('active-btn', t === 'netscape');
+    document.getElementById('btnThemeHell').classList.toggle('active-btn', t === 'hellfire');
+    try { localStorage.setItem('bonezone95_theme', t); } catch(e) {}
+  };
+
+  // Hit counter
+  function initCounter() {
+    let count = 1995;
+    try {
+      const saved = parseInt(localStorage.getItem('bonezone95_hits') || '1995', 10);
+      count = (isNaN(saved) ? 1995 : saved) + 1;
+      localStorage.setItem('bonezone95_hits', String(count));
+    } catch(e) { count = 1996; }
+    const digits = String(count).padStart(6, '0');
+    document.getElementById('hitCounter').innerHTML = digits.split('').map(d => `<span class="hit-digit">${d}</span>`).join('');
+  }
+
+  // Build Sidebar Navigation
+  function renderSidebar() {
+    const mainLinks = [
+      { key: 'top200', label: '★ Top 200 Hall of Fame', count: STATS.top200 },
+      { key: 'all',    label: '☠ All Skeletons Archive', count: STATS.total },
+      { key: 'tier1',  label: '🏆 Tier 1: Mt. Rushmore', count: 25 },
+      { key: 'tier2',  label: '🔥 Tier 2: Hall of Fame', count: 50 },
+      { key: 'tier3',  label: '⚡ Tier 3: Heavy Hitters', count: 65 },
+      { key: 'tier4',  label: '💎 Tier 4: Cult Gems', count: 60 },
+      { key: 'gifs',   label: '🎞️ Animated GIF Vault', count: STATS.gifs },
+    ];
+    document.getElementById('mainNav').innerHTML = mainLinks.map(l =>
+      `<li><a class="nav-link ${state.mode===l.key?'current':''}" onclick="switchMode('${l.key}')"><span>${esc(l.label)}</span><span class="nav-count">[${l.count}]</span></a></li>`
+    ).join('');
+
+    document.getElementById('archNav').innerHTML = STATS.archetypes.map(([arch, cnt]) => {
+      const k = 'arch:' + arch;
+      const short = arch.length > 21 ? arch.slice(0, 20) + '…' : arch;
+      return `<li><a class="nav-link ${state.mode===k?'current':''}" title="${esc(arch)}" onclick="switchMode(${JSON.stringify(k)})"><span>&raquo; ${esc(short)}</span><span class="nav-count">${cnt}</span></a></li>`;
+    }).join('');
+
+    document.getElementById('shardNav').innerHTML = STATS.shards.map(([sh, cnt]) => {
+      const k = 'shard:' + sh;
+      return `<li><a class="nav-link ${state.mode===k?'current':''}" onclick="switchMode(${JSON.stringify(k)})"><span>&middot; ${esc(sh)}</span><span class="nav-count">${cnt}</span></a></li>`;
+    }).join('');
+  }
+
+  window.switchMode = function(mode) {
+    state.mode = mode;
+    state.page = 1;
+    // Update fake Netscape location URL for immersion
+    const slug = mode.replace(/[^a-z0-9]+/gi, '_').toLowerCase();
+    document.getElementById('fakeLocation').textContent = `http://www.geocities.com/Area51/Vault/1995/${slug}.html`;
+    renderSidebar();
+    applyFilters();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.clearSearch = function() {
+    document.getElementById('searchInput').value = '';
+    state.search = '';
+    state.page = 1;
+    applyFilters();
+  };
+
+  function applyFilters() {
+    let list = ALL.slice();
+
+    if (state.mode === 'top200') {
+      list = list.filter(x => x.rank > 0);
+    } else if (state.mode === 'tier1') {
+      list = list.filter(x => x.rank >= 1 && x.rank <= 25);
+    } else if (state.mode === 'tier2') {
+      list = list.filter(x => x.rank >= 26 && x.rank <= 75);
+    } else if (state.mode === 'tier3') {
+      list = list.filter(x => x.rank >= 76 && x.rank <= 140);
+    } else if (state.mode === 'tier4') {
+      list = list.filter(x => x.rank >= 141 && x.rank <= 200);
+    } else if (state.mode === 'gifs') {
+      list = list.filter(x => x.fmt === 'GIF');
+    } else if (state.mode.startsWith('arch:')) {
+      const a = state.mode.slice(5);
+      list = list.filter(x => x.arch === a);
+    } else if (state.mode.startsWith('shard:')) {
+      const s = state.mode.slice(6);
+      list = list.filter(x => x.shard === s);
+    }
+
+    if (state.fmt !== 'ALL') {
+      list = list.filter(x => x.fmt === state.fmt);
+    }
+
+    if (state.search.trim()) {
+      const q = state.search.trim().toLowerCase();
+      list = list.filter(x =>
+        (x.name && x.name.toLowerCase().includes(q)) ||
+        (x.arch && x.arch.toLowerCase().includes(q)) ||
+        (x.vis && x.vis.toLowerCase().includes(q)) ||
+        (x.why && x.why.toLowerCase().includes(q)) ||
+        (x.shard && x.shard.toLowerCase().includes(q)) ||
+        (x.src && x.src.toLowerCase().includes(q)) ||
+        (x.rank > 0 && ('#' + x.rank) === q)
+      );
+    }
+
+    if (state.sort === 'rank') {
+      list.sort((a, b) => {
+        const ra = a.rank || 99999, rb = b.rank || 99999;
+        return ra - rb || a.id - b.id;
+      });
+    } else if (state.sort === 'iconicity') {
+      list.sort((a, b) => (b.sc ? b.sc[0] : 0) - (a.sc ? a.sc[0] : 0) || (a.rank || 99999) - (b.rank || 99999));
+    } else if (state.sort === 'popularity') {
+      list.sort((a, b) => (b.sc ? b.sc[1] : 0) - (a.sc ? a.sc[1] : 0) || (a.rank || 99999) - (b.rank || 99999));
+    } else if (state.sort === 'craft') {
+      list.sort((a, b) => (b.sc ? b.sc[2] : 0) - (a.sc ? a.sc[2] : 0) || (a.rank || 99999) - (b.rank || 99999));
+    } else if (state.sort === 'gif_first') {
+      list.sort((a, b) => (b.fmt === 'GIF' ? 1 : 0) - (a.fmt === 'GIF' ? 1 : 0) || (a.rank || 99999) - (b.rank || 99999));
+    } else if (state.sort === 'random') {
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+    }
+
+    state.filtered = list;
+    renderPage();
+  }
+
+  function renderPager(elId, totalPages) {
+    const el = document.getElementById(elId);
+    if (totalPages <= 1) {
+      el.innerHTML = `<span>Showing all ${state.filtered.length} skeletons</span>`;
+      return;
+    }
+    const p = state.page;
+    let html = `<button class="btn95" ${p<=1?'disabled':''} onclick="goPage(1)">|&lt; First</button>`;
+    html += `<button class="btn95" ${p<=1?'disabled':''} onclick="goPage(${p-1})">&lt;&lt; Prev</button>`;
+    html += `<span style="padding:0 8px;">Page <b>${p}</b> of <b>${totalPages}</b> (${state.filtered.length} skeletons)</span>`;
+    html += `<button class="btn95" ${p>=totalPages?'disabled':''} onclick="goPage(${p+1})">Next &gt;&gt;</button>`;
+    html += `<button class="btn95" ${p>=totalPages?'disabled':''} onclick="goPage(${totalPages})">Last &gt;|</button>`;
+    el.innerHTML = html;
+  }
+
+  window.goPage = function(p) {
+    const totalPages = Math.max(1, Math.ceil(state.filtered.length / state.perPage));
+    state.page = Math.max(1, Math.min(totalPages, p));
+    renderPage();
+    window.scrollTo({ top: 180, behavior: 'smooth' });
+  };
+
+  function renderPage() {
+    const total = state.filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / state.perPage));
+    if (state.page > totalPages) state.page = totalPages;
+
+    const start = (state.page - 1) * state.perPage;
+    const slice = state.filtered.slice(start, start + state.perPage);
+
+    document.getElementById('statusLeft').innerHTML =
+      `Showing <b>${total ? start + 1 : 0}&ndash;${start + slice.length}</b> of <b>${total}</b> skeletons` +
+      (state.mode === 'top200' ? ' (Top 200 Curated Hall of Fame)' : '');
+
+    renderPager('pagerTop', totalPages);
+    renderPager('pagerBottom', totalPages);
+
+    const gal = document.getElementById('gallery');
+    gal.className = 'gallery' + (state.cols !== '4' ? ' cols-' + state.cols : '');
+
+    if (!slice.length) {
+      gal.innerHTML = `<div class="ridge-box" style="grid-column:1/-1; padding:30px; text-align:center; font-family:var(--font-comic); font-size:18px; color:var(--accent-yellow);">☠ NO SKELETONS FOUND MATCHING YOUR SEARCH!! TRY CLEARING FILTERS!! ☠</div>`;
+      return;
+    }
+
+    gal.innerHTML = slice.map((item, i) => {
+      const globalIdx = start + i;
+      const rankTag = item.rank > 0 ? `#${String(item.rank).padStart(3, '0')}` : `ARCHIVE #${item.id}`;
+      const fmtBadge = item.fmt === 'GIF' ? `<span class="badge-gif">GIF</span>` : `<span>${item.fmt}</span>`;
+      const scoreHtml = item.sc
+        ? `<div class="skel-scores">ICO:${item.sc[0]} POP:${item.sc[1]} MEME:${item.sc[2]} (${item.sc[3]})</div>`
+        : `<div class="skel-scores">${item.w}&times;${item.h} &bull; ${esc(item.shard)}</div>`;
+      const archHtml = item.arch
+        ? `<div class="skel-arch">${esc(item.arch)}</div>`
+        : `<div class="skel-arch">Source: ${esc(item.src.slice(0, 32))}</div>`;
+      const loreHtml = item.why
+        ? `<div class="skel-lore-preview">${esc(item.why)}</div>`
+        : '';
+
+      return `
+        <article class="skel-card" onclick="openModal(${globalIdx})">
+          <div class="skel-card-top">
+            <span>${rankTag}</span>
+            ${fmtBadge}
+          </div>
+          <div class="skel-thumb-wrap">
+            <img class="skel-thumb" src="${esc(item.file)}" alt="${esc(item.name)}" loading="lazy">
+          </div>
+          <div class="skel-meta">
+            <div class="skel-name">${item.rank > 0 && state.cols === '1' ? rankTag + ' — ' : ''}${esc(item.name)}</div>
+            ${archHtml}
+            ${scoreHtml}
+            ${loreHtml}
+          </div>
+        </article>`;
+    }).join('');
+  }
+
+  // Lightbox Modal
+  window.openModal = function(filteredIdx) {
+    if (filteredIdx < 0 || filteredIdx >= state.filtered.length) return;
+    state.modalIdx = filteredIdx;
+    const it = state.filtered[filteredIdx];
+
+    document.getElementById('modalTitle').textContent =
+      `☠ SKELETON_VIEWER.EXE — ${it.rank > 0 ? 'RANK #' + it.rank + ' / 200' : 'ARCHIVE #' + it.id} (${it.fmt})`;
+    document.getElementById('modalImg').src = it.file;
+    document.getElementById('modalImg').alt = it.name;
+    document.getElementById('modalName').textContent = (it.rank > 0 ? `#${it.rank}. ` : '') + it.name;
+    document.getElementById('modalRawLink').href = it.file;
+
+    const rows = [];
+    if (it.rank > 0) {
+      rows.push(['Rank / Tier', `<b>#${it.rank} of 200</b> — ${esc(it.tierFull || it.tier)}`]);
+      rows.push(['Archetype', esc(it.arch)]);
+      rows.push(['Meme Scores', `Iconicity <b>${it.sc[0]}/10</b> &bull; Popularity <b>${it.sc[1]}/10</b> &bull; Craft <b>${it.sc[2]}/10</b> (<b>${it.sc[3]}</b>)`]);
+    } else {
+      rows.push(['Collection ID', `Archive #${it.id} (of ${STATS.total} verified skeletons)`]);
+    }
+    rows.push(['Format / Size', `${it.fmt} &bull; ${it.w}&times;${it.h}px${it.f && it.f > 1 ? ' &bull; ' + it.f + ' animated frames' : ''}`]);
+    rows.push(['Source Shard', `${esc(it.shard)} (${esc(it.src)})`]);
+    rows.push(['File Path', `<code>${esc(it.file)}</code>`]);
+
+    document.getElementById('modalTable').innerHTML = rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
+
+    const loreEl = document.getElementById('modalLore');
+    if (it.why) {
+      loreEl.innerHTML =
+        `<div style="margin-bottom:6px;"><strong>WHAT YOU SEE / CAPTION:</strong> ${esc(it.vis)}</div>` +
+        `<div><strong>WHY IT'S HIGH MEME:</strong> ${esc(it.why)}</div>`;
+    } else {
+      loreEl.innerHTML =
+        `<div><strong>ARCHIVE RECORD:</strong> This skeleton is part of the verified 1,996-image vault from shard <code>${esc(it.shard)}</code>. Original post title: <em>"${esc(it.name)}"</em>.</div>`;
+    }
+
+    document.getElementById('modalBackdrop').classList.add('open');
+  };
+
+  window.closeModal = function() {
+    document.getElementById('modalBackdrop').classList.remove('open');
+  };
+
+  window.stepModal = function(delta) {
+    if (!state.filtered.length) return;
+    const next = (state.modalIdx + delta + state.filtered.length) % state.filtered.length;
+    openModal(next);
+  };
+
+  window.summonRandom = function() {
+    if (!state.filtered.length) return;
+    const idx = Math.floor(Math.random() * state.filtered.length);
+    openModal(idx);
+  };
+
+  // Guestbook
+  const DEFAULT_GB = [
+    { name: 'MrSkeltal95', date: 'Oct 31, 1995', msg: 'doot doot!! thank mr skeltal for good bones and calcium!! cool homepage dude!!' },
+    { name: 'LordSkeletor', date: 'Nov 02, 1995', msg: 'Remember: this HTML table layout uses zero JavaScript frameworks! UNTIL WE MEET AGAIN!!' },
+    { name: 'xX_THE_PACK_Xx', date: 'Nov 14, 1995', msg: 'CRANKIN MY 28.8K MODEM TO DOWNLOAD ALL 1,996 SKELETONS BROTHER!! AROOOOOOO!!' },
+    { name: 'BonesMalone', date: 'Dec 04, 1995', msg: 'RATTLE EM BOYS!! Added your site to my GeoCities Area51 bookmarks!!' },
+  ];
+
+  function loadGuestbook() {
+    let entries = DEFAULT_GB.slice();
+    try {
+      const saved = JSON.parse(localStorage.getItem('bonezone95_gb') || '[]');
+      if (Array.isArray(saved) && saved.length) entries = saved.concat(entries);
+    } catch(e) {}
+    document.getElementById('gbList').innerHTML = entries.map(e =>
+      `<div class="gb-entry"><div class="gb-entry-head"><b>${esc(e.name)}</b> wrote on ${esc(e.date)}:</div><div>${esc(e.msg)}</div></div>`
+    ).join('');
+  }
+
+  document.getElementById('gbForm').addEventListener('submit', function(ev) {
+    ev.preventDefault();
+    const name = document.getElementById('gbName').value.trim();
+    const msg = document.getElementById('gbMsg').value.trim();
+    if (!name || !msg) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem('bonezone95_gb') || '[]');
+      saved.unshift({ name, date: new Date().toDateString(), msg });
+      localStorage.setItem('bonezone95_gb', JSON.stringify(saved.slice(0, 30)));
+    } catch(e) {}
+    document.getElementById('gbMsg').value = '';
+    loadGuestbook();
+  });
+
+  // Event listeners
+  document.getElementById('searchInput').addEventListener('input', function(e) {
+    state.search = e.target.value;
+    state.page = 1;
+    applyFilters();
+  });
+  document.getElementById('fmtSelect').addEventListener('change', function(e) {
+    state.fmt = e.target.value;
+    state.page = 1;
+    applyFilters();
+  });
+  document.getElementById('sortSelect').addEventListener('change', function(e) {
+    state.sort = e.target.value;
+    state.page = 1;
+    applyFilters();
+  });
+  document.getElementById('colsSelect').addEventListener('change', function(e) {
+    state.cols = e.target.value;
+    state.perPage = state.cols === '1' ? 16 : (state.cols === '2' ? 16 : 24);
+    state.page = 1;
+    renderPage();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (!document.getElementById('modalBackdrop').classList.contains('open')) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowLeft') stepModal(-1);
+    if (e.key === 'ArrowRight') stepModal(1);
+  });
+
+  // Init
+  let savedTheme = 'geocities';
+  try { savedTheme = localStorage.getItem('bonezone95_theme') || 'geocities'; } catch(e) {}
+  setTheme(savedTheme);
+  initCounter();
+  renderSidebar();
+  loadGuestbook();
+  applyFilters();
+})();
+</script>
+</body>
+</html>
