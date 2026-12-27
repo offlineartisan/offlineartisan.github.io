@@ -16,6 +16,8 @@ export interface SiteConfig {
   contactEmail: string;
   /** Canonical origin without trailing slash (used for sitemap and meta tags). */
   origin: string;
+  /** Optional Ko-fi link; omitted from navigation when unset. */
+  kofiUrl?: string;
   /** Optional Instagram link; omitted from navigation when unset. */
   instagramUrl?: string;
 }
@@ -27,6 +29,7 @@ export const SITE: SiteConfig = {
     'Desktop UI, audio DSP, live shaders, TouchDesigner tools, and coding-agent workflows by offlineartisan.',
   contactEmail: 'nick@offlineartisan.com',
   origin: 'https://offlineartisan.com',
+  kofiUrl: 'https://ko-fi.com/offlineartisan',
 };
 
 export function useSite(): SiteConfig {

@@ -30,6 +30,10 @@ export function ArtistFooter() {
     <footer className={styles.root} aria-label={t('footer.ariaLabel')}>
       <span className={styles.copyright}>{t('footer.copyright')}</span>
 
+      <a href="/skeletons/" className={styles.link}>
+        {t('footer.skeletons')}
+      </a>
+
       {/*
         The field behind the page never stops by itself on a real GPU. This
         stops it, and the choice is kept for the next visit. It is hidden when

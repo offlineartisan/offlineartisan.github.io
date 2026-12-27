@@ -32,5 +32,6 @@ export const contact = {
     title: 'Opening your mail client…',
     body: 'Drafted in your mail client. If nothing opened, email {email} directly.',
   },
+  kofi: 'Ko-fi',
   footer: 'BACK TO HOME',
 };

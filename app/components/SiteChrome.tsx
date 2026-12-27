@@ -43,6 +43,11 @@ export function SiteChrome() {
         >
           {t('common.chrome.contact')}
         </Link>
+        {site.kofiUrl ? (
+          <a className={styles.link} href={site.kofiUrl} rel="me noopener">
+            {t('common.chrome.kofi')}
+          </a>
+        ) : null}
         {site.instagramUrl ? (
           <a className={styles.link} href={site.instagramUrl} rel="me noopener">
             {t('common.chrome.instagram')}

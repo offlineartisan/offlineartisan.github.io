@@ -34,6 +34,30 @@
   letter-spacing: 0.06em;
 }
 
+.linkRow {
+  margin: 0;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5ch;
+  background: transparent;
+  color: var(--theme-text);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+
+  &:hover,
+  &:focus-visible {
+    background: transparent;
+    color: var(--theme-text);
+    text-decoration-thickness: 2px;
+  }
+}
+
 /* The same edge and the same top as the index, so the pages do not jump. */
 .body {
   display: grid;

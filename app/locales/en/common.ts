@@ -6,6 +6,7 @@ export const common = {
     articles: 'Articles',
     about: 'About',
     contact: 'Contact',
+    kofi: 'Ko-fi',
     instagram: 'Instagram',
   },
   actionsNav: {

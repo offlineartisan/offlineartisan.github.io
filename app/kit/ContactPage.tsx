@@ -21,7 +21,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const ContactPage: React.FC = () => {
   const t = useT();
-  const {contactEmail} = useSite();
+  const {contactEmail, kofiUrl} = useSite();
   const [errors, setErrors] = React.useState<FormErrors>({});
   const [submitted, setSubmitted] = React.useState(false);
 
@@ -80,9 +80,15 @@ const ContactPage: React.FC = () => {
           */}
           <section className={styles.panel} aria-labelledby="contact-heading">
             <h2 id="contact-heading" className={styles.heading}>
-              nick@offlineartisan.com
+              {contactEmail}
             </h2>
-
+            {kofiUrl ? (
+              <p className={styles.linkRow}>
+                <a className={styles.link} href={kofiUrl} rel="me noopener">
+                  {t('contact.kofi')} <span aria-hidden="true">↗</span>
+                </a>
+              </p>
+            ) : null}
           </section>
         </div>
       </main>
