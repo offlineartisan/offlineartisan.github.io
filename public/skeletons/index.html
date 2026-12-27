@@ -388,6 +388,7 @@ body.theme-netscape .banner-title {
   margin-top: 10px;
 }
 .badge88 {
+  text-decoration: none;
   width: 88px;
   height: 31px;
   border: 1px outset #ffffff;
@@ -784,10 +785,10 @@ body.theme-netscape .skel-name { color: #000080; }
           <div class="hit-digits" id="hitCounter"></div>
         </div>
         <div class="badges-88x31">
-          <div class="badge88" style="background:#000080; color:#ffff00;">NETSCAPE<br>NOW! 1.1</div>
-          <div class="badge88" style="background:#004400; color:#00ff00;">100% PURE<br>CALCIUM</div>
-          <div class="badge88" style="background:#440044; color:#ff88ff;">MADE WITH<br>NOTEPAD</div>
-          <div class="badge88" style="background:#800000; color:#ffcc00;">800x600<br>OPTIMIZED</div>
+          <a class="badge88" href="/skeletons/rewind/the/driver/takes/second-moon.bad-parity.html" style="background:#000080; color:#ffff00;">NETSCAPE<br>NOW! 1.1</a>
+          <a class="badge88" href="/skeletons/rewind/the/driver/zero.side-b.html" style="background:#004400; color:#00ff00;">100% PURE<br>CALCIUM</a>
+          <a class="badge88" href="/skeletons/rewind/the/empty-seat.rescue-a.html" style="background:#440044; color:#ff88ff;">MADE WITH<br>NOTEPAD</a>
+          <a class="badge88" href="/skeletons/rewind/the/driver/takes/a/ticket/from/each/empty/copy-room.mail-txt.html" style="background:#800000; color:#ffcc00;">800x600<br>OPTIMIZED</a>
         </div>
         <div style="margin-top:8px; text-align:center; font-family:var(--font-mono); font-size:11px;">
           <div class="uc-stripe"></div>
@@ -1244,6 +1245,11 @@ body.theme-netscape .skel-name { color: #000080; }
   });
 
   // Event listeners
+  document.getElementById('searchInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && e.target.value.trim().toUpperCase() === 'REWIND') {
+      window.location.assign(document.querySelector('.badge88').href);
+    }
+  });
   document.getElementById('searchInput').addEventListener('input', function(e) {
     state.search = e.target.value;
     state.page = 1;

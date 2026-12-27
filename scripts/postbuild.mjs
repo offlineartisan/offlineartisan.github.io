@@ -1,6 +1,7 @@
 // Finishes build/client for GitHub Pages after `react-router build`.
 import {copyFile, readdir, writeFile} from 'node:fs/promises';
 import {join, relative, sep} from 'node:path';
+import {printRewind} from './rewind.mjs';
 
 const OUT = 'build/client';
 const ORIGIN = 'https://offlineartisan.com';
@@ -38,3 +39,6 @@ await writeFile(
 );
 
 console.log(`postbuild: 404.html, .nojekyll, sitemap.xml (${paths.length} pages)`);
+
+// Keep the hidden archive out of the public sitemap.
+await printRewind(OUT);

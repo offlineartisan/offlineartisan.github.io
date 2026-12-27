@@ -13,8 +13,8 @@
 //   - a markdown or highlighting library in a script sent to the browser.
 //
 // It reads the built files and `content/`, and nothing else.
-import {readFile, readdir, stat} from 'node:fs/promises';
-import {join, relative, sep} from 'node:path';
+import {readFile, readdir} from 'node:fs/promises';
+import {dirname, join, relative, sep} from 'node:path';
 
 const OUT = 'build/client';
 const ORIGIN = 'https://offlineartisan.com';
@@ -30,14 +30,6 @@ async function walk(dir) {
   }
   return found;
 }
-
-const isFile = async (path) => {
-  try {
-    return (await stat(path)).isFile();
-  } catch {
-    return false;
-  }
-};
 
 const ENTITIES = {amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0'};
 const unescape = (text) =>
@@ -87,6 +79,7 @@ function tags(html) {
 // ── EVERY PAGE: ITS LINKS AND ITS FRAGMENTS ───────────────────────────────
 
 const files = await walk(OUT);
+const built = new Set(files);
 const pages = new Map();
 for (const file of files.filter((name) => name.endsWith('.html'))) {
   const html = withoutScripts(await readFile(file, 'utf8'));
@@ -99,10 +92,10 @@ for (const file of files.filter((name) => name.endsWith('.html'))) {
 }
 
 /** The built file an address on this site is served from. */
-async function served(pathname) {
+function served(pathname) {
   const base = join(OUT, ...decodeURIComponent(pathname).split('/'));
   for (const candidate of [base, join(base, 'index.html'), `${base}.html`]) {
-    if (await isFile(candidate)) return candidate;
+    if (built.has(candidate)) return candidate;
   }
   return undefined;
 }
@@ -113,7 +106,7 @@ for (const [file, page] of pages) {
   const address = '/' + name(file).replace(/(^|\/)index\.html$/, '');
   const links = [];
   for (const tag of page.tags) {
-    for (const attribute of ['href', 'src']) {
+    for (const attribute of ['href', 'src', 'action']) {
       if (tag.attributes[attribute] !== undefined) links.push(tag.attributes[attribute]);
     }
     const role = tag.attributes.property ?? tag.attributes.name;
@@ -127,14 +120,19 @@ for (const [file, page] of pages) {
     if (/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(local)) continue;
 
     const [path, fragment] = local.split('#', 2);
-    const pathname = path.split('?')[0];
+    let pathname = path.split('?')[0];
+    // The downloadable loan slip intentionally uses a sibling image.
+    if (address.startsWith('/skeletons/rewind/') && address.endsWith('/skeletons.html') &&
+        pathname === '003_waiting_skeleton_on_park_bench.jpg') {
+      pathname = dirname(address) + '/' + pathname;
+    }
     let target = file;
     if (pathname !== '') {
       if (!pathname.startsWith('/')) {
         problem(address, `the link "${link}" is relative. Links are written from the root.`);
         continue;
       }
-      target = await served(pathname);
+      target = served(pathname);
       if (!target) {
         problem(address, `the link "${link}" has no built file behind it.`);
         continue;
@@ -184,6 +182,12 @@ function scanMarkdown(markdown) {
 const text = (html) => unescape(html.replace(/<[^>]*>/g, ''));
 const sitemap = await readFile(join(OUT, 'sitemap.xml'), 'utf8');
 
+const maze = [...pages.keys()].filter(file => name(file).startsWith('skeletons/rewind/'));
+if (maze.length !== 632 || Math.max(...maze.map(file => name(file).split('/').length)) !== 603) {
+  problem('/skeletons/rewind/', 'expected 632 HTML files and 600 nested rooms.');
+}
+if (sitemap.includes('/skeletons/rewind/')) problem('/sitemap.xml', 'hidden rooms listed.');
+
 for (const address of ['/', '/articles', '/articles/zokkos', '/contact']) {
   if (!pages.has(join(OUT, address, 'index.html'))) problem(address, 'page missing.');
   if (!sitemap.includes(`<loc>${ORIGIN}${address}</loc>`)) problem(address, 'missing from sitemap.');
@@ -211,7 +215,7 @@ if (zokkos) {
 const address = '/';
 const page = pages.get(join(OUT, 'index.html'));
 if (page) {
-  if (!(await isFile(join(OUT, '_root.data')))) {
+  if (!built.has(join(OUT, '_root.data'))) {
     problem(address, 'missing _root.data for client navigation.');
   }
   if (page.tags.filter((tag) => tag.name === 'h1').length !== 1 || !page.ids.has('rattlecage')) {
