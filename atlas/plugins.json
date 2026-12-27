@@ -1,0 +1,1202 @@
+[
+  {
+    "id": 1,
+    "repo": "babysor/UniversalThroat",
+    "package": "atlas-001-universalthroat",
+    "group": "synth",
+    "desc": "3D physical vocal tract / singing / beatbox synth (`crates/chimera-plugin/` exports VST3/CLAP/AU)",
+    "license": "MIT"
+  },
+  {
+    "id": 2,
+    "repo": "jamesondh/chimera-vocal-synth",
+    "package": "atlas-002-chimera-vocal-synth",
+    "group": "synth",
+    "desc": "Physical vocal synthesizer (sing, speak, beatbox) with `crates/chimera-plugin/` VST3/CLAP/AU",
+    "license": "MIT"
+  },
+  {
+    "id": 3,
+    "repo": "DamRsn/NeuralNote",
+    "package": "atlas-003-neuralnote",
+    "group": "lab",
+    "desc": "Deep-learning polyphonic audio-to-MIDI transcription plugin",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": 4,
+    "repo": "sdatkinson/NeuralAmpModelerPlugin",
+    "package": "atlas-004-neuralampmodelerplugin",
+    "group": "fx",
+    "desc": "Official Neural Amp Modeler (NAM) guitar amp & pedal loader",
+    "license": "MIT"
+  },
+  {
+    "id": 5,
+    "repo": "GuitarML/SmartGuitarAmp",
+    "package": "atlas-005-smartguitaramp",
+    "group": "fx",
+    "desc": "Neural-network tube guitar amplifier emulator",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": 6,
+    "repo": "magenta/ddsp-vst",
+    "package": "atlas-006-ddsp-vst",
+    "group": "synth",
+    "desc": "Google Magenta realtime DDSP neural synthesizer & effect",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": 7,
+    "repo": "baconpaul/airwin2rack",
+    "package": "atlas-007-airwin2rack",
+    "group": "fx",
+    "desc": "Airwindows Consolidated \u2014 hundreds of Airwindows FX in one plugin",
+    "license": "MIT"
+  },
+  {
+    "id": 8,
+    "repo": "surge-synthesizer/shortcircuit-xt",
+    "package": "atlas-008-shortcircuit-xt",
+    "group": "lab",
+    "desc": "Open-source Shortcircuit XT sampler plugin",
+    "license": "MIT"
+  },
+  {
+    "id": 9,
+    "repo": "JonET/monksynth",
+    "package": "atlas-009-monksynth",
+    "group": "synth",
+    "desc": "FOF chanting vocal synth inspired by Delay Lama",
+    "license": "MIT"
+  },
+  {
+    "id": 10,
+    "repo": "jpcima/ADLplug",
+    "package": "atlas-010-adlplug",
+    "group": "synth",
+    "desc": "OPL3 & OPN2 FM chip synthesizer",
+    "license": "BSL-1.0"
+  },
+  {
+    "id": 11,
+    "repo": "joakimeriksson/fm1-emu",
+    "package": "atlas-011-fm1-emu",
+    "group": "synth",
+    "desc": "M-VAVE FM-1 pocket FM synth emulator running community firmwares unchanged",
+    "license": "MIT"
+  },
+  {
+    "id": 12,
+    "repo": "surge-synthesizer/monique-monosynth",
+    "package": "atlas-012-monique-monosynth",
+    "group": "synth",
+    "desc": "Monique monophonic morphing synthesizer",
+    "license": "MIT / GPL-3.0 (dual)"
+  },
+  {
+    "id": 13,
+    "repo": "tone-3000/tone3000-plugin",
+    "package": "atlas-013-tone3000-plugin",
+    "group": "fx",
+    "desc": "Official TONE3000 NAM & IR loader plugin",
+    "license": "MIT"
+  },
+  {
+    "id": 14,
+    "repo": "tommitytom/RetroPlug",
+    "package": "atlas-014-retroplug",
+    "group": "synth",
+    "desc": "SameBoy (Game Boy) & Mesen2 (NES/GBA/SMS/GG) emulators as DAW instruments",
+    "license": "MIT"
+  },
+  {
+    "id": 15,
+    "repo": "jatinchowdhury18/KlonCentaur",
+    "package": "atlas-015-kloncentaur",
+    "group": "fx",
+    "desc": "Klon Centaur overdrive emulation (RNN + WDF)",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": 16,
+    "repo": "ffAudio/Frequalizer",
+    "package": "atlas-016-frequalizer",
+    "group": "fx",
+    "desc": "Parametric EQ with spectrum analyzer",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": 17,
+    "repo": "andrewreeman/SpectralSuite",
+    "package": "atlas-017-spectralsuite",
+    "group": "fx",
+    "desc": "FFT spectral manglers: Bin Scrambler, Gate, Freq Shifter, Freq Magnet",
+    "license": "Unlicense"
+  },
+  {
+    "id": 18,
+    "repo": "Chowdhury-DSP/ChowMatrix",
+    "package": "atlas-018-chowmatrix",
+    "group": "fx",
+    "desc": "Infinitely growable branching-tree matrix delay",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": 19,
+    "repo": "baconpaul/six-sines",
+    "package": "atlas-019-six-sines",
+    "group": "synth",
+    "desc": "6-operator free-matrix PM/AM/FM cross-modulation synth",
+    "license": "MIT"
+  },
+  {
+    "id": 20,
+    "repo": "MikeMorenoDSP/LIRA-8",
+    "package": "atlas-020-lira-8",
+    "group": "synth",
+    "desc": "Virtual Lyra-8 chaotic drone/FM synthesizer",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": 21,
+    "repo": "GuitarML/SmartGuitarPedal",
+    "package": "atlas-021-smartguitarpedal",
+    "group": "fx",
+    "desc": "Neural-network guitar pedal modeler",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": 22,
+    "repo": "gopher-atz/64klang",
+    "package": "atlas-022-64klang",
+    "group": "synth",
+    "desc": "Demoscene 64k-intro node-graph synth with feedback loops",
+    "license": "MIT"
+  },
+  {
+    "id": 23,
+    "repo": "idlefoundry/ca-72",
+    "package": "atlas-023-ca-72",
+    "group": "synth",
+    "desc": "SPICE circuit-modeled 1970s monosynth/polysynth in Rust",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": 24,
+    "repo": "DerpcatMusic/KONTRA",
+    "package": "atlas-024-kontra",
+    "group": "lab",
+    "desc": "Open-source Rust sampler aiming to load Kontakt & UVI/Falcon libraries",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": 25,
+    "repo": "BOBONA/Just-a-Sample",
+    "package": "atlas-025-just-a-sample",
+    "group": "lab",
+    "desc": "Modern open-source audio sampler plugin",
+    "license": "MIT"
+  },
+  {
+    "id": 26,
+    "repo": "FigBug/Wavetable",
+    "package": "atlas-026-wavetable",
+    "group": "synth",
+    "desc": "SocaLabs 2-oscillator wavetable synth with custom WAV loading",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": 27,
+    "repo": "brummer10/NeuralRack",
+    "package": "atlas-027-neuralrack",
+    "group": "fx",
+    "desc": "Neural model (.nam/.json) and IR loader (VST3/CLAP/LV2)",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": 28,
+    "repo": "Chowdhury-DSP/ChowKick",
+    "package": "atlas-028-chowkick",
+    "group": "synth",
+    "desc": "Circuit-modeled vintage kick drum synthesizer",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": 29,
+    "repo": "hollance/mda-plugins-juce",
+    "package": "atlas-029-mda-plugins-juce",
+    "group": "fx",
+    "desc": "JUCE ports of the classic MDA audio plug-in collection",
+    "license": "MIT"
+  },
+  {
+    "id": 30,
+    "repo": "drowaudio/drowaudio",
+    "package": "atlas-030-drowaudio",
+    "group": "fx",
+    "desc": "dRowAudio plugin collection (distortion, filter, reverb, delay, etc.)",
+    "license": "MIT"
+  },
+  {
+    "id": 31,
+    "repo": "tarboh/S-MU2000",
+    "package": "atlas-031-s-mu2000",
+    "group": "synth",
+    "desc": "Yamaha MU2000 hardware emulator running real firmware",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": 32,
+    "repo": "FigBug/slPlugins",
+    "package": "atlas-032-slplugins",
+    "group": "synth",
+    "desc": "SocaLabs multi-plugin collection (synths & effects)",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": 33,
+    "repo": "Cure-Audio/Scream",
+    "package": "atlas-033-scream",
+    "group": "fx",
+    "desc": "Open-source distortion plugin",
+    "license": "MIT"
+  },
+  {
+    "id": 34,
+    "repo": "OpenSauce/rustortion",
+    "package": "atlas-034-rustortion",
+    "group": "fx",
+    "desc": "Low-latency Rust guitar/bass amp sim (1\u201316x OS, NAM/IR)",
+    "license": "MIT"
+  },
+  {
+    "id": 35,
+    "repo": "vroomai/vst",
+    "package": "atlas-035-vst",
+    "group": "synth",
+    "desc": "Text-to-audio sound generator plugin via Gradio",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": 36,
+    "repo": "igorski/fogpad",
+    "package": "atlas-036-fogpad",
+    "group": "fx",
+    "desc": "Freezing, filtering, pitch-shifting disintegrating reverb",
+    "license": "MIT"
+  },
+  {
+    "id": 37,
+    "repo": "tesserato/PianoForte",
+    "package": "atlas-037-pianoforte",
+    "group": "synth",
+    "desc": "Neural piano plugin powered by ONNX Runtime",
+    "license": "MIT"
+  },
+  {
+    "id": 38,
+    "repo": "rodrigodzf/NeuralResonatorVST",
+    "package": "atlas-038-neuralresonatorvst",
+    "group": "synth",
+    "desc": "Neural modal resonator generated from drawn 2D shapes & materials",
+    "license": "MIT"
+  },
+  {
+    "id": 39,
+    "repo": "igorski/regrader",
+    "package": "atlas-039-regrader",
+    "group": "fx",
+    "desc": "Tempo-synced delay whose repeats degrade in resolution",
+    "license": "MIT"
+  },
+  {
+    "id": 40,
+    "repo": "lkjbdsp/lkjb-plugins",
+    "package": "atlas-040-lkjb-plugins",
+    "group": "fx",
+    "desc": "Classic pack: Luftikus EQ, PitchedDelay, ReFine, SuperSpread",
+    "license": "MIT"
+  },
+  {
+    "id": 41,
+    "repo": "elemaudio/srvb",
+    "package": "atlas-041-srvb",
+    "group": "fx",
+    "desc": "Algorithmic reverb written in JavaScript / Elementary Audio",
+    "license": "MIT"
+  },
+  {
+    "id": 42,
+    "repo": "jcurtis4207/Juce-Plugins",
+    "package": "atlas-042-juce-plugins",
+    "group": "fx",
+    "desc": "12 mixing/FX plugins (Clipper, Comp, De-esser, MultiBandComp, Tilt-EQ, etc.)",
+    "license": "MIT"
+  },
+  {
+    "id": 43,
+    "repo": "damiensellier/CtrlrX",
+    "package": "atlas-043-ctrlrx",
+    "group": "lab",
+    "desc": "Enhanced CTRLR hardware synth editor & MIDI controller",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": 44,
+    "repo": "brummer10/ToneShiftEQ",
+    "package": "atlas-044-toneshifteq",
+    "group": "fx",
+    "desc": "12-band corrective & mastering equalizer",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": 45,
+    "repo": "jpcima/DelayArchitect",
+    "package": "atlas-045-delayarchitect",
+    "group": "fx",
+    "desc": "Visual musical editor for multi-tap delays",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "id": 46,
+    "repo": "igorski/VSTSID",
+    "package": "atlas-046-vstsid",
+    "group": "synth",
+    "desc": "Commodore 64 SID synthesizer plugin",
+    "license": "MIT"
+  },
+  {
+    "id": 47,
+    "repo": "sfztools/sfizz-ui",
+    "package": "atlas-047-sfizz-ui",
+    "group": "lab",
+    "desc": "Official sfizz SFZ sample-instrument plugin frontend",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "id": 48,
+    "repo": "derpsn/ti-revive",
+    "package": "atlas-048-ti-revive",
+    "group": "lab",
+    "desc": "Native Access Virus TI total-integration plugin & driver",
+    "license": "MIT"
+  },
+  {
+    "id": 49,
+    "repo": "prj-beatrice/beatrice-vst",
+    "package": "atlas-049-beatrice-vst",
+    "group": "fx",
+    "desc": "Beatrice real-time neural voice-conversion VST3",
+    "license": "MIT"
+  },
+  {
+    "id": 50,
+    "repo": "chab/oxo_synth2",
+    "package": "atlas-050-oxo-synth2",
+    "group": "synth",
+    "desc": "Synth1 recreation (macOS/Windows/Linux/iPad, VST3/AU)",
+    "license": "MIT"
+  },
+  {
+    "id": 51,
+    "repo": "baconpaul/two-filters",
+    "package": "atlas-051-two-filters",
+    "group": "fx",
+    "desc": "Dual-filter audio effect plugin (CLAP/VST3/AU)",
+    "license": "MIT"
+  },
+  {
+    "id": 52,
+    "repo": "jatinchowdhury18/ChowPhaser",
+    "package": "atlas-052-chowphaser",
+    "group": "fx",
+    "desc": "Schulte Compact Phasing 'A' inspired analog phaser",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": 53,
+    "repo": "COx2/glslEditor_AudioPlugin",
+    "package": "atlas-053-glsleditor-audioplugin",
+    "group": "lab",
+    "desc": "Live-coding GLSL fragment shader editor inside a DAW slot",
+    "license": "MIT"
+  },
+  {
+    "id": 54,
+    "repo": "SamuFL/rverse",
+    "package": "atlas-054-rverse",
+    "group": "fx",
+    "desc": "Auto reverse-reverb riser + beat-synced hit generator",
+    "license": "MIT"
+  },
+  {
+    "id": 55,
+    "repo": "KaixoCode/SpectralRotator",
+    "package": "atlas-055-spectralrotator",
+    "group": "fx",
+    "desc": "Frequency spectrum rotator plugin",
+    "license": "MIT"
+  },
+  {
+    "id": 56,
+    "repo": "pcixmix/DAWalka",
+    "package": "atlas-056-dawalka",
+    "group": "synth",
+    "desc": "Stable Audio 3 text-to-audio DAW plugin (macOS MLX)",
+    "license": "MIT"
+  },
+  {
+    "id": 57,
+    "repo": "igorski/homecorrupter",
+    "package": "atlas-057-homecorrupter",
+    "group": "fx",
+    "desc": "Sample-rate, bit-depth & playback-speed corrupter",
+    "license": "MIT"
+  },
+  {
+    "id": 58,
+    "repo": "spensbot/crispy",
+    "package": "atlas-058-crispy",
+    "group": "fx",
+    "desc": "Audio saturation plugin",
+    "license": "MIT"
+  },
+  {
+    "id": 59,
+    "repo": "nicholaslocascio/glassvoice",
+    "package": "atlas-059-glassvoice",
+    "group": "synth",
+    "desc": "3D physical vocal tract + 3.5M-param neural motor net (`crates/chimera-plugin/`)",
+    "license": "MIT"
+  },
+  {
+    "id": 60,
+    "repo": "surge-synthesizer/b-step",
+    "package": "atlas-060-b-step",
+    "group": "lab",
+    "desc": "MonoPlugs b-step polyphonic step sequencer",
+    "license": "MIT / GPL-3.0 (dual)"
+  },
+  {
+    "id": 61,
+    "repo": "ffAudio/ffTapeDelay",
+    "package": "atlas-061-fftapedelay",
+    "group": "fx",
+    "desc": "Lightweight tape delay plugin",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": 62,
+    "repo": "mino-ri/Tsumiki",
+    "package": "atlas-062-tsumiki",
+    "group": "synth",
+    "desc": "Microtonal virtual-analog / FM synthesizer (C# NativeAOT)",
+    "license": "MIT"
+  },
+  {
+    "id": 63,
+    "repo": "igorski/transformant",
+    "package": "atlas-063-transformant",
+    "group": "fx",
+    "desc": "Multichannel formant filter crushed with distortion/bitcrush",
+    "license": "MIT"
+  },
+  {
+    "id": 64,
+    "repo": "cyrcule/ResonantGand",
+    "package": "atlas-064-resonantgand",
+    "group": "synth",
+    "desc": "Sample-free physical-modeling virtual grand piano",
+    "license": "MIT"
+  },
+  {
+    "id": 65,
+    "repo": "noahbaxter/chartchotic",
+    "package": "atlas-065-chartchotic",
+    "group": "lab",
+    "desc": "Rhythm-game-style scrolling MIDI note visualizer",
+    "license": "MIT"
+  },
+  {
+    "id": 66,
+    "repo": "sweetspotsoundsystem/stemgen-rt",
+    "package": "atlas-066-stemgen-rt",
+    "group": "lab",
+    "desc": "Streaming 44.1 kHz real-time stem-separation plugin",
+    "license": "MIT"
+  },
+  {
+    "id": 67,
+    "repo": "SpotlightKid/faustfilters",
+    "package": "atlas-067-faustfilters",
+    "group": "fx",
+    "desc": "Virtual-analog filter collection (DPF + Faust)",
+    "license": "ISC"
+  },
+  {
+    "id": 68,
+    "repo": "dllim/anotherdelay",
+    "package": "atlas-068-anotherdelay",
+    "group": "fx",
+    "desc": "Tape delay with flutter, wow, saturation & reverb",
+    "license": "MIT"
+  },
+  {
+    "id": 69,
+    "repo": "fortunto2/superduper-dsp",
+    "package": "atlas-069-superduper-dsp",
+    "group": "synth",
+    "desc": "37 Rust plugins (incl. Kubyz jaw-harp synth, Wind, granular) with MCP control",
+    "license": "MIT"
+  },
+  {
+    "id": 70,
+    "repo": "marcus-w-hobbs/Wilsonic-MTS-ESP",
+    "package": "atlas-070-wilsonic-mts-esp",
+    "group": "lab",
+    "desc": "Automates Erv Wilson's microtonal scales via MTS-ESP",
+    "license": "MIT"
+  },
+  {
+    "id": 71,
+    "repo": "pixelsncodes/lumen",
+    "package": "atlas-071-lumen",
+    "group": "synth",
+    "desc": "Wavetable synth that turns images directly into playable tones",
+    "license": "MIT"
+  },
+  {
+    "id": 72,
+    "repo": "sjoerdvankreel/firefly-synth-2",
+    "package": "atlas-072-firefly-synth-2",
+    "group": "synth",
+    "desc": "Deep semi-modular synth & FX (re-licensed GPL-3.0 \u2192 MIT in v2)",
+    "license": "MIT"
+  },
+  {
+    "id": 73,
+    "repo": "vsicurella/SuperVirtualKeyboard",
+    "package": "atlas-073-supervirtualkeyboard",
+    "group": "lab",
+    "desc": "Microtonal piano-layout MIDI keyboard plugin",
+    "license": "Unlicense"
+  },
+  {
+    "id": 74,
+    "repo": "DanimanX/ReplicantTr8s",
+    "package": "atlas-074-replicanttr8s",
+    "group": "lab",
+    "desc": "TR-8S clone (ACB 808/909/707/727/606/CR-78 + FM + samples)",
+    "license": "MIT"
+  },
+  {
+    "id": 75,
+    "repo": "klknn/kdr",
+    "package": "atlas-075-kdr",
+    "group": "lab",
+    "desc": "D-language Dplug suite (incl. `synth2`, stutter, color-bass tools)",
+    "license": "BSL-1.0"
+  },
+  {
+    "id": 76,
+    "repo": "Shuichi346/DeepFilterNet3-VST3",
+    "package": "atlas-076-deepfilternet3-vst3",
+    "group": "lab",
+    "desc": "DeepFilterNet3 neural noise suppression VST3",
+    "license": "MIT"
+  },
+  {
+    "id": 77,
+    "repo": "SloeComputers/picoX7",
+    "package": "atlas-077-picox7",
+    "group": "synth",
+    "desc": "Yamaha DX7 simulation (Pico hardware + VST3 target)",
+    "license": "MIT"
+  },
+  {
+    "id": 78,
+    "repo": "yonie/WetDelay",
+    "package": "atlas-078-wetdelay",
+    "group": "fx",
+    "desc": "80s rack-style 24 kHz / 12-bit stereo delay",
+    "license": "MIT"
+  },
+  {
+    "id": 79,
+    "repo": "igorski/rechoir",
+    "package": "atlas-079-rechoir",
+    "group": "fx",
+    "desc": "Pitch-shifting delay that harmonizes repeats against input",
+    "license": "MIT"
+  },
+  {
+    "id": 80,
+    "repo": "dhilowitz/GayageumSynth",
+    "package": "atlas-080-gayageumsynth",
+    "group": "synth",
+    "desc": "Digital waveguide 12-string Korean gayageum synth",
+    "license": "MIT"
+  },
+  {
+    "id": 81,
+    "repo": "prof-spock/FluidSynthPlugin",
+    "package": "atlas-081-fluidsynthplugin",
+    "group": "lab",
+    "desc": "FluidSynth SoundFont2 wrapper plugin",
+    "license": "MIT"
+  },
+  {
+    "id": 82,
+    "repo": "Taikakim/spectral-forge",
+    "package": "atlas-082-spectral-forge",
+    "group": "lab",
+    "desc": "Modular frequency-domain multi-FX (dynamics, blur, freeze, smear)",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": 83,
+    "repo": "Wamphyre/DrumCraker",
+    "package": "atlas-083-drumcraker",
+    "group": "lab",
+    "desc": "Low-latency DrumGizmo-compatible drum sampler (incl. FreeBSD)",
+    "license": "MIT"
+  },
+  {
+    "id": 84,
+    "repo": "yeeking/ai-improviser-plugin",
+    "package": "atlas-084-ai-improviser-plugin",
+    "group": "lab",
+    "desc": "Markov-chain MIDI improviser effect",
+    "license": "MIT"
+  },
+  {
+    "id": 85,
+    "repo": "CraftedAudio/VST_Craft",
+    "package": "atlas-085-vst-craft",
+    "group": "fx",
+    "desc": "Multi-brand Rust plugin collection (6 suites, vendored `nice-plug`)",
+    "license": "MIT OR Apache-2.0"
+  },
+  {
+    "id": 86,
+    "repo": "igorski/darvaza",
+    "package": "atlas-086-darvaza",
+    "group": "fx",
+    "desc": "Tempo-synced multichannel gate with twist on close",
+    "license": "MIT"
+  },
+  {
+    "id": 87,
+    "repo": "yonie/WetReverb",
+    "package": "atlas-087-wetreverb",
+    "group": "fx",
+    "desc": "80s 5-mode 24 kHz / 12-bit rack digital reverb",
+    "license": "MIT"
+  },
+  {
+    "id": 88,
+    "repo": "AlexHarker/HISSTools_Granular",
+    "package": "atlas-088-hisstools-granular",
+    "group": "lab",
+    "desc": "Academic sample-based granular synth (stream & cloud modes)",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": 89,
+    "repo": "cdp-wasm-suite/cdp-plugin",
+    "package": "atlas-089-cdp-plugin",
+    "group": "lab",
+    "desc": "Composers Desktop Project (CDP) embedded as VST3/CLAP/AU",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": 90,
+    "repo": "tadmn/spectrum",
+    "package": "atlas-090-spectrum",
+    "group": "lab",
+    "desc": "GPU-accelerated cross-platform spectrum analyzer",
+    "license": "MIT"
+  },
+  {
+    "id": 91,
+    "repo": "fieldeffects/spiro",
+    "package": "atlas-091-spiro",
+    "group": "synth",
+    "desc": "Semi-modular chaos synthesizer",
+    "license": "MIT"
+  },
+  {
+    "id": 92,
+    "repo": "insomnimus/drum-mapper",
+    "package": "atlas-092-drum-mapper",
+    "group": "lab",
+    "desc": "MIDI drum map converter for major drum libraries",
+    "license": "MIT"
+  },
+  {
+    "id": 93,
+    "repo": "danja/downspout",
+    "package": "atlas-093-downspout",
+    "group": "synth",
+    "desc": "Huge experimental C++/DPF lab (~100 VST3s: syrinx, Turing, DDSP, SAM, Game of Life)",
+    "license": "MIT"
+  },
+  {
+    "id": 94,
+    "repo": "sdeleon28/IgnitionGuitarAmp",
+    "package": "atlas-094-ignitionguitaramp",
+    "group": "fx",
+    "desc": "THM Ignition guitar amp simulator",
+    "license": "MIT"
+  },
+  {
+    "id": 95,
+    "repo": "FigBug/VirtualAnalog",
+    "package": "atlas-095-virtualanalog",
+    "group": "synth",
+    "desc": "SocaLabs subtractive virtual analog synth",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": 96,
+    "repo": "getdunne/SARAH",
+    "package": "atlas-096-sarah",
+    "group": "synth",
+    "desc": "Harmonic-analysis synthesizer",
+    "license": "MIT"
+  },
+  {
+    "id": 97,
+    "repo": "innermost47/beatcrafter",
+    "package": "atlas-097-beatcrafter",
+    "group": "lab",
+    "desc": "Live MIDI drum pattern generator",
+    "license": "MIT"
+  },
+  {
+    "id": 98,
+    "repo": "mbarzach/Sound-Field",
+    "package": "atlas-098-sound-field",
+    "group": "lab",
+    "desc": "React + Three.js + GLSL audio-reactive 3D visualizer",
+    "license": "MIT"
+  },
+  {
+    "id": 99,
+    "repo": "RCJacH/RCSiner",
+    "package": "atlas-099-rcsiner",
+    "group": "fx",
+    "desc": "Sine-based waveshaper (VST3/CLAP)",
+    "license": "MIT"
+  },
+  {
+    "id": 100,
+    "repo": "TheApeMachine/deshimmer",
+    "package": "atlas-100-deshimmer",
+    "group": "lab",
+    "desc": "Real-time FFT restoration to strip AI/Suno metallic shimmer",
+    "license": "MIT"
+  },
+  {
+    "id": 101,
+    "repo": "Franzlazarus/chimera-lab",
+    "package": "atlas-101-chimera-lab",
+    "group": "synth",
+    "desc": "Physical vocal-tract synth modeling lungs, folds, tract, lips & nose for vowels, words & wet clicks",
+    "license": "MIT"
+  },
+  {
+    "id": 102,
+    "repo": "mtyas/tune-the-angels-plugin",
+    "package": "atlas-102-tune-the-angels-plugin",
+    "group": "synth",
+    "desc": "Physically modeled 4-voice SATB choir that sings typed lyrics & vowels from MIDI with zero samples",
+    "license": "MIT"
+  },
+  {
+    "id": 103,
+    "repo": "mtyas/Kings-into-Clowns",
+    "package": "atlas-103-kings-into-clowns",
+    "group": "synth",
+    "desc": "Poetic resonator & cloud instrument fusing breath, body physical modeling & ethereal clouds",
+    "license": "MIT"
+  },
+  {
+    "id": 104,
+    "repo": "lipd/JadeDizi",
+    "package": "atlas-104-jadedizi",
+    "group": "synth",
+    "desc": "Physically modeled Chinese bamboo flute (dizi) with membrane/bamboo resonance",
+    "license": "MIT"
+  },
+  {
+    "id": 105,
+    "repo": "alessonqueirozdev-hub/Caecilia",
+    "package": "atlas-105-caecilia",
+    "group": "synth",
+    "desc": "Rust pipe organ with per-rank additive voices and 'living wind' pressure/tremulant modeling",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": 106,
+    "repo": "Hanamauer/HanaGuitar",
+    "package": "atlas-106-hanaguitar",
+    "group": "synth",
+    "desc": "Physically modeled offset electric guitar (P90 + humbucker topologies)",
+    "license": "MIT"
+  },
+  {
+    "id": 107,
+    "repo": "rommix0/glottis-tts",
+    "package": "atlas-107-glottis-tts",
+    "group": "synth",
+    "desc": "Formant speech synthesizer built in Rust (dual Apache-2.0/MIT)",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": 108,
+    "repo": "kristianfreeman/lili-4",
+    "package": "atlas-108-lili-4",
+    "group": "synth",
+    "desc": "Four-petal garden drone synth modulated by a Lorenz-attractor 'BEE' with a Blender-rendered glowing PCB UI",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": 109,
+    "repo": "ddf/SpectralHarp",
+    "package": "atlas-109-spectralharp",
+    "group": "synth",
+    "desc": "Strum the frequency spectrum like a harp to conjure eerie harmonic/spectral textures",
+    "license": "Zlib"
+  },
+  {
+    "id": 110,
+    "repo": "johnoestmannmusic/SpectralPrism",
+    "package": "atlas-110-spectralprism",
+    "group": "lab",
+    "desc": "Phase-vocoder spectral freeze turning audio snapshots into MIDI-playable polyphonic drones",
+    "license": "MIT"
+  },
+  {
+    "id": 111,
+    "repo": "danielraffel/pulp-bendr",
+    "package": "atlas-111-pulp-bendr",
+    "group": "fx",
+    "desc": "Pure-DSP pitch/formant shifter + spectral freeze + pitched feedback delay with native GPU editor",
+    "license": "MIT"
+  },
+  {
+    "id": 112,
+    "repo": "oikoaudio/oikoaudio",
+    "package": "atlas-112-oikoaudio",
+    "group": "lab",
+    "desc": "Rust monorepo with Weft (MIDI-playable drawable spectral filter), Wow (wow/flutter) & Inton (microtuning)",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": 113,
+    "repo": "turuluu/HPR_VST3",
+    "package": "atlas-113-hpr-vst3",
+    "group": "lab",
+    "desc": "Harmonic-Percussive-Residual (HPR) real-time source separation wrapped as a VST3",
+    "license": "MIT"
+  },
+  {
+    "id": 114,
+    "repo": "audiohacking/polez-vst",
+    "package": "atlas-114-polez-vst",
+    "group": "lab",
+    "desc": "Live DAW audio-watermark & metadata detector/sanitizer wrapping `polez`",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": 115,
+    "repo": "k1ln/VibePlugin",
+    "package": "atlas-115-vibeplugin",
+    "group": "lab",
+    "desc": "Two VST3 plugins whose DSP and GUI are literally written by Claude (AI) at runtime",
+    "license": "MIT"
+  },
+  {
+    "id": 116,
+    "repo": "DanimanX/ReplicantPeak",
+    "package": "atlas-116-replicantpeak",
+    "group": "synth",
+    "desc": "Novation Peak-inspired wavetable synth embedding an ARM Cortex-M4 Unicorn emulator to run real firmware `.syx`",
+    "license": "MIT"
+  },
+  {
+    "id": 117,
+    "repo": "zerosize-audio/k5000rs",
+    "package": "atlas-117-k5000rs",
+    "group": "synth",
+    "desc": "Kawai K5000R additive synthesizer emulator running the original hardware OS in Rust",
+    "license": "MIT"
+  },
+  {
+    "id": 118,
+    "repo": "zerosize-audio/gizmo",
+    "package": "atlas-118-gizmo",
+    "group": "synth",
+    "desc": "Ensoniq Fizmo real-time transwave synthesizer emulation in Rust",
+    "license": "MIT"
+  },
+  {
+    "id": 119,
+    "repo": "PurpBatBoi/RP2A03_synth",
+    "package": "atlas-119-rp2a03-synth",
+    "group": "synth",
+    "desc": "Register-level NES RP2A03 + Konami VRC6 + Sunsoft 5B expansion audio chip emulator",
+    "license": "WTFPL"
+  },
+  {
+    "id": 120,
+    "repo": "aleph-void/JeskolaBuzzVST",
+    "package": "atlas-120-jeskolabuzzvst",
+    "group": "lab",
+    "desc": "Windows VST3 wrapper bringing classic Jeskola Buzz tracker machines into modern DAWs",
+    "license": "MIT"
+  },
+  {
+    "id": 121,
+    "repo": "filipeborato/borato-224",
+    "package": "atlas-121-borato-224",
+    "group": "fx",
+    "desc": "Lexicon 224 digital reverb emulation modeling classic early-digital algorithms",
+    "license": "MIT"
+  },
+  {
+    "id": 122,
+    "repo": "reillypascal/RSTelecom",
+    "package": "atlas-122-rstelecom",
+    "group": "fx",
+    "desc": "Mangles audio through real Mu-Law, A-Law 8-bit & GSM 06.10 telephony codecs with glitch FX",
+    "license": "MIT"
+  },
+  {
+    "id": 123,
+    "repo": "yonie/WetReducer",
+    "package": "atlas-123-wetreducer",
+    "group": "fx",
+    "desc": "Splits audio into 5 bands and replaces pieces of your mix with pure sine or square waves",
+    "license": "MIT"
+  },
+  {
+    "id": 124,
+    "repo": "jdg511/567Terror",
+    "package": "atlas-124-567terror",
+    "group": "fx",
+    "desc": "Circuit sim of the Glitchwave 567 pedal (LM567 tone-decoder IC mistracking into square-wave sputters)",
+    "license": "MIT"
+  },
+  {
+    "id": 125,
+    "repo": "piducancore/buffer-uppercut",
+    "package": "atlas-125-buffer-uppercut",
+    "group": "lab",
+    "desc": "16 momentary performance pads (repeat, reverse, tape-stop, pitch, vinyl wear) chained in press order",
+    "license": "MIT"
+  },
+  {
+    "id": 126,
+    "repo": "starzonmyarmz/hahaha",
+    "package": "atlas-126-hahaha",
+    "group": "lab",
+    "desc": "Pedal-style tempo-synced stutter/beat-repeat & tape-stop \u2014 hold the treadle to roll on grid",
+    "license": "MIT"
+  },
+  {
+    "id": 127,
+    "repo": "enplasmatic/CoggPlugin",
+    "package": "atlas-127-coggplugin",
+    "group": "fx",
+    "desc": "Sound metallicizer & industrializer effect built to turn anything into clanging machinery",
+    "license": "MIT"
+  },
+  {
+    "id": 128,
+    "repo": "ironcross32/astralay",
+    "package": "atlas-128-astralay",
+    "group": "fx",
+    "desc": "Screen-reader-first 16-tap delay and rhythmic glitch generator",
+    "license": "MIT"
+  },
+  {
+    "id": 129,
+    "repo": "GModal/ChaffVerb",
+    "package": "atlas-129-chaffverb",
+    "group": "fx",
+    "desc": "Unusual hybrid pitch-shift + echo + reverb smearer built with DPF",
+    "license": "MIT"
+  },
+  {
+    "id": 130,
+    "repo": "unicornsasfuel/6171_reverb",
+    "package": "atlas-130-6171-reverb",
+    "group": "fx",
+    "desc": "Pure Faust recreation of classic 1961 & 1971 Schroeder-era algorithmic reverb topologies",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": 131,
+    "repo": "TheColby/verbx",
+    "package": "atlas-131-verbx",
+    "group": "fx",
+    "desc": "Extreme ambient audio reverberator designed for massive/experimental decays",
+    "license": "MIT"
+  },
+  {
+    "id": 132,
+    "repo": "LIMUNIMI/ZePolA",
+    "package": "atlas-132-zepola",
+    "group": "fx",
+    "desc": "Parametric EQ where you directly drag interactive poles and zeros on the Z-plane",
+    "license": "MIT"
+  },
+  {
+    "id": 133,
+    "repo": "Speechrezz/FrequencyShifter",
+    "package": "atlas-133-frequencyshifter",
+    "group": "fx",
+    "desc": "Minimal linear frequency shifter using Signalsmith's IIR Hilbert filter for Bode sidebands",
+    "license": "MIT"
+  },
+  {
+    "id": 134,
+    "repo": "BLCK-B/Prescient-VST",
+    "package": "atlas-134-prescient-vst",
+    "group": "fx",
+    "desc": "True Linear Predictive Coding (LPC) vocoder with Levinson-Durbin recursion & formant shifting",
+    "license": "MIT"
+  },
+  {
+    "id": 135,
+    "repo": "duncanwold/GuitarVocoder",
+    "package": "atlas-135-guitarvocoder",
+    "group": "fx",
+    "desc": "Dedicated talking-guitar cross-synthesis vocoder imprinting mic voice onto guitar carrier",
+    "license": "MIT"
+  },
+  {
+    "id": 136,
+    "repo": "KaixoCode/ExtremeSidechain",
+    "package": "atlas-136-extremesidechain",
+    "group": "fx",
+    "desc": "Sidechain effect that literally ring-modulates two signals together instead of ducking",
+    "license": "MIT"
+  },
+  {
+    "id": 137,
+    "repo": "Danial-k-f/Shimmer-Reverb",
+    "package": "atlas-137-shimmer-reverb",
+    "group": "fx",
+    "desc": "Bare-bones no-GUI shimmer reverb fusing Faust ZitaRev with granular pitch layers",
+    "license": "MIT"
+  },
+  {
+    "id": 138,
+    "repo": "codenamegary/basic-sampler-vst",
+    "package": "atlas-138-basic-sampler-vst",
+    "group": "lab",
+    "desc": "8-pad polyphonic VST3 sampler written from scratch with hand-rolled COM vtables \u2014 no JUCE, no SDK, no nih-plug",
+    "license": "MIT"
+  },
+  {
+    "id": 139,
+    "repo": "averagenative/0x808",
+    "package": "atlas-139-0x808",
+    "group": "lab",
+    "desc": "Drum machine + step sequencer + FM/subtractive/wavetable synth written in pure C11",
+    "license": "MIT"
+  },
+  {
+    "id": 140,
+    "repo": "MagicStino/TinyFreaky",
+    "package": "atlas-140-tinyfreaky",
+    "group": "synth",
+    "desc": "MicroFreak-ish 8-voice synth packing 16 engines (Karplus-Strong, Modal, Formant, Speech, FM) + Akai Force port",
+    "license": "MIT"
+  },
+  {
+    "id": 141,
+    "repo": "scopalaffairs/eurorack-grain-resonator",
+    "package": "atlas-141-eurorack-grain-resonator",
+    "group": "lab",
+    "desc": "Eurorack-style grain resonator that records its own output and re-grains it back in a feedback loop",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": 142,
+    "repo": "reeldemo/reelsynth",
+    "package": "atlas-142-reelsynth",
+    "group": "synth",
+    "desc": "Rust wavetable synth (Serum/Vital compatible) doubling as a Python-scriptable offline renderer",
+    "license": "MIT"
+  },
+  {
+    "id": 143,
+    "repo": "idlefoundry/highstead",
+    "package": "atlas-143-highstead",
+    "group": "synth",
+    "desc": "Sibling to CA-72: SPICE circuit-modeled Oberheim SEM ('Highstead CA-74') in Rust",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": 144,
+    "repo": "joshband/GenerativeMIDI",
+    "package": "atlas-144-generativemidi",
+    "group": "lab",
+    "desc": "Euclidean + Markov + cellular automata + Lorenz/Brownian/Perlin + L-system MIDI generator",
+    "license": "MIT"
+  },
+  {
+    "id": 145,
+    "repo": "Enkerli/Vane",
+    "package": "atlas-145-vane",
+    "group": "synth",
+    "desc": "Rare public-domain MPE/MTS-ESP synth built specifically for wind/gestural controllers (EWI, Sylphyo)",
+    "license": "Unlicense"
+  },
+  {
+    "id": 146,
+    "repo": "vsicurella/everytone-tuner",
+    "package": "atlas-146-everytone-tuner",
+    "group": "lab",
+    "desc": "Public-domain MIDI microtuning & MPE upscaler retuning polyphonic notes via per-channel pitchbend",
+    "license": "Unlicense"
+  },
+  {
+    "id": 147,
+    "repo": "morukutsu/LondonClockT",
+    "package": "atlas-147-londonclockt",
+    "group": "lab",
+    "desc": "Polyrhythm MIDI clock/pattern generator plugin",
+    "license": "MIT"
+  },
+  {
+    "id": 148,
+    "repo": "piducancore/picadura",
+    "package": "atlas-148-picadura",
+    "group": "lab",
+    "desc": "64-step generative acid-line MIDI sequencer in Rust with `TRUCE` + Slint UI",
+    "license": "MIT"
+  },
+  {
+    "id": 149,
+    "repo": "stfufane/Midi-Transposer",
+    "package": "atlas-149-midi-transposer",
+    "group": "lab",
+    "desc": "Turns a single-foot MIDI bass pedal (like Roland PK5-A) into a chord + interval + arp trigger",
+    "license": "MIT"
+  },
+  {
+    "id": 150,
+    "repo": "MysteriousWolf/ethertap",
+    "package": "atlas-150-ethertap",
+    "group": "lab",
+    "desc": "Zero-audio VST3 that locks a Behringer X32 / Midas M32 mixer's internal delay tempo to DAW BPM over OSC",
+    "license": "Apache-2.0"
+  }
+]
