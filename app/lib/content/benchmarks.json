@@ -1,0 +1,66 @@
+{
+  "timings": {
+    "perf-ninja-rs": [
+      {"task": "vectorization_1", "baselineMs": 2.7164, "rattlecageMs": 0.036974},
+      {"task": "false_sharing_1", "baselineMs": 142.08, "rattlecageMs": 3.8565},
+      {"task": "compiler_intrinsics_2", "baselineMs": 0.27166, "rattlecageMs": 0.016324},
+      {"task": "lookup_tables_1", "baselineMs": 4.5399, "rattlecageMs": 0.35507},
+      {"task": "loop_interchange_1", "baselineMs": 653.45, "rattlecageMs": 51.234},
+      {"task": "vectorization_2", "baselineMs": 0.026898, "rattlecageMs": 0.0023226},
+      {"task": "compiler_intrinsics_1", "baselineMs": 0.022057, "rattlecageMs": 0.003972},
+      {"task": "function_inlining_1", "baselineMs": 0.5784, "rattlecageMs": 0.16419},
+      {"task": "conditional_store_1", "baselineMs": 0.032649, "rattlecageMs": 0.010452},
+      {"task": "swmem_prefetch_1", "baselineMs": 28.612, "rattlecageMs": 16.992},
+      {"task": "dep_chains_1", "baselineMs": 36.522, "rattlecageMs": 22.433},
+      {"task": "data_packing", "baselineMs": 0.14072, "rattlecageMs": 0.11305},
+      {"task": "loop_tiling_1", "baselineMs": 3.4758, "rattlecageMs": 3.3796}
+    ],
+    "perf-ninja": [
+      {"task": "vectorization_1", "baselineMs": 2.476468996, "rattlecageMs": 0.0341994008},
+      {"task": "branches_to_cmov_1", "baselineMs": 799.250834, "rattlecageMs": 11.54163827},
+      {"task": "vectorization_2", "baselineMs": 0.02573524622, "rattlecageMs": 0.001060109981},
+      {"task": "loop_interchange_1", "baselineMs": 701.539795, "rattlecageMs": 51.21282442},
+      {"task": "compiler_intrinsics_1", "baselineMs": 0.01631370193, "rattlecageMs": 0.003240795558},
+      {"task": "conditional_store_1", "baselineMs": 0.0338210256, "rattlecageMs": 0.0112342866},
+      {"task": "compiler_intrinsics_4", "baselineMs": 690.485604, "rattlecageMs": 280.983329},
+      {"task": "function_inlining_1", "baselineMs": 0.5635508488, "rattlecageMs": 0.2807095634},
+      {"task": "lookup_tables_1", "baselineMs": 3.303142061, "rattlecageMs": 1.938377247},
+      {"task": "compiler_intrinsics_3", "baselineMs": 0.002595405447, "rattlecageMs": 0.002571105607}
+    ],
+    "AlgoTune": [
+      {"task": "base64_encoding", "baselineMs": 4.413630668, "rattlecageMs": 0.1469166697},
+      {"task": "cumulative_simpson_1d", "baselineMs": 4.57025233, "rattlecageMs": 0.1544813276},
+      {"task": "correlate_1d", "baselineMs": 5.380974006, "rattlecageMs": 2.602108667},
+      {"task": "fft_real_scipy_fftpack", "baselineMs": 1.449813339, "rattlecageMs": 0.8111993375},
+      {"task": "firls", "baselineMs": 5.268512003, "rattlecageMs": 3.563607994},
+      {"task": "cholesky_factorization", "baselineMs": 3.908040662, "rattlecageMs": 2.846980332},
+      {"task": "convolve_1d", "baselineMs": 0.1353819971, "rattlecageMs": 0.1105586707},
+      {"task": "fft_convolution", "baselineMs": 8.063457664, "rattlecageMs": 6.746334664},
+      {"task": "fft_cmplx_scipy_fftpack", "baselineMs": 2.100816996, "rattlecageMs": 2.097888006},
+      {"task": "aes_gcm_encryption", "baselineMs": 0.2024179945, "rattlecageMs": 0.2068666702},
+      {"task": "dst_type_II_scipy_fftpack", "baselineMs": 1.991317326, "rattlecageMs": 2.068669671},
+      {"task": "dct_type_I_scipy_fftpack", "baselineMs": 1.829879669, "rattlecageMs": 1.943036332}
+    ],
+    "PIE-Perf": [
+      {"task": "p03721", "baselineMs": 50.76764248, "rattlecageMs": 10.87555179},
+      {"task": "p03013", "baselineMs": 50.61219798, "rattlecageMs": 11.65074772},
+      {"task": "p03371", "baselineMs": 38.18884823, "rattlecageMs": 11.40179237},
+      {"task": "p02596", "baselineMs": 23.85552724, "rattlecageMs": 11.26646996},
+      {"task": "p02952", "baselineMs": 19.14956172, "rattlecageMs": 10.63071357},
+      {"task": "p03039", "baselineMs": 14.9053269, "rattlecageMs": 11.60358058},
+      {"task": "p02612", "baselineMs": 11.07930254, "rattlecageMs": 10.79241435},
+      {"task": "p03559", "baselineMs": 11.61020332, "rattlecageMs": 11.34977738},
+      {"task": "p03674", "baselineMs": 11.29570935, "rattlecageMs": 11.46976815},
+      {"task": "p03078", "baselineMs": 11.52377658, "rattlecageMs": 11.84650924}
+    ]
+  },
+  "patchSpeedups": [
+    {"project": "SciPy", "suite": "SWE-fficiency", "id": "10064", "human": 4.545819091265173, "rattlecage": 5.2824267710730775},
+    {"project": "NumPy", "suite": "SWE-fficiency", "id": "18203", "human": 1.0867580972990156, "rattlecage": 5.243944731447354},
+    {"project": "SymPy", "suite": "SWE-Perf", "id": "14331", "human": 3.745318352059925, "rattlecage": 4.444444444444445},
+    {"project": "Pillow", "suite": "GSO", "id": "63f398b", "human": 1.9816613911563532, "rattlecage": 2.4356730850496056},
+    {"project": "NumPy", "suite": "GSO", "id": "7ff7ec7", "human": 3.5961688017824534, "rattlecage": 0.8433304017491775}
+  ],
+  "veriContestLiteFirstPassByAttempt": [176, 62, 37, 17, 3, 3, 2],
+  "verusBench": {"solved": 150, "total": 150, "percent_solved": 100.0, "strictSolved": 149}
+}

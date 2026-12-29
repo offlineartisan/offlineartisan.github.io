@@ -2,6 +2,8 @@
 
 toolkit and optimizer utilizing rattle and jev for hot signal code.
 
+[Explore the benchmarks](/articles/benchmarks) · 45 timings, 5 patch comparisons and 2 proof suites.
+
 [How rattlecage works](https://youtu.be/i0HhyJ6cITw)
 
 ## install

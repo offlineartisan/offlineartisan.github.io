@@ -50,3 +50,14 @@ The Zokkos article reads its benchmarks, films and copy from `app/lib/content/zo
 3. Commit and run `npm run deploy`.
 4. Point apex `A` records at GitHub Pages (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) and `www` via `CNAME` to `offlineartisan.github.io`.
 5. Set `offlineartisan.com` in GitHub Pages settings and enable **Enforce HTTPS**.
+
+### Rattlecage benchmark charts
+
+`/articles/benchmarks` reads `app/lib/content/benchmarks.json` for both the plotted values and the JSON download. The December 2026 snapshot uses the following files from the local `rattlecage-evals/results` directory.
+
+- Rust uses the middle Criterion estimates in `perf-ninja-rs/{baseline,optimized}.txt`. C++ uses the matched `cpu_time` fields in `perf-ninja/{base,opt}_*.json`. Exclude `false_sharing_1` (missing baseline) and `compiler_intrinsics_2` (conflicting baseline).
+- AlgoTune uses `algotune/bench_12tasks.json`. PIE uses `input_time_mean` and `generated_answers_time_mean` in `pie-perf/rattlecage_10.report.jsonl`. Normalize to milliseconds and sort each suite by descending baseline/optimized ratio.
+- The five patch pairs use GSO v3 geometric means relative to base, SWE-fficiency v4 prediction and gold ratios, and SWE-Perf v2 reciprocal remaining runtime.
+- The proof data comes from `verus-bench/leaderboard_submission.json` and the first successful Lynette and Verus check in each of the 300 VeriContest Lite [problem traces](https://github.com/offlineartisan/VeriContest/tree/49919a995303fcc995ed570b2a53e7e42acb7cbd/traces). The array holds new passes per attempt.
+
+When refreshing the snapshot, update the article copy, homepage link, build assertions and share image together.

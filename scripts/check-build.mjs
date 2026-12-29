@@ -188,9 +188,40 @@ if (maze.length !== 632 || Math.max(...maze.map(file => name(file).split('/').le
 }
 if (sitemap.includes('/skeletons/rewind/')) problem('/sitemap.xml', 'hidden rooms listed.');
 
-for (const address of ['/', '/articles', '/articles/zokkos', '/contact']) {
+for (const address of ['/', '/articles', '/articles/benchmarks', '/articles/zokkos', '/contact']) {
   if (!pages.has(join(OUT, address, 'index.html'))) problem(address, 'page missing.');
   if (!sitemap.includes(`<loc>${ORIGIN}${address}</loc>`)) problem(address, 'missing from sitemap.');
+}
+
+// The download should reproduce the four means in the static article.
+const report = pages.get(join(OUT, 'articles/benchmarks/index.html'));
+if (report) {
+  const address = '/articles/benchmarks';
+  const link = report.tags.find(tag => tag.attributes.download === 'rattlecage-benchmarks.json');
+  const file = link && served(link.attributes.href);
+  if (!file) {
+    problem(address, 'missing benchmark download.');
+  } else {
+    const snapshot = JSON.parse(await readFile(file, 'utf8'));
+    const sizes = {'perf-ninja-rs': 13, 'perf-ninja': 10, AlgoTune: 12, 'PIE-Perf': 10};
+    for (const [suite, count] of Object.entries(sizes)) {
+      const rows = snapshot.timings[suite] ?? [];
+      const ratios = rows.map(row => row.baselineMs / row.rattlecageMs);
+      const mean = Math.exp(ratios.reduce((sum, n) => sum + Math.log(n), 0) / count);
+      if (rows.length !== count || new Set(rows.map(row => row.task)).size !== count ||
+          ratios.some((n, i) => !Number.isFinite(n) || n <= 0 || n > ratios[i - 1]) ||
+          !report.html.includes(mean.toFixed(2) + '×')) {
+        problem(address, `invalid timings, order or displayed mean for ${suite}.`);
+      }
+    }
+    const passes = snapshot.veriContestLiteFirstPassByAttempt;
+    if (passes[0] !== 176 || passes.reduce((total, n) => total + n, 0) !== 300 ||
+        snapshot.verusBench.solved !== 150 || snapshot.verusBench.strictSolved !== 149 ||
+        snapshot.patchSpeedups.length !== 5 ||
+        snapshot.patchSpeedups.filter(p => p.rattlecage > p.human).length !== 4) {
+      problem(address, 'proof or patch totals disagree with the article.');
+    }
+  }
 }
 
 // ── THE ZOKKOS ARTICLE ────────────────────────────────────────────────────

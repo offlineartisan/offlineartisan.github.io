@@ -17,4 +17,12 @@ export const ZOKKOS_ARTICLE: ArticleSummary = {
   date: '2026-12-25',
 };
 
-export const ARTICLES: readonly ArticleSummary[] = [ZOKKOS_ARTICLE];
+export const BENCHMARKS_ARTICLE: ArticleSummary = {
+  title: 'Rattlecage benchmarks',
+  description:
+    'Explore 45 before-and-after timings, compare five patches with the human fixes, and follow 300 proofs from first attempt to final check.',
+  href: '/articles/benchmarks',
+  date: '2026-12-29',
+};
+
+export const ARTICLES: readonly ArticleSummary[] = [BENCHMARKS_ARTICLE, ZOKKOS_ARTICLE];
