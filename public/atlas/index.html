@@ -147,7 +147,11 @@
     .card-title a {color: var(--text);}
     .slug { display: block; color: var(--muted); font-size: .79rem; font-weight: 400; }
     .card-title a:hover, .use { color: var(--accent); }
-    .use { font-size: .82rem; }
+    .use { font-size: .82rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .75rem; }
+    .use a { color: var(--text); }
+    select.btn { max-width: 100%; min-height: 41px; }
+    .btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media(max-width: 540px) { select.btn { flex: 1 1 100%; } }
     #use-case { min-width: 0; max-width: 100%; color-scheme: dark; }
     dialog { width: min(96vw, 786px); padding: 16px; background: var(--surface); color: var(--text); border: 1px solid var(--border-hi); border-radius: 12px; }
     dialog::backdrop { background: rgba(0,0,0,.83); }
@@ -225,7 +229,7 @@
     <header>
       <div>
         <h1><span>GEDK</span> Atlas</h1>
-        <p class="subtitle">150 permissively licensed real-time stereo CLAP plugins for Linux &amp; macOS — 100 top GitHub ports + 50 weird hidden gems.</p>
+        <p class="subtitle">150 stereo CLAP plugins in 20 GEDK design systems for Linux x86-64 and Apple silicon.</p>
       </div>
       <div class="header-links">
         <a class="pill-link primary" href="https://github.com/offlineartisan/gedk" target="_blank" rel="noopener">Powered by GEDK &rarr;</a>
@@ -235,9 +239,10 @@
 
     <div class="controls">
       <div class="search-box">
-        <input id="q" type="search" aria-label="Search plugins" placeholder="Search by sound, task, plugin or project…" autocomplete="off" />
+        <input id="q" type="search" aria-label="Search plugins" placeholder="Search by sound, task, plugin or design…" autocomplete="off" />
       </div>
       <select class="btn" id="use-case" aria-label="Filter by use case"><option value="">All use cases</option></select>
+      <select class="btn" id="design" aria-label="Filter by design system"><option value="">All design systems</option></select>
       <div class="filters" id="cat-filters">
         <button class="btn active" data-cat="all">All (150)</button>
         <button class="btn" data-cat="synth">Instruments / Synths</button>
@@ -252,7 +257,7 @@
     </div>
 
     <div class="meta-bar">
-      <div id="count">Loading plugins...</div>
+      <div id="count" aria-live="polite">Loading plugins...</div>
       <div class="install-tip">
         Linux: <code>~/.clap/</code> &middot; macOS: <code>~/Library/Audio/Plug-Ins/CLAP/</code>
       </div>
@@ -275,18 +280,19 @@
   </dialog>
   <script>
     const OWNER = "offlineartisan";
-    const VER = "v0.3.0";
+    const VER = "v0.4.0";
     const LABELS = { synth: "Synth", fx: "Effect", lab: "Lab / MIDI" };
 
     let allPlugins = [], results = [], current = 0;
     const byId = id => document.getElementById(id);
+    const design = byId("design");
     const useCase = byId("use-case");
     const viewer = byId("viewer");
     function show(index) {
       current = (index + results.length) % results.length;
       const p = results[current];
       const label = "#" + String(p.id).padStart(3,"0") + " · " + p.title;
-      byId("viewer-name").textContent = label;
+      byId("viewer-name").textContent = label + " · " + p.designName;
       byId("viewer-image").src = p.screenshot;
       byId("viewer-image").alt = label + " CLAP editor";
       byId("viewer-repo").href = "https://github.com/" + OWNER + "/" + p.package;
@@ -306,6 +312,13 @@
       if (e.key === "ArrowLeft") show(current - 1);
       if (e.key === "ArrowRight") show(current + 1);
     });
+    design.addEventListener("change", () => {
+      const url = new URL(location.href);
+      if (design.value) url.searchParams.set("design", design.value);
+      else url.searchParams.delete("design");
+      history.replaceState(null, "", url);
+      render();
+    });
     useCase.addEventListener("change", render);
     let state = { q: "", cat: "all", tier: "all" };
 
@@ -318,13 +331,14 @@
     function render() {
       const q = state.q.trim().toLowerCase();
       const filtered = results = allPlugins.filter(p => {
+        if (design.value && p.design !== design.value) return false;
         if (useCase.value && p.useCase !== useCase.value) return false;
         if (state.cat !== "all" && p.group !== state.cat) return false;
         if (state.tier === "top100" && p.id > 100) return false;
         if (state.tier === "gems" && p.id <= 100) return false;
         if (!q) return true;
         return (
-          [p.title, p.useCase, p.purpose, p.package].some(v => v.toLowerCase().includes(q)) ||
+          [p.title, p.useCase, p.purpose, p.package, p.designName].some(v => v.toLowerCase().includes(q)) ||
           p.repo.toLowerCase().includes(q) ||
           p.desc.toLowerCase().includes(q) ||
           p.license.toLowerCase().includes(q) ||
@@ -360,7 +374,7 @@
             <a class="preview" data-index="${i}" href="${esc(p.screenshot)}" aria-label="Enlarge ${esc(p.title)} editor">
               <img loading="lazy" decoding="async" width="752" height="346" src="${esc(p.screenshot)}" alt="Atlas ${num} · ${esc(p.title)} CLAP editor">
             </a>
-            <div class="use">${esc(p.useCase)}</div>
+            <div class="use"><span>${esc(p.useCase)}</span><a href="?design=${encodeURIComponent(p.design)}" aria-label="Browse ${esc(p.designName)} editors">${esc(p.designName)}</a></div>
             <p class="desc">${esc(p.purpose)}.</p>
             <div class="origin">Built from <a href="https://github.com/${esc(p.repo)}" target="_blank" rel="noopener">${esc(p.repo)}</a> (${esc(p.license)})</div>
             <div class="actions">
@@ -396,10 +410,17 @@
       render();
     });
 
-    fetch("./plugins.json")
+    fetch("./plugins.json?v=0.4.0")
       .then(r => r.json())
       .then(data => {
-        allPlugins = data;
+        const selected = new URL(location.href).searchParams.get("design");
+        const systems = new Map(data.map(p => [p.design, p.designName]));
+        for (const [id, name] of [...systems].sort((a,b) => a[1].localeCompare(b[1]))) {
+          const count = data.filter(p => p.design === id).length;
+          design.add(new Option(name + " (" + count + ")", id));
+        }
+        if (systems.has(selected)) design.value = selected;
+        allPlugins = data.map(p => ({ ...p, screenshot: p.screenshot + "?v=0.4.0" }));
         for (const label of [...new Set(data.map(p => p.useCase))].sort()) {
           useCase.add(new Option(label, label));
         }

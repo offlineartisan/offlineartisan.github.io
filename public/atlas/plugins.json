@@ -9,7 +9,10 @@
     "title": "Open glottis",
     "useCase": "Voices and winds",
     "purpose": "Model vocal folds, breath and nasal resonance",
-    "screenshot": "screenshots/001.png"
+    "screenshot": "screenshots/001.png",
+    "design": "studio-heritage-v1",
+    "designName": "Studio Heritage",
+    "style": 0
   },
   {
     "id": 2,
@@ -21,7 +24,10 @@
     "title": "Vowel sweep",
     "useCase": "Voices and winds",
     "purpose": "Sweep vowels across a physical vocal tract",
-    "screenshot": "screenshots/002.png"
+    "screenshot": "screenshots/002.png",
+    "design": "arcade-phosphor-v1",
+    "designName": "Arcade Phosphor",
+    "style": 10
   },
   {
     "id": 3,
@@ -33,7 +39,10 @@
     "title": "Note finder",
     "useCase": "MIDI and tuning",
     "purpose": "Turn incoming audio into expressive MIDI notes",
-    "screenshot": "screenshots/003.png"
+    "screenshot": "screenshots/003.png",
+    "design": "bench-instrument-v1",
+    "designName": "Bench Instrument",
+    "style": 11
   },
   {
     "id": 4,
@@ -45,7 +54,10 @@
     "title": "Valve capture",
     "useCase": "Amps and pedals",
     "purpose": "Load a NAM model and shape the cabinet response",
-    "screenshot": "screenshots/004.png"
+    "screenshot": "screenshots/004.png",
+    "design": "mastering-rack-v1",
+    "designName": "Mastering Rack",
+    "style": 8
   },
   {
     "id": 5,
@@ -57,7 +69,10 @@
     "title": "Heated glass",
     "useCase": "Amps and pedals",
     "purpose": "Drive a tube-style amp or load a GuitarML model",
-    "screenshot": "screenshots/005.png"
+    "screenshot": "screenshots/005.png",
+    "design": "darkroom-v1",
+    "designName": "Darkroom",
+    "style": 13
   },
   {
     "id": 6,
@@ -69,7 +84,10 @@
     "title": "Harmonic breath",
     "useCase": "Voices and winds",
     "purpose": "Blend pitched harmonics with breath noise",
-    "screenshot": "screenshots/006.png"
+    "screenshot": "screenshots/006.png",
+    "design": "bench-instrument-v1",
+    "designName": "Bench Instrument",
+    "style": 11
   },
   {
     "id": 7,
@@ -81,7 +99,10 @@
     "title": "Desk and tape",
     "useCase": "Saturation and distortion",
     "purpose": "Add console and tape color to a mix",
-    "screenshot": "screenshots/007.png"
+    "screenshot": "screenshots/007.png",
+    "design": "broadcast-desk-v1",
+    "designName": "Broadcast Desk",
+    "style": 5
   },
   {
     "id": 8,
@@ -93,7 +114,10 @@
     "title": "Splice deck",
     "useCase": "Samplers and loops",
     "purpose": "Cut a clip into eight playable slices",
-    "screenshot": "screenshots/008.png"
+    "screenshot": "screenshots/008.png",
+    "design": "scandinavian-portable-v1",
+    "designName": "Scandinavian Portable",
+    "style": 3
   },
   {
     "id": 9,
@@ -105,7 +129,10 @@
     "title": "Stone chant",
     "useCase": "Voices and winds",
     "purpose": "Shape a chant with formant grains and flutter",
-    "screenshot": "screenshots/009.png"
+    "screenshot": "screenshots/009.png",
+    "design": "deco-cabinet-v1",
+    "designName": "Deco Cabinet",
+    "style": 9
   },
   {
     "id": 10,
@@ -117,7 +144,10 @@
     "title": "Brass registers",
     "useCase": "FM and chiptune",
     "purpose": "Play OPL brass, percussion and FM patch banks",
-    "screenshot": "screenshots/010.png"
+    "screenshot": "screenshots/010.png",
+    "design": "japanese-industrial-v1",
+    "designName": "Japanese Industrial",
+    "style": 1
   },
   {
     "id": 11,
@@ -129,7 +159,10 @@
     "title": "Pocket bell",
     "useCase": "FM and chiptune",
     "purpose": "Design bell tones with operator feedback",
-    "screenshot": "screenshots/011.png"
+    "screenshot": "screenshots/011.png",
+    "design": "studio-digital-v1",
+    "designName": "Studio Digital",
+    "style": 2
   },
   {
     "id": 12,
@@ -141,7 +174,10 @@
     "title": "Morph bass",
     "useCase": "Bass and leads",
     "purpose": "Morph between pulse, saw and sub bass patches",
-    "screenshot": "screenshots/012.png"
+    "screenshot": "screenshots/012.png",
+    "design": "studio-heritage-v1",
+    "designName": "Studio Heritage",
+    "style": 0
   },
   {
     "id": 13,
@@ -153,7 +189,10 @@
     "title": "Stack imprint",
     "useCase": "Amps and pedals",
     "purpose": "Shape a guitar stack with scoop and presence",
-    "screenshot": "screenshots/013.png"
+    "screenshot": "screenshots/013.png",
+    "design": "mastering-rack-v1",
+    "designName": "Mastering Rack",
+    "style": 8
   },
   {
     "id": 14,
@@ -165,7 +204,10 @@
     "title": "Pocket pulses",
     "useCase": "FM and chiptune",
     "purpose": "Build handheld console tones from pulses and noise",
-    "screenshot": "screenshots/014.png"
+    "screenshot": "screenshots/014.png",
+    "design": "japanese-industrial-v1",
+    "designName": "Japanese Industrial",
+    "style": 1
   },
   {
     "id": 15,
@@ -177,7 +219,10 @@
     "title": "Gold boost",
     "useCase": "Amps and pedals",
     "purpose": "Blend a clean boost with diode clipping",
-    "screenshot": "screenshots/015.png"
+    "screenshot": "screenshots/015.png",
+    "design": "studio-heritage-v1",
+    "designName": "Studio Heritage",
+    "style": 0
   },
   {
     "id": 16,
@@ -189,7 +234,10 @@
     "title": "Contour bank",
     "useCase": "EQ and dynamics",
     "purpose": "Isolate and tune groups of parametric EQ bands",
-    "screenshot": "screenshots/016.png"
+    "screenshot": "screenshots/016.png",
+    "design": "broadcast-desk-v1",
+    "designName": "Broadcast Desk",
+    "style": 5
   },
   {
     "id": 17,
@@ -201,7 +249,10 @@
     "title": "Bin lottery",
     "useCase": "Spectrum and repair",
     "purpose": "Scramble selected frequency bins",
-    "screenshot": "screenshots/017.png"
+    "screenshot": "screenshots/017.png",
+    "design": "nixie-lab-v1",
+    "designName": "Nixie Lab",
+    "style": 15
   },
   {
     "id": 18,
@@ -213,7 +264,10 @@
     "title": "Echo branches",
     "useCase": "Delay and echo",
     "purpose": "Branch echoes into a stereo tap pattern",
-    "screenshot": "screenshots/018.png"
+    "screenshot": "screenshots/018.png",
+    "design": "cyanotype-v1",
+    "designName": "Cyanotype",
+    "style": 17
   },
   {
     "id": 19,
@@ -225,7 +279,10 @@
     "title": "Hex operators",
     "useCase": "FM and chiptune",
     "purpose": "Connect six operators with signed feedback",
-    "screenshot": "screenshots/019.png"
+    "screenshot": "screenshots/019.png",
+    "design": "studio-digital-v1",
+    "designName": "Studio Digital",
+    "style": 2
   },
   {
     "id": 20,
@@ -237,7 +294,10 @@
     "title": "Eight reeds",
     "useCase": "Bass and leads",
     "purpose": "Cross-modulate eight oscillators for beating drones",
-    "screenshot": "screenshots/020.png"
+    "screenshot": "screenshots/020.png",
+    "design": "west-coast-modular-v1",
+    "designName": "West Coast Modular",
+    "style": 4
   },
   {
     "id": 21,
@@ -249,7 +309,10 @@
     "title": "Pedal imprint",
     "useCase": "Amps and pedals",
     "purpose": "Tune pedal asymmetry, drive and tone",
-    "screenshot": "screenshots/021.png"
+    "screenshot": "screenshots/021.png",
+    "design": "darkroom-v1",
+    "designName": "Darkroom",
+    "style": 13
   },
   {
     "id": 22,
@@ -261,7 +324,10 @@
     "title": "Feedback graph",
     "useCase": "FM and chiptune",
     "purpose": "Fold and modulate a feedback oscillator pair",
-    "screenshot": "screenshots/022.png"
+    "screenshot": "screenshots/022.png",
+    "design": "west-coast-modular-v1",
+    "designName": "West Coast Modular",
+    "style": 4
   },
   {
     "id": 23,
@@ -273,7 +339,10 @@
     "title": "Four poles",
     "useCase": "Bass and leads",
     "purpose": "Drive saw and pulse waves into a four-pole filter",
-    "screenshot": "screenshots/023.png"
+    "screenshot": "screenshots/023.png",
+    "design": "studio-heritage-v1",
+    "designName": "Studio Heritage",
+    "style": 0
   },
   {
     "id": 24,
@@ -285,7 +354,10 @@
     "title": "Layer bank",
     "useCase": "Samplers and loops",
     "purpose": "Layer samples across key and velocity ranges",
-    "screenshot": "screenshots/024.png"
+    "screenshot": "screenshots/024.png",
+    "design": "rational-hifi-v1",
+    "designName": "Rational Hi-Fi",
+    "style": 6
   },
   {
     "id": 25,
@@ -297,7 +369,10 @@
     "title": "Turning point",
     "useCase": "Samplers and loops",
     "purpose": "Play a pitched loop with crossfades and reverse",
-    "screenshot": "screenshots/025.png"
+    "screenshot": "screenshots/025.png",
+    "design": "scandinavian-portable-v1",
+    "designName": "Scandinavian Portable",
+    "style": 3
   },
   {
     "id": 26,
@@ -309,7 +384,10 @@
     "title": "Double scan",
     "useCase": "Wavetables and textures",
     "purpose": "Crossfade two scanning wavetable oscillators",
-    "screenshot": "screenshots/026.png"
+    "screenshot": "screenshots/026.png",
+    "design": "scandinavian-portable-v1",
+    "designName": "Scandinavian Portable",
+    "style": 3
   },
   {
     "id": 27,
@@ -321,7 +399,10 @@
     "title": "Parallel heads",
     "useCase": "Amps and pedals",
     "purpose": "Blend two amp heads behind a three-band EQ",
-    "screenshot": "screenshots/027.png"
+    "screenshot": "screenshots/027.png",
+    "design": "mastering-rack-v1",
+    "designName": "Mastering Rack",
+    "style": 8
   },
   {
     "id": 28,
@@ -333,7 +414,10 @@
     "title": "Deep strike",
     "useCase": "Drums and beats",
     "purpose": "Tune the attack and resonance of a synthesized kick",
-    "screenshot": "screenshots/028.png"
+    "screenshot": "screenshots/028.png",
+    "design": "japanese-industrial-v1",
+    "designName": "Japanese Industrial",
+    "style": 1
   },
   {
     "id": 29,
@@ -345,7 +429,10 @@
     "title": "Vintage strip",
     "useCase": "EQ and dynamics",
     "purpose": "Compress, limit and gate a stereo track",
-    "screenshot": "screenshots/029.png"
+    "screenshot": "screenshots/029.png",
+    "design": "broadcast-desk-v1",
+    "designName": "Broadcast Desk",
+    "style": 5
   },
   {
     "id": 30,
@@ -357,7 +444,10 @@
     "title": "Clockwork chain",
     "useCase": "Glitch and rhythm",
     "purpose": "Sequence echo, gates and repeated slices",
-    "screenshot": "screenshots/030.png"
+    "screenshot": "screenshots/030.png",
+    "design": "factory-control-v1",
+    "designName": "Factory Control",
+    "style": 18
   },
   {
     "id": 31,
@@ -369,7 +459,10 @@
     "title": "Layered mallet",
     "useCase": "Keys and strings",
     "purpose": "Layer a mallet attack with a pitched FM tone",
-    "screenshot": "screenshots/031.png"
+    "screenshot": "screenshots/031.png",
+    "design": "studio-digital-v1",
+    "designName": "Studio Digital",
+    "style": 2
   },
   {
     "id": 32,
@@ -381,7 +474,10 @@
     "title": "Arcade chorus",
     "useCase": "Bass and leads",
     "purpose": "Widen a synced pulse lead with chorus",
-    "screenshot": "screenshots/032.png"
+    "screenshot": "screenshots/032.png",
+    "design": "arcade-phosphor-v1",
+    "designName": "Arcade Phosphor",
+    "style": 10
   },
   {
     "id": 33,
@@ -393,7 +489,10 @@
     "title": "Rasp stage",
     "useCase": "Saturation and distortion",
     "purpose": "Fold a fuzz signal through a drawn transfer curve",
-    "screenshot": "screenshots/033.png"
+    "screenshot": "screenshots/033.png",
+    "design": "darkroom-v1",
+    "designName": "Darkroom",
+    "style": 13
   },
   {
     "id": 34,
@@ -405,7 +504,10 @@
     "title": "Bass furnace",
     "useCase": "Saturation and distortion",
     "purpose": "Saturate separate frequency bands on bass",
-    "screenshot": "screenshots/034.png"
+    "screenshot": "screenshots/034.png",
+    "design": "mastering-rack-v1",
+    "designName": "Mastering Rack",
+    "style": 8
   },
   {
     "id": 35,
@@ -417,7 +519,10 @@
     "title": "Weather seed",
     "useCase": "Wavetables and textures",
     "purpose": "Generate wind resonances and pitched droplets",
-    "screenshot": "screenshots/035.png"
+    "screenshot": "screenshots/035.png",
+    "design": "playroom-v1",
+    "designName": "Playroom",
+    "style": 12
   },
   {
     "id": 36,
@@ -429,7 +534,10 @@
     "title": "Frost chamber",
     "useCase": "Reverb and space",
     "purpose": "Feed pitch-shifted grains into a diffuse room",
-    "screenshot": "screenshots/036.png"
+    "screenshot": "screenshots/036.png",
+    "design": "kiln-ceramic-v1",
+    "designName": "Kiln Ceramic",
+    "style": 14
   },
   {
     "id": 37,
@@ -441,7 +549,10 @@
     "title": "Felt hammer",
     "useCase": "Keys and strings",
     "purpose": "Shape hammer noise and inharmonic piano strings",
-    "screenshot": "screenshots/037.png"
+    "screenshot": "screenshots/037.png",
+    "design": "rational-hifi-v1",
+    "designName": "Rational Hi-Fi",
+    "style": 6
   },
   {
     "id": 38,
@@ -453,7 +564,10 @@
     "title": "Cast bronze",
     "useCase": "Keys and strings",
     "purpose": "Strike a virtual metal plate and vary its material",
-    "screenshot": "screenshots/038.png"
+    "screenshot": "screenshots/038.png",
+    "design": "west-coast-modular-v1",
+    "designName": "West Coast Modular",
+    "style": 4
   },
   {
     "id": 39,
@@ -465,7 +579,10 @@
     "title": "Decaying bits",
     "useCase": "Delay and echo",
     "purpose": "Degrade successive repeats with quantization",
-    "screenshot": "screenshots/039.png"
+    "screenshot": "screenshots/039.png",
+    "design": "field-radio-v1",
+    "designName": "Field Radio",
+    "style": 16
   },
   {
     "id": 40,
@@ -477,7 +594,10 @@
     "title": "Air shelf",
     "useCase": "EQ and dynamics",
     "purpose": "Add broad low-end weight and high-frequency air",
-    "screenshot": "screenshots/040.png"
+    "screenshot": "screenshots/040.png",
+    "design": "rational-hifi-v1",
+    "designName": "Rational Hi-Fi",
+    "style": 6
   },
   {
     "id": 41,
@@ -489,7 +609,10 @@
     "title": "Diffusion room",
     "useCase": "Reverb and space",
     "purpose": "Place early reflections around a stereo source",
-    "screenshot": "screenshots/041.png"
+    "screenshot": "screenshots/041.png",
+    "design": "kiln-ceramic-v1",
+    "designName": "Kiln Ceramic",
+    "style": 14
   },
   {
     "id": 42,
@@ -501,7 +624,10 @@
     "title": "Mix bus",
     "useCase": "EQ and dynamics",
     "purpose": "Shape mix bus compression with a linked detector",
-    "screenshot": "screenshots/042.png"
+    "screenshot": "screenshots/042.png",
+    "design": "broadcast-desk-v1",
+    "designName": "Broadcast Desk",
+    "style": 5
   },
   {
     "id": 43,
@@ -513,7 +639,10 @@
     "title": "Control surface",
     "useCase": "MIDI and tuning",
     "purpose": "Sequence linked MIDI controller movements",
-    "screenshot": "screenshots/043.png"
+    "screenshot": "screenshots/043.png",
+    "design": "split-flap-v1",
+    "designName": "Split-Flap",
+    "style": 7
   },
   {
     "id": 44,
@@ -525,7 +654,10 @@
     "title": "Pencil curve",
     "useCase": "EQ and dynamics",
     "purpose": "Sketch an equalization curve and fit bands to it",
-    "screenshot": "screenshots/044.png"
+    "screenshot": "screenshots/044.png",
+    "design": "rational-hifi-v1",
+    "designName": "Rational Hi-Fi",
+    "style": 6
   },
   {
     "id": 45,
@@ -537,7 +669,10 @@
     "title": "Tap blueprint",
     "useCase": "Delay and echo",
     "purpose": "Position and level individual delay taps",
-    "screenshot": "screenshots/045.png"
+    "screenshot": "screenshots/045.png",
+    "design": "cyanotype-v1",
+    "designName": "Cyanotype",
+    "style": 17
   },
   {
     "id": 46,
@@ -549,7 +684,10 @@
     "title": "Clocked pulse",
     "useCase": "FM and chiptune",
     "purpose": "Ring-modulate SID-style square waves",
-    "screenshot": "screenshots/046.png"
+    "screenshot": "screenshots/046.png",
+    "design": "japanese-industrial-v1",
+    "designName": "Japanese Industrial",
+    "style": 1
   },
   {
     "id": 47,
@@ -561,7 +699,10 @@
     "title": "Zone player",
     "useCase": "Samplers and loops",
     "purpose": "Map SFZ instruments and velocity zones",
-    "screenshot": "screenshots/047.png"
+    "screenshot": "screenshots/047.png",
+    "design": "rational-hifi-v1",
+    "designName": "Rational Hi-Fi",
+    "style": 6
   },
   {
     "id": 48,
@@ -573,7 +714,10 @@
     "title": "Unison bridge",
     "useCase": "Bass and leads",
     "purpose": "Spread a stack of detuned unison voices",
-    "screenshot": "screenshots/048.png"
+    "screenshot": "screenshots/048.png",
+    "design": "studio-heritage-v1",
+    "designName": "Studio Heritage",
+    "style": 0
   },
   {
     "id": 49,
@@ -585,7 +729,10 @@
     "title": "Vocal double",
     "useCase": "Modulation and pitch",
     "purpose": "Double a vocal with moving pitch and formants",
-    "screenshot": "screenshots/049.png"
+    "screenshot": "screenshots/049.png",
+    "design": "broadcast-desk-v1",
+    "designName": "Broadcast Desk",
+    "style": 5
   },
   {
     "id": 50,
@@ -597,7 +744,10 @@
     "title": "Unison edge",
     "useCase": "Bass and leads",
     "purpose": "Thicken a saw lead with a detuned oscillator bank",
-    "screenshot": "screenshots/050.png"
+    "screenshot": "screenshots/050.png",
+    "design": "studio-heritage-v1",
+    "designName": "Studio Heritage",
+    "style": 0
   },
   {
     "id": 51,
@@ -609,7 +759,10 @@
     "title": "Forked filters",
     "useCase": "EQ and dynamics",
     "purpose": "Combine a low-pass filter and feedback comb",
-    "screenshot": "screenshots/051.png"
+    "screenshot": "screenshots/051.png",
+    "design": "bench-instrument-v1",
+    "designName": "Bench Instrument",
+    "style": 11
   },
   {
     "id": 52,
@@ -621,7 +774,10 @@
     "title": "Phase ladder",
     "useCase": "Modulation and pitch",
     "purpose": "Sweep a six-stage phaser with a drawn waveform",
-    "screenshot": "screenshots/052.png"
+    "screenshot": "screenshots/052.png",
+    "design": "nixie-lab-v1",
+    "designName": "Nixie Lab",
+    "style": 15
   },
   {
     "id": 53,
@@ -633,7 +789,10 @@
     "title": "Signal raster",
     "useCase": "Saturation and distortion",
     "purpose": "Fold a stereo signal along a drawn scan curve",
-    "screenshot": "screenshots/053.png"
+    "screenshot": "screenshots/053.png",
+    "design": "arcade-phosphor-v1",
+    "designName": "Arcade Phosphor",
+    "style": 10
   },
   {
     "id": 54,
@@ -645,7 +804,10 @@
     "title": "Backwards swell",
     "useCase": "Reverb and space",
     "purpose": "Reverse a beat into a swelling room tail",
-    "screenshot": "screenshots/054.png"
+    "screenshot": "screenshots/054.png",
+    "design": "mastering-rack-v1",
+    "designName": "Mastering Rack",
+    "style": 8
   },
   {
     "id": 55,
@@ -657,7 +819,10 @@
     "title": "Spectrum wheel",
     "useCase": "Spectrum and repair",
     "purpose": "Rotate a spectrum around a chosen frequency",
-    "screenshot": "screenshots/055.png"
+    "screenshot": "screenshots/055.png",
+    "design": "factory-control-v1",
+    "designName": "Factory Control",
+    "style": 18
   },
   {
     "id": 56,
@@ -669,7 +834,10 @@
     "title": "Glass currents",
     "useCase": "Wavetables and textures",
     "purpose": "Blend drifting noise and resonant clusters",
-    "screenshot": "screenshots/056.png"
+    "screenshot": "screenshots/056.png",
+    "design": "playroom-v1",
+    "designName": "Playroom",
+    "style": 12
   },
   {
     "id": 57,
@@ -681,7 +849,10 @@
     "title": "Broken transport",
     "useCase": "Glitch and rhythm",
     "purpose": "Warp the timing of a rolling audio buffer",
-    "screenshot": "screenshots/057.png"
+    "screenshot": "screenshots/057.png",
+    "design": "arcade-phosphor-v1",
+    "designName": "Arcade Phosphor",
+    "style": 10
   },
   {
     "id": 58,
@@ -693,7 +864,10 @@
     "title": "Warm edges",
     "useCase": "Saturation and distortion",
     "purpose": "Warm a signal with odd and even harmonics",
-    "screenshot": "screenshots/058.png"
+    "screenshot": "screenshots/058.png",
+    "design": "kiln-ceramic-v1",
+    "designName": "Kiln Ceramic",
+    "style": 14
   },
   {
     "id": 59,
@@ -705,7 +879,10 @@
     "title": "Glass syllable",
     "useCase": "Voices and winds",
     "purpose": "Layer vowel resonators with an octave ring",
-    "screenshot": "screenshots/059.png"
+    "screenshot": "screenshots/059.png",
+    "design": "deco-cabinet-v1",
+    "designName": "Deco Cabinet",
+    "style": 9
   },
   {
     "id": 60,
@@ -717,7 +894,10 @@
     "title": "Chord steps",
     "useCase": "MIDI and tuning",
     "purpose": "Write conditional chord sequences",
-    "screenshot": "screenshots/060.png"
+    "screenshot": "screenshots/060.png",
+    "design": "scandinavian-portable-v1",
+    "designName": "Scandinavian Portable",
+    "style": 3
   },
   {
     "id": 61,
@@ -729,7 +909,10 @@
     "title": "Oxide echo",
     "useCase": "Delay and echo",
     "purpose": "Crossfade moving heads for tape-style echo",
-    "screenshot": "screenshots/061.png"
+    "screenshot": "screenshots/061.png",
+    "design": "field-radio-v1",
+    "designName": "Field Radio",
+    "style": 16
   },
   {
     "id": 62,
@@ -741,7 +924,10 @@
     "title": "Split tuning",
     "useCase": "MIDI and tuning",
     "purpose": "Play custom divisions and Scala tunings",
-    "screenshot": "screenshots/062.png"
+    "screenshot": "screenshots/062.png",
+    "design": "nixie-lab-v1",
+    "designName": "Nixie Lab",
+    "style": 15
   },
   {
     "id": 63,
@@ -753,7 +939,10 @@
     "title": "Vowel crusher",
     "useCase": "Modulation and pitch",
     "purpose": "Push a sound through comb and vowel filters",
-    "screenshot": "screenshots/063.png"
+    "screenshot": "screenshots/063.png",
+    "design": "darkroom-v1",
+    "designName": "Darkroom",
+    "style": 13
   },
   {
     "id": 64,
@@ -765,7 +954,10 @@
     "title": "Soundboard",
     "useCase": "Keys and strings",
     "purpose": "Couple three detuned strings to a soundboard",
-    "screenshot": "screenshots/064.png"
+    "screenshot": "screenshots/064.png",
+    "design": "studio-heritage-v1",
+    "designName": "Studio Heritage",
+    "style": 0
   },
   {
     "id": 65,
@@ -777,7 +969,10 @@
     "title": "Note lanes",
     "useCase": "MIDI and tuning",
     "purpose": "Add ratchets and accents across MIDI lanes",
-    "screenshot": "screenshots/065.png"
+    "screenshot": "screenshots/065.png",
+    "design": "scandinavian-portable-v1",
+    "designName": "Scandinavian Portable",
+    "style": 3
   },
   {
     "id": 66,
@@ -789,7 +984,10 @@
     "title": "Stem balance",
     "useCase": "Spectrum and repair",
     "purpose": "Rebalance four frequency and attack groups",
-    "screenshot": "screenshots/066.png"
+    "screenshot": "screenshots/066.png",
+    "design": "broadcast-desk-v1",
+    "designName": "Broadcast Desk",
+    "style": 5
   },
   {
     "id": 67,
@@ -801,7 +999,10 @@
     "title": "Ladder sweep",
     "useCase": "EQ and dynamics",
     "purpose": "Sweep six filter designs and nine outputs",
-    "screenshot": "screenshots/067.png"
+    "screenshot": "screenshots/067.png",
+    "design": "bench-instrument-v1",
+    "designName": "Bench Instrument",
+    "style": 11
   },
   {
     "id": 68,
@@ -813,7 +1014,10 @@
     "title": "Loose capstan",
     "useCase": "Delay and echo",
     "purpose": "Add capstan wobble and saturation to repeats",
-    "screenshot": "screenshots/068.png"
+    "screenshot": "screenshots/068.png",
+    "design": "nixie-lab-v1",
+    "designName": "Nixie Lab",
+    "style": 15
   },
   {
     "id": 69,
@@ -825,7 +1029,10 @@
     "title": "Jaw spring",
     "useCase": "Voices and winds",
     "purpose": "Pluck a jaw harp through a moving mouth cavity",
-    "screenshot": "screenshots/069.png"
+    "screenshot": "screenshots/069.png",
+    "design": "kiln-ceramic-v1",
+    "designName": "Kiln Ceramic",
+    "style": 14
   },
   {
     "id": 70,
@@ -837,7 +1044,10 @@
     "title": "Ratio lattice",
     "useCase": "MIDI and tuning",
     "purpose": "Remap pitches and send per-note bends",
-    "screenshot": "screenshots/070.png"
+    "screenshot": "screenshots/070.png",
+    "design": "split-flap-v1",
+    "designName": "Split-Flap",
+    "style": 7
   },
   {
     "id": 71,
@@ -849,7 +1059,10 @@
     "title": "Light trace",
     "useCase": "Wavetables and textures",
     "purpose": "Scan keyframes with a tempo-synced LFO",
-    "screenshot": "screenshots/071.png"
+    "screenshot": "screenshots/071.png",
+    "design": "cyanotype-v1",
+    "designName": "Cyanotype",
+    "style": 17
   },
   {
     "id": 72,
@@ -861,7 +1074,10 @@
     "title": "Patch current",
     "useCase": "Bass and leads",
     "purpose": "Route modulation across oscillators and filters",
-    "screenshot": "screenshots/072.png"
+    "screenshot": "screenshots/072.png",
+    "design": "west-coast-modular-v1",
+    "designName": "West Coast Modular",
+    "style": 4
   },
   {
     "id": 73,
@@ -873,7 +1089,10 @@
     "title": "Split keyboard",
     "useCase": "MIDI and tuning",
     "purpose": "Perform microtonal chords with pressure and slide",
-    "screenshot": "screenshots/073.png"
+    "screenshot": "screenshots/073.png",
+    "design": "split-flap-v1",
+    "designName": "Split-Flap",
+    "style": 7
   },
   {
     "id": 74,
@@ -885,7 +1104,10 @@
     "title": "Circuit kit",
     "useCase": "Drums and beats",
     "purpose": "Program kick, snare and metal percussion",
-    "screenshot": "screenshots/074.png"
+    "screenshot": "screenshots/074.png",
+    "design": "japanese-industrial-v1",
+    "designName": "Japanese Industrial",
+    "style": 1
   },
   {
     "id": 75,
@@ -897,7 +1119,10 @@
     "title": "Pulse shutter",
     "useCase": "Glitch and rhythm",
     "purpose": "Program stutters and gates on an effects grid",
-    "screenshot": "screenshots/075.png"
+    "screenshot": "screenshots/075.png",
+    "design": "factory-control-v1",
+    "designName": "Factory Control",
+    "style": 18
   },
   {
     "id": 76,
@@ -909,7 +1134,10 @@
     "title": "Noise print",
     "useCase": "Spectrum and repair",
     "purpose": "Attenuate noise with a spectral gain mask",
-    "screenshot": "screenshots/076.png"
+    "screenshot": "screenshots/076.png",
+    "design": "rational-hifi-v1",
+    "designName": "Rational Hi-Fi",
+    "style": 6
   },
   {
     "id": 77,
@@ -921,7 +1149,10 @@
     "title": "Tine stack",
     "useCase": "Keys and strings",
     "purpose": "Play FM electric piano or load DX7 voices",
-    "screenshot": "screenshots/077.png"
+    "screenshot": "screenshots/077.png",
+    "design": "studio-digital-v1",
+    "designName": "Studio Digital",
+    "style": 2
   },
   {
     "id": 78,
@@ -933,7 +1164,10 @@
     "title": "Twelve bit rack",
     "useCase": "Delay and echo",
     "purpose": "Recreate a 12-bit stereo delay rack",
-    "screenshot": "screenshots/078.png"
+    "screenshot": "screenshots/078.png",
+    "design": "nixie-lab-v1",
+    "designName": "Nixie Lab",
+    "style": 15
   },
   {
     "id": 79,
@@ -945,7 +1179,10 @@
     "title": "Singing echoes",
     "useCase": "Delay and echo",
     "purpose": "Harmonize repeats with opposing pitch shifts",
-    "screenshot": "screenshots/079.png"
+    "screenshot": "screenshots/079.png",
+    "design": "field-radio-v1",
+    "designName": "Field Radio",
+    "style": 16
   },
   {
     "id": 80,
@@ -957,7 +1194,10 @@
     "title": "Silk bridge",
     "useCase": "Keys and strings",
     "purpose": "Pluck strings through a resonant wooden body",
-    "screenshot": "screenshots/080.png"
+    "screenshot": "screenshots/080.png",
+    "design": "deco-cabinet-v1",
+    "designName": "Deco Cabinet",
+    "style": 9
   },
   {
     "id": 81,
@@ -969,7 +1209,10 @@
     "title": "Rank sampler",
     "useCase": "Samplers and loops",
     "purpose": "Play SoundFont presets or a layered sample loop",
-    "screenshot": "screenshots/081.png"
+    "screenshot": "screenshots/081.png",
+    "design": "studio-digital-v1",
+    "designName": "Studio Digital",
+    "style": 2
   },
   {
     "id": 82,
@@ -981,7 +1224,10 @@
     "title": "Bin furnace",
     "useCase": "Spectrum and repair",
     "purpose": "Blur and transform a spectrum in stages",
-    "screenshot": "screenshots/082.png"
+    "screenshot": "screenshots/082.png",
+    "design": "cyanotype-v1",
+    "designName": "Cyanotype",
+    "style": 17
   },
   {
     "id": 83,
@@ -993,7 +1239,10 @@
     "title": "Strike layers",
     "useCase": "Drums and beats",
     "purpose": "Trigger drum layers by key and velocity",
-    "screenshot": "screenshots/083.png"
+    "screenshot": "screenshots/083.png",
+    "design": "playroom-v1",
+    "designName": "Playroom",
+    "style": 12
   },
   {
     "id": 84,
@@ -1005,7 +1254,10 @@
     "title": "Chain response",
     "useCase": "MIDI and tuning",
     "purpose": "Generate variations from a MIDI performance",
-    "screenshot": "screenshots/084.png"
+    "screenshot": "screenshots/084.png",
+    "design": "split-flap-v1",
+    "designName": "Split-Flap",
+    "style": 7
   },
   {
     "id": 85,
@@ -1017,7 +1269,10 @@
     "title": "Step studio",
     "useCase": "Glitch and rhythm",
     "purpose": "Sync tape processing and slice repeats to tempo",
-    "screenshot": "screenshots/085.png"
+    "screenshot": "screenshots/085.png",
+    "design": "scandinavian-portable-v1",
+    "designName": "Scandinavian Portable",
+    "style": 3
   },
   {
     "id": 86,
@@ -1029,7 +1284,10 @@
     "title": "Closing gate",
     "useCase": "Glitch and rhythm",
     "purpose": "Gate a signal into a detuned granular tail",
-    "screenshot": "screenshots/086.png"
+    "screenshot": "screenshots/086.png",
+    "design": "darkroom-v1",
+    "designName": "Darkroom",
+    "style": 13
   },
   {
     "id": 87,
@@ -1041,7 +1299,10 @@
     "title": "Quantized hall",
     "useCase": "Reverb and space",
     "purpose": "Choose between five vintage digital spaces",
-    "screenshot": "screenshots/087.png"
+    "screenshot": "screenshots/087.png",
+    "design": "studio-digital-v1",
+    "designName": "Studio Digital",
+    "style": 2
   },
   {
     "id": 88,
@@ -1053,7 +1314,10 @@
     "title": "Cloud window",
     "useCase": "Samplers and loops",
     "purpose": "Scatter overlapping grains from a sample",
-    "screenshot": "screenshots/088.png"
+    "screenshot": "screenshots/088.png",
+    "design": "arcade-phosphor-v1",
+    "designName": "Arcade Phosphor",
+    "style": 10
   },
   {
     "id": 89,
@@ -1065,7 +1329,10 @@
     "title": "Time lattice",
     "useCase": "Glitch and rhythm",
     "purpose": "Stretch and rearrange live audio with warp markers",
-    "screenshot": "screenshots/089.png"
+    "screenshot": "screenshots/089.png",
+    "design": "field-radio-v1",
+    "designName": "Field Radio",
+    "style": 16
   },
   {
     "id": 90,
@@ -1077,7 +1344,10 @@
     "title": "Frequency probe",
     "useCase": "Spectrum and repair",
     "purpose": "Inspect stereo or mid-side frequency bands",
-    "screenshot": "screenshots/090.png"
+    "screenshot": "screenshots/090.png",
+    "design": "rational-hifi-v1",
+    "designName": "Rational Hi-Fi",
+    "style": 6
   },
   {
     "id": 91,
@@ -1089,7 +1359,10 @@
     "title": "Spiral pair",
     "useCase": "Wavetables and textures",
     "purpose": "Steer an oscillator pair with chaotic modulation",
-    "screenshot": "screenshots/091.png"
+    "screenshot": "screenshots/091.png",
+    "design": "west-coast-modular-v1",
+    "designName": "West Coast Modular",
+    "style": 4
   },
   {
     "id": 92,
@@ -1101,7 +1374,10 @@
     "title": "Kit translator",
     "useCase": "Drums and beats",
     "purpose": "Translate MIDI notes between drum maps",
-    "screenshot": "screenshots/092.png"
+    "screenshot": "screenshots/092.png",
+    "design": "split-flap-v1",
+    "designName": "Split-Flap",
+    "style": 7
   },
   {
     "id": 93,
@@ -1113,7 +1389,10 @@
     "title": "Twin syrinx",
     "useCase": "Voices and winds",
     "purpose": "Couple two birdlike voices through a shared airway",
-    "screenshot": "screenshots/093.png"
+    "screenshot": "screenshots/093.png",
+    "design": "playroom-v1",
+    "designName": "Playroom",
+    "style": 12
   },
   {
     "id": 94,
@@ -1125,7 +1404,10 @@
     "title": "Hot stack",
     "useCase": "Amps and pedals",
     "purpose": "Shape a high-gain guitar amp and cabinet",
-    "screenshot": "screenshots/094.png"
+    "screenshot": "screenshots/094.png",
+    "design": "mastering-rack-v1",
+    "designName": "Mastering Rack",
+    "style": 8
   },
   {
     "id": 95,
@@ -1137,7 +1419,10 @@
     "title": "Twin ramp",
     "useCase": "Bass and leads",
     "purpose": "Blend pulse, saw and triangle waves",
-    "screenshot": "screenshots/095.png"
+    "screenshot": "screenshots/095.png",
+    "design": "studio-heritage-v1",
+    "designName": "Studio Heritage",
+    "style": 0
   },
   {
     "id": 96,
@@ -1149,7 +1434,10 @@
     "title": "Harmonic imprint",
     "useCase": "Spectrum and repair",
     "purpose": "Excite pitched harmonics from live audio",
-    "screenshot": "screenshots/096.png"
+    "screenshot": "screenshots/096.png",
+    "design": "bench-instrument-v1",
+    "designName": "Bench Instrument",
+    "style": 11
   },
   {
     "id": 97,
@@ -1161,7 +1449,10 @@
     "title": "Scatter drums",
     "useCase": "Drums and beats",
     "purpose": "Vary beat timing, omissions and probability",
-    "screenshot": "screenshots/097.png"
+    "screenshot": "screenshots/097.png",
+    "design": "arcade-phosphor-v1",
+    "designName": "Arcade Phosphor",
+    "style": 10
   },
   {
     "id": 98,
@@ -1173,7 +1464,10 @@
     "title": "Field trace",
     "useCase": "Modulation and pitch",
     "purpose": "Move a source around the stereo field",
-    "screenshot": "screenshots/098.png"
+    "screenshot": "screenshots/098.png",
+    "design": "broadcast-desk-v1",
+    "designName": "Broadcast Desk",
+    "style": 5
   },
   {
     "id": 99,
@@ -1185,7 +1479,10 @@
     "title": "Sine bend",
     "useCase": "Saturation and distortion",
     "purpose": "Bend peaks with seven sine waveshapers",
-    "screenshot": "screenshots/099.png"
+    "screenshot": "screenshots/099.png",
+    "design": "nixie-lab-v1",
+    "designName": "Nixie Lab",
+    "style": 15
   },
   {
     "id": 100,
@@ -1197,7 +1494,10 @@
     "title": "Glass remover",
     "useCase": "Spectrum and repair",
     "purpose": "Reduce narrow spectral shimmer with inpainting",
-    "screenshot": "screenshots/100.png"
+    "screenshot": "screenshots/100.png",
+    "design": "bench-instrument-v1",
+    "designName": "Bench Instrument",
+    "style": 11
   },
   {
     "id": 101,
@@ -1209,7 +1509,10 @@
     "title": "Tongue clicks",
     "useCase": "Voices and winds",
     "purpose": "Sculpt tongue clicks and vocal percussion",
-    "screenshot": "screenshots/101.png"
+    "screenshot": "screenshots/101.png",
+    "design": "playroom-v1",
+    "designName": "Playroom",
+    "style": 12
   },
   {
     "id": 102,
@@ -1221,7 +1524,10 @@
     "title": "Chapel voices",
     "useCase": "Voices and winds",
     "purpose": "Stack four vowel registers into a choir",
-    "screenshot": "screenshots/102.png"
+    "screenshot": "screenshots/102.png",
+    "design": "deco-cabinet-v1",
+    "designName": "Deco Cabinet",
+    "style": 9
   },
   {
     "id": 103,
@@ -1233,7 +1539,10 @@
     "title": "Breath cloud",
     "useCase": "Voices and winds",
     "purpose": "Freeze and scatter grains of a reed tone",
-    "screenshot": "screenshots/103.png"
+    "screenshot": "screenshots/103.png",
+    "design": "kiln-ceramic-v1",
+    "designName": "Kiln Ceramic",
+    "style": 14
   },
   {
     "id": 104,
@@ -1245,7 +1554,10 @@
     "title": "Bamboo film",
     "useCase": "Voices and winds",
     "purpose": "Play a bamboo flute with a buzzing membrane",
-    "screenshot": "screenshots/104.png"
+    "screenshot": "screenshots/104.png",
+    "design": "kiln-ceramic-v1",
+    "designName": "Kiln Ceramic",
+    "style": 14
   },
   {
     "id": 105,
@@ -1257,7 +1569,10 @@
     "title": "Living pipes",
     "useCase": "Keys and strings",
     "purpose": "Blend organ stops and draw their harmonics",
-    "screenshot": "screenshots/105.png"
+    "screenshot": "screenshots/105.png",
+    "design": "deco-cabinet-v1",
+    "designName": "Deco Cabinet",
+    "style": 9
   },
   {
     "id": 106,
@@ -1269,7 +1584,10 @@
     "title": "Offset strings",
     "useCase": "Keys and strings",
     "purpose": "Change pickup and tone circuits on a guitar",
-    "screenshot": "screenshots/106.png"
+    "screenshot": "screenshots/106.png",
+    "design": "deco-cabinet-v1",
+    "designName": "Deco Cabinet",
+    "style": 9
   },
   {
     "id": 107,
@@ -1281,7 +1599,10 @@
     "title": "Formant speech",
     "useCase": "Voices and winds",
     "purpose": "Shape speech sounds with voiced and noisy excitation",
-    "screenshot": "screenshots/107.png"
+    "screenshot": "screenshots/107.png",
+    "design": "kiln-ceramic-v1",
+    "designName": "Kiln Ceramic",
+    "style": 14
   },
   {
     "id": 108,
@@ -1293,7 +1614,10 @@
     "title": "Four petals",
     "useCase": "Wavetables and textures",
     "purpose": "Animate four pulse oscillators with a Lorenz system",
-    "screenshot": "screenshots/108.png"
+    "screenshot": "screenshots/108.png",
+    "design": "west-coast-modular-v1",
+    "designName": "West Coast Modular",
+    "style": 4
   },
   {
     "id": 109,
@@ -1305,7 +1629,10 @@
     "title": "Struck bins",
     "useCase": "Keys and strings",
     "purpose": "Strum a hand-drawn bank of harmonics",
-    "screenshot": "screenshots/109.png"
+    "screenshot": "screenshots/109.png",
+    "design": "playroom-v1",
+    "designName": "Playroom",
+    "style": 12
   },
   {
     "id": 110,
@@ -1317,7 +1644,10 @@
     "title": "Prism hold",
     "useCase": "Samplers and loops",
     "purpose": "Freeze a sample and replay selected partials",
-    "screenshot": "screenshots/110.png"
+    "screenshot": "screenshots/110.png",
+    "design": "flight-deck-v1",
+    "designName": "Flight Deck",
+    "style": 19
   },
   {
     "id": 111,
@@ -1329,7 +1659,10 @@
     "title": "Held syllable",
     "useCase": "Modulation and pitch",
     "purpose": "Shift pitch and hold a vocal fragment",
-    "screenshot": "screenshots/111.png"
+    "screenshot": "screenshots/111.png",
+    "design": "darkroom-v1",
+    "designName": "Darkroom",
+    "style": 13
   },
   {
     "id": 112,
@@ -1341,7 +1674,10 @@
     "title": "Painted filter",
     "useCase": "EQ and dynamics",
     "purpose": "Draw a spectral filter and add wow",
-    "screenshot": "screenshots/112.png"
+    "screenshot": "screenshots/112.png",
+    "design": "cyanotype-v1",
+    "designName": "Cyanotype",
+    "style": 17
   },
   {
     "id": 113,
@@ -1353,7 +1689,10 @@
     "title": "Three residues",
     "useCase": "Spectrum and repair",
     "purpose": "Separate harmonic, percussive and residual energy",
-    "screenshot": "screenshots/113.png"
+    "screenshot": "screenshots/113.png",
+    "design": "flight-deck-v1",
+    "designName": "Flight Deck",
+    "style": 19
   },
   {
     "id": 114,
@@ -1365,7 +1704,10 @@
     "title": "Band inspector",
     "useCase": "Spectrum and repair",
     "purpose": "Inspect a frequency range and audition a band",
-    "screenshot": "screenshots/114.png"
+    "screenshot": "screenshots/114.png",
+    "design": "rational-hifi-v1",
+    "designName": "Rational Hi-Fi",
+    "style": 6
   },
   {
     "id": 115,
@@ -1377,7 +1719,10 @@
     "title": "Patch mutator",
     "useCase": "Saturation and distortion",
     "purpose": "Morph distortion, filters and feedback delay",
-    "screenshot": "screenshots/115.png"
+    "screenshot": "screenshots/115.png",
+    "design": "factory-control-v1",
+    "designName": "Factory Control",
+    "style": 18
   },
   {
     "id": 116,
@@ -1389,7 +1734,10 @@
     "title": "Folded summit",
     "useCase": "Bass and leads",
     "purpose": "Shape folded oscillators with an OTA filter and diode saturation",
-    "screenshot": "screenshots/116.png"
+    "screenshot": "screenshots/116.png",
+    "design": "flight-deck-v1",
+    "designName": "Flight Deck",
+    "style": 19
   },
   {
     "id": 117,
@@ -1401,7 +1749,10 @@
     "title": "Moving ranks",
     "useCase": "Wavetables and textures",
     "purpose": "Move a formant contour over 64 harmonics",
-    "screenshot": "screenshots/117.png"
+    "screenshot": "screenshots/117.png",
+    "design": "studio-digital-v1",
+    "designName": "Studio Digital",
+    "style": 2
   },
   {
     "id": 118,
@@ -1413,7 +1764,10 @@
     "title": "Traveling frames",
     "useCase": "Wavetables and textures",
     "purpose": "Scan keyframes through a modeled 20-bit converter",
-    "screenshot": "screenshots/118.png"
+    "screenshot": "screenshots/118.png",
+    "design": "studio-digital-v1",
+    "designName": "Studio Digital",
+    "style": 2
   },
   {
     "id": 119,
@@ -1425,7 +1779,10 @@
     "title": "Expansion pulse",
     "useCase": "FM and chiptune",
     "purpose": "Layer console pulse, triangle and noise channels",
-    "screenshot": "screenshots/119.png"
+    "screenshot": "screenshots/119.png",
+    "design": "japanese-industrial-v1",
+    "designName": "Japanese Industrial",
+    "style": 1
   },
   {
     "id": 120,
@@ -1437,7 +1794,10 @@
     "title": "Tracker machine",
     "useCase": "FM and chiptune",
     "purpose": "Sequence a bit-reduced tracker voice",
-    "screenshot": "screenshots/120.png"
+    "screenshot": "screenshots/120.png",
+    "design": "scandinavian-portable-v1",
+    "designName": "Scandinavian Portable",
+    "style": 3
   },
   {
     "id": 121,
@@ -1449,7 +1809,10 @@
     "title": "Early cloud",
     "useCase": "Reverb and space",
     "purpose": "Modulate early reflections and a diffuse tail",
-    "screenshot": "screenshots/121.png"
+    "screenshot": "screenshots/121.png",
+    "design": "mastering-rack-v1",
+    "designName": "Mastering Rack",
+    "style": 8
   },
   {
     "id": 122,
@@ -1461,7 +1824,10 @@
     "title": "Wire exchange",
     "useCase": "Saturation and distortion",
     "purpose": "Recreate telephone bandwidth and companding",
-    "screenshot": "screenshots/122.png"
+    "screenshot": "screenshots/122.png",
+    "design": "field-radio-v1",
+    "designName": "Field Radio",
+    "style": 16
   },
   {
     "id": 123,
@@ -1473,7 +1839,10 @@
     "title": "Band graft",
     "useCase": "Spectrum and repair",
     "purpose": "Resynthesize tracked pitches across five bands",
-    "screenshot": "screenshots/123.png"
+    "screenshot": "screenshots/123.png",
+    "design": "nixie-lab-v1",
+    "designName": "Nixie Lab",
+    "style": 15
   },
   {
     "id": 124,
@@ -1485,7 +1854,10 @@
     "title": "Decoder sputter",
     "useCase": "Saturation and distortion",
     "purpose": "Break up a signal with a tracking decoder circuit",
-    "screenshot": "screenshots/124.png"
+    "screenshot": "screenshots/124.png",
+    "design": "darkroom-v1",
+    "designName": "Darkroom",
+    "style": 13
   },
   {
     "id": 125,
@@ -1497,7 +1869,10 @@
     "title": "Buffer chain",
     "useCase": "Glitch and rhythm",
     "purpose": "Perform buffer effects from sixteen MIDI pads",
-    "screenshot": "screenshots/125.png"
+    "screenshot": "screenshots/125.png",
+    "design": "arcade-phosphor-v1",
+    "designName": "Arcade Phosphor",
+    "style": 10
   },
   {
     "id": 126,
@@ -1509,7 +1884,10 @@
     "title": "Treadle roll",
     "useCase": "Glitch and rhythm",
     "purpose": "Latch, bend and roll a captured beat",
-    "screenshot": "screenshots/126.png"
+    "screenshot": "screenshots/126.png",
+    "design": "field-radio-v1",
+    "designName": "Field Radio",
+    "style": 16
   },
   {
     "id": 127,
@@ -1521,7 +1899,10 @@
     "title": "Toothed metal",
     "useCase": "Modulation and pitch",
     "purpose": "Add metallic overtones with tuned resonators",
-    "screenshot": "screenshots/127.png"
+    "screenshot": "screenshots/127.png",
+    "design": "factory-control-v1",
+    "designName": "Factory Control",
+    "style": 18
   },
   {
     "id": 128,
@@ -1533,7 +1914,10 @@
     "title": "Sixteen ghosts",
     "useCase": "Delay and echo",
     "purpose": "Scatter and drop individual echoes",
-    "screenshot": "screenshots/128.png"
+    "screenshot": "screenshots/128.png",
+    "design": "cyanotype-v1",
+    "designName": "Cyanotype",
+    "style": 17
   },
   {
     "id": 129,
@@ -1545,7 +1929,10 @@
     "title": "Blooming pitch",
     "useCase": "Reverb and space",
     "purpose": "Throw pitched grains into a blooming reverb",
-    "screenshot": "screenshots/129.png"
+    "screenshot": "screenshots/129.png",
+    "design": "flight-deck-v1",
+    "designName": "Flight Deck",
+    "style": 19
   },
   {
     "id": 130,
@@ -1557,7 +1944,10 @@
     "title": "Parallel chambers",
     "useCase": "Reverb and space",
     "purpose": "Switch between two chamber algorithms",
-    "screenshot": "screenshots/130.png"
+    "screenshot": "screenshots/130.png",
+    "design": "mastering-rack-v1",
+    "designName": "Mastering Rack",
+    "style": 8
   },
   {
     "id": 131,
@@ -1569,7 +1959,10 @@
     "title": "Distant vault",
     "useCase": "Reverb and space",
     "purpose": "Build a long, slowly moving reverb tail",
-    "screenshot": "screenshots/131.png"
+    "screenshot": "screenshots/131.png",
+    "design": "flight-deck-v1",
+    "designName": "Flight Deck",
+    "style": 19
   },
   {
     "id": 132,
@@ -1581,7 +1974,10 @@
     "title": "Pole and zero",
     "useCase": "EQ and dynamics",
     "purpose": "Position poles and zeros to design a filter",
-    "screenshot": "screenshots/132.png"
+    "screenshot": "screenshots/132.png",
+    "design": "bench-instrument-v1",
+    "designName": "Bench Instrument",
+    "style": 11
   },
   {
     "id": 133,
@@ -1593,7 +1989,10 @@
     "title": "Sideband prism",
     "useCase": "Modulation and pitch",
     "purpose": "Shift frequencies along a drawn trajectory",
-    "screenshot": "screenshots/133.png"
+    "screenshot": "screenshots/133.png",
+    "design": "flight-deck-v1",
+    "designName": "Flight Deck",
+    "style": 19
   },
   {
     "id": 134,
@@ -1605,7 +2004,10 @@
     "title": "Linear predictor",
     "useCase": "Modulation and pitch",
     "purpose": "Resynthesize speech through an LPC vocoder",
-    "screenshot": "screenshots/134.png"
+    "screenshot": "screenshots/134.png",
+    "design": "flight-deck-v1",
+    "designName": "Flight Deck",
+    "style": 19
   },
   {
     "id": 135,
@@ -1617,7 +2019,10 @@
     "title": "Talking strings",
     "useCase": "Modulation and pitch",
     "purpose": "Make a string carrier follow speech formants",
-    "screenshot": "screenshots/135.png"
+    "screenshot": "screenshots/135.png",
+    "design": "factory-control-v1",
+    "designName": "Factory Control",
+    "style": 18
   },
   {
     "id": 136,
@@ -1629,7 +2034,10 @@
     "title": "Cross product",
     "useCase": "EQ and dynamics",
     "purpose": "Apply multiband ring modulation and recovery",
-    "screenshot": "screenshots/136.png"
+    "screenshot": "screenshots/136.png",
+    "design": "broadcast-desk-v1",
+    "designName": "Broadcast Desk",
+    "style": 5
   },
   {
     "id": 137,
@@ -1641,7 +2049,10 @@
     "title": "Octave mist",
     "useCase": "Reverb and space",
     "purpose": "Add octave shimmer to a stereo wash",
-    "screenshot": "screenshots/137.png"
+    "screenshot": "screenshots/137.png",
+    "design": "cyanotype-v1",
+    "designName": "Cyanotype",
+    "style": 17
   },
   {
     "id": 138,
@@ -1653,7 +2064,10 @@
     "title": "Eight pads",
     "useCase": "Samplers and loops",
     "purpose": "Trigger slices or a multisample kit from eight pads",
-    "screenshot": "screenshots/138.png"
+    "screenshot": "screenshots/138.png",
+    "design": "scandinavian-portable-v1",
+    "designName": "Scandinavian Portable",
+    "style": 3
   },
   {
     "id": 139,
@@ -1665,7 +2079,10 @@
     "title": "Hybrid kit",
     "useCase": "Drums and beats",
     "purpose": "Combine four-operator FM with a drum sequencer",
-    "screenshot": "screenshots/139.png"
+    "screenshot": "screenshots/139.png",
+    "design": "japanese-industrial-v1",
+    "designName": "Japanese Industrial",
+    "style": 1
   },
   {
     "id": 140,
@@ -1677,7 +2094,10 @@
     "title": "Four engines",
     "useCase": "Wavetables and textures",
     "purpose": "Blend plucked, metallic, vowel and FM layers",
-    "screenshot": "screenshots/140.png"
+    "screenshot": "screenshots/140.png",
+    "design": "west-coast-modular-v1",
+    "designName": "West Coast Modular",
+    "style": 4
   },
   {
     "id": 141,
@@ -1689,7 +2109,10 @@
     "title": "Grain return",
     "useCase": "Glitch and rhythm",
     "purpose": "Excite two resonators with live grains",
-    "screenshot": "screenshots/141.png"
+    "screenshot": "screenshots/141.png",
+    "design": "factory-control-v1",
+    "designName": "Factory Control",
+    "style": 18
   },
   {
     "id": 142,
@@ -1701,7 +2124,10 @@
     "title": "Reel playback",
     "useCase": "Wavetables and textures",
     "purpose": "Add wow and flutter to wavetable playback",
-    "screenshot": "screenshots/142.png"
+    "screenshot": "screenshots/142.png",
+    "design": "flight-deck-v1",
+    "designName": "Flight Deck",
+    "style": 19
   },
   {
     "id": 143,
@@ -1713,7 +2139,10 @@
     "title": "Variable state",
     "useCase": "Bass and leads",
     "purpose": "Sweep a pair of detuned oscillators through a state-variable filter",
-    "screenshot": "screenshots/143.png"
+    "screenshot": "screenshots/143.png",
+    "design": "playroom-v1",
+    "designName": "Playroom",
+    "style": 12
   },
   {
     "id": 144,
@@ -1725,7 +2154,10 @@
     "title": "Orbit generator",
     "useCase": "MIDI and tuning",
     "purpose": "Generate patterns with evolving musical rules",
-    "screenshot": "screenshots/144.png"
+    "screenshot": "screenshots/144.png",
+    "design": "west-coast-modular-v1",
+    "designName": "West Coast Modular",
+    "style": 4
   },
   {
     "id": 145,
@@ -1737,7 +2169,10 @@
     "title": "Breath ribbon",
     "useCase": "Voices and winds",
     "purpose": "Control a reed instrument with breath and slide",
-    "screenshot": "screenshots/145.png"
+    "screenshot": "screenshots/145.png",
+    "design": "deco-cabinet-v1",
+    "designName": "Deco Cabinet",
+    "style": 9
   },
   {
     "id": 146,
@@ -1749,7 +2184,10 @@
     "title": "Bend expander",
     "useCase": "MIDI and tuning",
     "purpose": "Map tunings to independent pitch bends",
-    "screenshot": "screenshots/146.png"
+    "screenshot": "screenshots/146.png",
+    "design": "split-flap-v1",
+    "designName": "Split-Flap",
+    "style": 7
   },
   {
     "id": 147,
@@ -1761,7 +2199,10 @@
     "title": "Cross clock",
     "useCase": "MIDI and tuning",
     "purpose": "Clock multiple rhythms from one transport",
-    "screenshot": "screenshots/147.png"
+    "screenshot": "screenshots/147.png",
+    "design": "split-flap-v1",
+    "designName": "Split-Flap",
+    "style": 7
   },
   {
     "id": 148,
@@ -1773,7 +2214,10 @@
     "title": "Acid grid",
     "useCase": "Drums and beats",
     "purpose": "Program acid bass with accents, locks and slides",
-    "screenshot": "screenshots/148.png"
+    "screenshot": "screenshots/148.png",
+    "design": "japanese-industrial-v1",
+    "designName": "Japanese Industrial",
+    "style": 1
   },
   {
     "id": 149,
@@ -1785,7 +2229,10 @@
     "title": "Pedal chords",
     "useCase": "MIDI and tuning",
     "purpose": "Transpose, double and arpeggiate incoming notes",
-    "screenshot": "screenshots/149.png"
+    "screenshot": "screenshots/149.png",
+    "design": "split-flap-v1",
+    "designName": "Split-Flap",
+    "style": 7
   },
   {
     "id": 150,
@@ -1797,6 +2244,9 @@
     "title": "Tempo bridge",
     "useCase": "Delay and echo",
     "purpose": "Audition tempo delays and export mixer commands",
-    "screenshot": "screenshots/150.png"
+    "screenshot": "screenshots/150.png",
+    "design": "field-radio-v1",
+    "designName": "Field Radio",
+    "style": 16
   }
 ]
