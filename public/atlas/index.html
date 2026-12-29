@@ -128,7 +128,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
       gap: 14px;
     }
     .card {
@@ -141,6 +141,19 @@
       gap: 10px;
       transition: border-color 0.12s ease, background 0.12s ease;
     }
+    .preview { display: block; border-radius: 6px; overflow: hidden; cursor: zoom-in; background: #080c0a; }
+    .preview img, dialog img { display: block; width: 100%; height: auto; }
+    .preview:focus-visible, .preview:hover { outline: 2px solid var(--accent); }
+    .card-title a {color: var(--text);}
+    .slug { display: block; color: var(--muted); font-size: .79rem; font-weight: 400; }
+    .card-title a:hover, .use { color: var(--accent); }
+    .use { font-size: .82rem; }
+    #use-case { min-width: 0; max-width: 100%; color-scheme: dark; }
+    dialog { width: min(96vw, 786px); padding: 16px; background: var(--surface); color: var(--text); border: 1px solid var(--border-hi); border-radius: 12px; }
+    dialog::backdrop { background: rgba(0,0,0,.83); }
+    .viewer-line { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    #viewer-name { margin:0; font-size:1rem; }
+    #viewer-image { margin:14px 0; }
     .card:hover { border-color: var(--border-hi); background: var(--surface-hover); }
     .card-top {
       display: flex;
@@ -216,14 +229,15 @@
       </div>
       <div class="header-links">
         <a class="pill-link primary" href="https://github.com/offlineartisan/gedk" target="_blank" rel="noopener">Powered by GEDK &rarr;</a>
-        <a class="pill-link" href="https://github.com/offlineartisan?tab=repositories&q=atlas-" target="_blank" rel="noopener">All 150 Repos</a>
+        <a class="pill-link" href="https://github.com/offlineartisan/gedk-atlas" target="_blank" rel="noopener">Browse on GitHub</a>
       </div>
     </header>
 
     <div class="controls">
       <div class="search-box">
-        <input id="q" type="search" placeholder="Search 150 plugins by name, upstream repo, DSP, or license..." autocomplete="off" />
+        <input id="q" type="search" aria-label="Search plugins" placeholder="Search by sound, task, plugin or project…" autocomplete="off" />
       </div>
+      <select class="btn" id="use-case" aria-label="Filter by use case"><option value="">All use cases</option></select>
       <div class="filters" id="cat-filters">
         <button class="btn active" data-cat="all">All (150)</button>
         <button class="btn" data-cat="synth">Instruments / Synths</button>
@@ -247,12 +261,52 @@
     <div class="grid" id="grid"></div>
   </div>
 
+  <dialog id="viewer" aria-labelledby="viewer-name">
+    <div class="viewer-line">
+      <h2 id="viewer-name" aria-live="polite"></h2>
+      <button type="button" class="btn" id="close" autofocus>Close</button>
+    </div>
+    <img id="viewer-image" width="752" height="346" alt="">
+    <div class="viewer-line">
+      <button type="button" class="btn" id="previous">← Previous</button>
+      <a id="viewer-repo">Open plugin repository</a>
+      <button type="button" class="btn" id="next">Next →</button>
+    </div>
+  </dialog>
   <script>
     const OWNER = "offlineartisan";
     const VER = "v0.3.0";
     const LABELS = { synth: "Synth", fx: "Effect", lab: "Lab / MIDI" };
 
-    let allPlugins = [];
+    let allPlugins = [], results = [], current = 0;
+    const byId = id => document.getElementById(id);
+    const useCase = byId("use-case");
+    const viewer = byId("viewer");
+    function show(index) {
+      current = (index + results.length) % results.length;
+      const p = results[current];
+      const label = "#" + String(p.id).padStart(3,"0") + " · " + p.title;
+      byId("viewer-name").textContent = label;
+      byId("viewer-image").src = p.screenshot;
+      byId("viewer-image").alt = label + " CLAP editor";
+      byId("viewer-repo").href = "https://github.com/" + OWNER + "/" + p.package;
+      byId("previous").disabled = byId("next").disabled = results.length < 2;
+      if (!viewer.open) viewer.showModal();
+    }
+    byId("grid").addEventListener("click", e => {
+      const link = e.target.closest("a.preview");
+      if (!link || !viewer.showModal || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      show(Number(link.dataset.index));
+    });
+    byId("previous").onclick = () => show(current - 1);
+    byId("next").onclick = () => show(current + 1);
+    byId("close").onclick = () => viewer.close();
+    viewer.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") show(current - 1);
+      if (e.key === "ArrowRight") show(current + 1);
+    });
+    useCase.addEventListener("change", render);
     let state = { q: "", cat: "all", tier: "all" };
 
     function esc(s) {
@@ -263,17 +317,18 @@
 
     function render() {
       const q = state.q.trim().toLowerCase();
-      const filtered = allPlugins.filter(p => {
+      const filtered = results = allPlugins.filter(p => {
+        if (useCase.value && p.useCase !== useCase.value) return false;
         if (state.cat !== "all" && p.group !== state.cat) return false;
         if (state.tier === "top100" && p.id > 100) return false;
         if (state.tier === "gems" && p.id <= 100) return false;
         if (!q) return true;
         return (
-          p.package.toLowerCase().includes(q) ||
+          [p.title, p.useCase, p.purpose, p.package].some(v => v.toLowerCase().includes(q)) ||
           p.repo.toLowerCase().includes(q) ||
           p.desc.toLowerCase().includes(q) ||
           p.license.toLowerCase().includes(q) ||
-          String(p.id).padStart(3, "0").includes(q)
+          ("#" + String(p.id).padStart(3, "0")).includes(q)
         );
       });
 
@@ -286,7 +341,7 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(p => {
+      grid.innerHTML = filtered.map((p, i) => {
         const num = String(p.id).padStart(3, "0");
         const slug = p.package;
         const repoUrl = `https://github.com/${OWNER}/${slug}`;
@@ -296,13 +351,17 @@
         return `
           <article class="card">
             <div class="card-top">
-              <div class="card-title"><span class="num">#${num}</span><a href="${repoUrl}" target="_blank" rel="noopener">${esc(slug)}</a></div>
+              <div class="card-title"><span class="num">#${num}</span><a href="${repoUrl}" target="_blank" rel="noopener">${esc(p.title)}</a><span class="slug">${esc(slug)}</span></div>
               <div class="badges">
                 <span class="badge ${esc(p.group)}">${esc(LABELS[p.group] || p.group)}</span>
                 ${gemBadge}
               </div>
             </div>
-            <p class="desc">${esc(p.desc)}</p>
+            <a class="preview" data-index="${i}" href="${esc(p.screenshot)}" aria-label="Enlarge ${esc(p.title)} editor">
+              <img loading="lazy" decoding="async" width="752" height="346" src="${esc(p.screenshot)}" alt="Atlas ${num} · ${esc(p.title)} CLAP editor">
+            </a>
+            <div class="use">${esc(p.useCase)}</div>
+            <p class="desc">${esc(p.purpose)}.</p>
             <div class="origin">Built from <a href="https://github.com/${esc(p.repo)}" target="_blank" rel="noopener">${esc(p.repo)}</a> (${esc(p.license)})</div>
             <div class="actions">
               <a class="act" href="${linuxUrl}">Linux x86_64 .clap</a>
@@ -341,6 +400,9 @@
       .then(r => r.json())
       .then(data => {
         allPlugins = data;
+        for (const label of [...new Set(data.map(p => p.useCase))].sort()) {
+          useCase.add(new Option(label, label));
+        }
         const counts = { synth: 0, fx: 0, lab: 0 };
         data.forEach(p => { if (counts[p.group] !== undefined) counts[p.group]++; });
         document.querySelector('[data-cat="synth"]').textContent = `Instruments / Synths (${counts.synth})`;
