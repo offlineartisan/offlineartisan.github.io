@@ -188,7 +188,7 @@ if (maze.length !== 632 || Math.max(...maze.map(file => name(file).split('/').le
 }
 if (sitemap.includes('/skeletons/rewind/')) problem('/sitemap.xml', 'hidden rooms listed.');
 
-for (const address of ['/', '/articles', '/articles/benchmarks', '/articles/zokkos', '/contact']) {
+for (const address of ['/', '/articles', '/articles/benchmarks', '/articles/zokkos', '/atlas', '/contact']) {
   if (!pages.has(join(OUT, address, 'index.html'))) problem(address, 'page missing.');
   if (!sitemap.includes(`<loc>${ORIGIN}${address}</loc>`)) problem(address, 'missing from sitemap.');
 }

@@ -4,6 +4,7 @@ export const common = {
     skip: 'Skip to content',
     navLabel: 'Sections',
     articles: 'Articles',
+    atlas: 'Atlas',
     about: 'About',
     contact: 'Contact',
     kofi: 'Ko-fi',

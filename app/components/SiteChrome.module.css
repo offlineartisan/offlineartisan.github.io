@@ -197,3 +197,15 @@
     gap: 2ch;
   }
 }
+
+/* Four places fit a 320px phone only with the words and gaps a little closer. */
+@media (max-width: 359px) {
+  .nav {
+    gap: 1.25ch;
+  }
+
+  .link {
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+}

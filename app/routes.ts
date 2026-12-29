@@ -5,6 +5,7 @@ export default [
   route('articles', 'routes/articles.tsx'),
   route('articles/benchmarks', 'routes/benchmarks.tsx'),
   route('articles/zokkos', 'routes/zokkos.tsx'),
+  route('atlas', 'routes/atlas.tsx'),
   route('contact', 'routes/contact.tsx'),
   //NOTE: The site is static, so an address with no page behind it is served
   //NOTE: 404.html by GitHub Pages. The client has to match it to this same

@@ -31,6 +31,10 @@ The homepage renders a checked-in copy of the [rattlecage README](https://github
 
 The Zokkos article reads its benchmarks, films and copy from `app/lib/content/zokkos.ts`. The films are lazy-loaded YouTube embeds.
 
+## Atlas
+
+`/atlas` is the searchable gallery of the 150 GEDK Atlas CLAP plugins. It reads `app/lib/content/atlas.json`, the catalog the Atlas release scripts write, and the editor screenshots in `public/atlas/screenshots/`. Set `ATLAS_VERSION` in `app/lib/content/atlas.ts` to the release tag the download links should use. Filters are kept in the query string, so `/atlas?design=darkroom-v1` links to one design system.
+
 ## Key files
 
 | Path | Role |
@@ -39,6 +43,7 @@ The Zokkos article reads its benchmarks, films and copy from `app/lib/content/zo
 | `app/lib/content/articles.ts` | Article list |
 | `app/lib/content/zokkos.ts` | Zokkos benchmarks, films and copy |
 | `content/rattlecage.md` | Homepage Markdown and upstream results |
+| `app/lib/content/atlas.json` | GEDK Atlas plugin catalog |
 | `app/locales/en/` | UI labels, form validation, and page metadata |
 | `app/lib/site.ts` | Site handle, email, and canonical origin |
 | `public/share.jpg` | 1200×630 Open Graph preview image |
