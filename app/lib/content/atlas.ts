@@ -9,7 +9,7 @@ import catalog from './atlas.json';
 export type AtlasGroup = 'synth' | 'fx' | 'lab';
 export type AtlasPlugin = Omit<(typeof catalog)[number], 'group'> & {group: AtlasGroup};
 
-export const ATLAS_VERSION = 'v0.5.0';
+export const ATLAS_VERSION = 'v0.5.1';
 export const ATLAS_PLUGINS = catalog as AtlasPlugin[];
 
 const OWNER = 'https://github.com/offlineartisan';
