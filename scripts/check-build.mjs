@@ -193,6 +193,29 @@ for (const address of ['/', '/articles', '/articles/benchmarks', '/articles/zokk
   if (!sitemap.includes(`<loc>${ORIGIN}${address}</loc>`)) problem(address, 'missing from sitemap.');
 }
 
+// Every Atlas release must provide the suite and both formats of each device.
+const atlas = pages.get(join(OUT, 'atlas/index.html'));
+if (atlas) {
+  const catalog = JSON.parse(await readFile('app/lib/content/atlas.json', 'utf8'));
+  const names = new Set(catalog.map(plugin => plugin.package));
+  const links = new Set(atlas.tags.map(tag => tag.attributes.href).filter(href =>
+    href?.startsWith('https://github.com/offlineartisan/') && href.includes('/releases/download/')));
+  const versions = new Set([...links].map(href => href.split('/releases/download/')[1].split('/')[0]));
+  if (names.size !== 150 || versions.size !== 1 || links.size !== 602) {
+    problem('/atlas', 'expected 150 plugins and 602 downloads for one version.');
+  }
+  const [version] = versions;
+  for (const slug of ['gedk-atlas', ...names]) {
+    const base = `https://github.com/offlineartisan/${slug}/releases/download/${version}`;
+    for (const target of ['linux-x86_64', 'macos-arm64']) {
+      for (const format of slug === 'gedk-atlas' ? ['vst3'] : ['vst3', 'clap']) {
+        const file = `${slug}-${target}.${format}.tar.gz`;
+        if (!links.has(`${base}/${file}`)) problem('/atlas', `missing download for ${file}`);
+      }
+    }
+  }
+}
+
 // The download should reproduce the four means in the static article.
 const report = pages.get(join(OUT, 'articles/benchmarks/index.html'));
 if (report) {

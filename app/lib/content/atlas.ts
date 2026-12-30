@@ -1,5 +1,5 @@
 /**
- * GEDK Atlas: 150 CLAP plugins, one public repository each.
+ * GEDK Atlas: 150 VST3 and CLAP plugins, one public repository each.
  *
  * `atlas.json` is the catalog the release scripts generate. Screenshots live in
  * `public/atlas/screenshots/` and are served from `/atlas/screenshots/`.
@@ -9,7 +9,7 @@ import catalog from './atlas.json';
 export type AtlasGroup = 'synth' | 'fx' | 'lab';
 export type AtlasPlugin = Omit<(typeof catalog)[number], 'group'> & {group: AtlasGroup};
 
-export const ATLAS_VERSION = 'v0.4.0';
+export const ATLAS_VERSION = 'v0.5.0';
 export const ATLAS_PLUGINS = catalog as AtlasPlugin[];
 
 const OWNER = 'https://github.com/offlineartisan';
@@ -33,8 +33,15 @@ export const GROUP_TAGS: Record<AtlasGroup, string> = {
 
 export const number = (plugin: AtlasPlugin) => `#${String(plugin.id).padStart(3, '0')}`;
 export const repository = (plugin: AtlasPlugin) => `${OWNER}/${plugin.package}`;
-export const download = (plugin: AtlasPlugin, target: 'linux-x86_64' | 'macos-arm64') =>
-  `${repository(plugin)}/releases/download/${ATLAS_VERSION}/${plugin.package}-${target}.clap.tar.gz`;
+export const platforms = [
+  {target: 'linux-x86_64', label: 'Linux'},
+  {target: 'macos-arm64', label: 'macOS'},
+] as const;
+type Target = (typeof platforms)[number]['target'];
+export const download = (plugin: AtlasPlugin, target: Target, format: 'vst3' | 'clap') =>
+  `${repository(plugin)}/releases/download/${ATLAS_VERSION}/${plugin.package}-${target}.${format}.tar.gz`;
+export const suiteDownload = (target: Target) =>
+  `${ATLAS_LINKS.hub}/releases/download/${ATLAS_VERSION}/gedk-atlas-${target}.vst3.tar.gz`;
 //NOTE: The query busts the 10-minute Pages cache when a release redraws the editors.
 export const screenshot = (plugin: AtlasPlugin) =>
   `/atlas/${plugin.screenshot}?v=${ATLAS_VERSION.slice(1)}`;

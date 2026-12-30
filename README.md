@@ -33,7 +33,7 @@ The Zokkos article reads its benchmarks, films and copy from `app/lib/content/zo
 
 ## Atlas
 
-`/atlas` is the searchable gallery of the 150 GEDK Atlas CLAP plugins. It reads `app/lib/content/atlas.json`, the catalog the Atlas release scripts write, and the editor screenshots in `public/atlas/screenshots/`. Set `ATLAS_VERSION` in `app/lib/content/atlas.ts` to the release tag the download links should use. Filters are kept in the query string, so `/atlas?design=darkroom-v1` links to one design system.
+`/atlas` is the searchable gallery of the 150 GEDK Atlas VST3 and CLAP plugins. It reads `app/lib/content/atlas.json`, the catalog the Atlas release scripts write, and the editor screenshots in `public/atlas/screenshots/`. Set `ATLAS_VERSION` in `app/lib/content/atlas.ts` to the release tag the download links should use. Filters are kept in the query string, so `/atlas?design=darkroom-v1` links to one design system.
 
 ## Key files
 

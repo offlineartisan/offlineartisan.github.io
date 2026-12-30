@@ -7,6 +7,8 @@ import {
   GROUP_LABELS,
   GROUP_TAGS,
   download,
+  platforms,
+  suiteDownload,
   number,
   repository,
   screenshot,
@@ -136,14 +138,28 @@ export function AtlasPage() {
           </div>
           <h1>GEDK Atlas</h1>
           <p>
-            {plugins.length} stereo CLAP plugins built from permissively licensed open-source
-            projects, each drawn in one of {designs.length} GEDK design systems. Every plugin has its
-            own repository and release for Linux and Apple silicon.
+            {plugins.length} stereo instruments, effects and MIDI tools for VST3 and CLAP.
+            Browse individual downloads by sound, use case or one of {designs.length} GEDK design systems.
           </p>
-          <dl className={styles.install}>
-            <div><dt>Linux</dt><dd><code>~/.clap/</code></dd></div>
-            <div><dt>macOS</dt><dd><code>~/Library/Audio/Plug-Ins/CLAP/</code></dd></div>
-          </dl>
+          <div className={styles.suite}>
+            <strong>Complete VST3 suite</strong>
+            {platforms.map(({target, label}) => (
+              <a key={target} href={suiteDownload(target)} aria-label={`Download the VST3 suite for ${label}`}>
+                {label} ↓
+              </a>
+            ))}
+          </div>
+          <p className={styles.note}>One bundle adds all {plugins.length} devices to your host. Choose the suite or individual VST3s to avoid duplicates. CLAP can coexist with either.</p>
+          <details className={styles.guide}>
+            <summary>Installation and compatibility</summary>
+            <p>Extract the archive, copy the entire plug-in file or bundle to the matching folder, then rescan your host. Remove the old VST3 Atlas suite before installing its replacement.</p>
+            <dl className={styles.install}>
+              <div><dt>Linux</dt><dd>VST3 <code>~/.vst3/</code><br />CLAP <code>~/.clap/</code></dd></div>
+              <div><dt>macOS</dt><dd>VST3 <code>~/Library/Audio/Plug-Ins/VST3/</code><br />CLAP <code>~/Library/Audio/Plug-Ins/CLAP/</code></dd></div>
+            </dl>
+            <p>Linux uses X11 or XWayland. Mac builds are ad hoc signed and unnotarized. Gatekeeper may block downloaded bundles.</p>
+            <a href={ATLAS_LINKS.hub + '/blob/main/SHA256SUMS'}>Archive checksums ↗</a>
+          </details>
           <nav className={styles.links} aria-label="Atlas links">
             <a href="#browse">Browse {plugins.length} plugins ↓</a>
             <a href={ATLAS_LINKS.gedk}>GEDK on GitHub ↗</a>
@@ -224,7 +240,7 @@ export function AtlasPage() {
                 <button type="button" className={styles.shot} onClick={() => show(index)}
                   aria-label={`Enlarge the ${p.title} editor`}>
                   <img src={screenshot(p)} width={752} height={346} loading="lazy" decoding="async"
-                    alt={`Atlas ${number(p)}, ${p.title}, CLAP editor`} />
+                    alt={`Atlas ${number(p)}, ${p.title}, plugin editor`} />
                 </button>
                 <div className={styles.facts}>
                   <span>{p.useCase}</span>
@@ -238,8 +254,15 @@ export function AtlasPage() {
                   Built from <a href={`https://github.com/${p.repo}`}>{p.repo}</a> · {p.license}
                 </p>
                 <div className={styles.downloads}>
-                  <a href={download(p, 'linux-x86_64')}>Linux ↓</a>
-                  <a href={download(p, 'macos-arm64')}>macOS ↓</a>
+                  {(['vst3', 'clap'] as const).map(format => (
+                    <div key={format}>
+                      <strong>{format.toUpperCase()}</strong>
+                      {platforms.map(({target, label}) => (
+                        <a key={target} href={download(p, target, format)}
+                          aria-label={`Download ${p.title} ${format.toUpperCase()} for ${label}`}>{label} ↓</a>
+                      ))}
+                    </div>
+                  ))}
                   <a href={repository(p)}>Repository ↗</a>
                 </div>
               </li>
@@ -273,7 +296,7 @@ export function AtlasPage() {
               </button>
             </div>
             <img src={screenshot(shown)} width={752} height={346}
-              alt={`Atlas ${number(shown)}, ${shown.title}, CLAP editor`} />
+              alt={`Atlas ${number(shown)}, ${shown.title}, plugin editor`} />
             <div className={styles.stepper}>
               <button type="button" aria-label="Previous plugin" disabled={results.length < 2}
                 onClick={() => show(viewing - 1)}>←</button>
